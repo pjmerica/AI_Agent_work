@@ -1,8 +1,11 @@
 name: NFL Kickoff Refresh
 
-# A props refresh 20 minutes before each kickoff window, so the EZ Dubs
-# Start/Sit page is priced off near-closing lines and current injury statuses.
-# Added 2026-10-20 for Sunday (1pm, 4:05/4:25, Sunday night, London).
+# A props refresh 2 hours and again 20 minutes before each kickoff window, so
+# the EZ Dubs Start/Sit page is priced off near-closing lines and current
+# injury statuses. Added 2026-10-20 for Sunday (1pm, 4:05/4:25, Sunday night,
+# London) at 20 minutes; the 2-hour refresh was added 2026-12-03 (user's
+# request), so the board is current for anyone setting a lineup early, and
+# the 20-minute one still catches the inactives (announced 90 min before).
 #
 # Every game day since 2026-12-03. Until then only Sunday started the chain,
 # so Thursday and Monday night games (and December's Saturday games) got no
@@ -15,7 +18,7 @@ name: NFL Kickoff Refresh
 # chain spends waiting are free too.
 #
 # Cron cannot do this: this account's scheduled runs start 1.5-4.5 h late. So
-# cron only STARTS the chain, early on Sunday; scripts/kickoff_wait.py then
+# cron only STARTS the chain, early each day; scripts/kickoff_wait.py then
 # sleeps the job until the next target, the job refreshes, and it dispatches
 # itself for the target after. A workflow_dispatch starts in seconds, and the
 # built-in token may dispatch a workflow in its own repo. A job is capped at
@@ -27,7 +30,9 @@ name: NFL Kickoff Refresh
 # The kickoff lock (scripts/kickoff_lock.py) keeps every game already under way
 # on its pregame lines, so a refresh before the 4pm games re-prices only those
 # and the night game. Odds API cost is per game still to come: roughly 80
-# credits before 1pm, 25 before 4pm, 6 before Sunday night.
+# credits before 1pm, 25 before 4pm, 6 before Sunday night, Thursday or Monday
+# night; twice that now that each window is refreshed twice, so ~245 a week
+# (~1,050 a month against the 20,000).
 #
 # The EZ Dubs mirror runs its own matching chain (its nfl-kickoff-mirror.yml),
 # waiting for this refresh to appear on Pages and copying it ~3 min later.
@@ -73,7 +78,7 @@ jobs:
           python scripts/kickoff_wait.py
           --gamelines nfl-props/gamelines.json
           --fresh-file nfl-props/weekly.json
-          --lead 20 --served-after 22
+          --lead 120,20 --served-after 22
           --extra-kickoffs "${{ inputs.test_kickoffs }}"
 
       # The checkout is hours old after the wait. Scrape against the latest files,
@@ -119,7 +124,7 @@ jobs:
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "chore: kickoff refresh for ${{ steps.wait.outputs.kickoff }} [skip ci]"
+          git commit -m "chore: kickoff refresh (${{ steps.wait.outputs.lead }} min before) for ${{ steps.wait.outputs.kickoff }} [skip ci]"
           # These are the freshest numbers there are, so a conflict with a
           # concurrent nfl-props.yml run resolves in this run's favour
           # (-X theirs: in a rebase, "theirs" is the commit being replayed).
@@ -135,7 +140,7 @@ jobs:
           exit 1
 
       - name: Hand on to the next kickoff
-        if: always() && steps.wait.outputs.more == 'true' && fromJSON(inputs.hop || '0') < 12
+        if: always() && steps.wait.outputs.more == 'true' && fromJSON(inputs.hop || '0') < 16
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
