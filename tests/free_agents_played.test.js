@@ -21,7 +21,7 @@ const check = (label, cond, detail) => {
 
 // The real optimizer and the real freeAgentsFor; only the data access around
 // them is stubbed.
-function harness(pool, kickedOff, sidelined = new Set()) {
+function harness(pool, kickedOff, sidelined = new Set(), books = new Map()) {
   const parts = [
     g(/const SLOT_ACCEPTS = \{[\s\S]*?\n  \};/),
     g(/function bestLineupForSlots\(players, slots\)[\s\S]*?\n  \}/),
@@ -36,9 +36,10 @@ function harness(pool, kickedOff, sidelined = new Set()) {
     const specialPoints = () => null;
     const playerHasKickedOff = (p) => KICKED.has(p.name);
     const sidelinedNames = () => SIDELINED;
+    const booksPricingUpcoming = (name) => BOOKS.get(name) || 0;
   `;
-  return new Function("POOL", "KICKED", "SIDELINED",
-    stubs + parts + ";return { freeAgentsFor };")(pool, kickedOff, sidelined);
+  return new Function("POOL", "KICKED", "SIDELINED", "BOOKS",
+    stubs + parts + ";return { freeAgentsFor };")(pool, kickedOff, sidelined, books);
 }
 
 const pool = new Map([
@@ -72,6 +73,14 @@ const hurt = harness(pool, new Set(), new Set(["puka nacua|WR"]))
   .freeAgentsFor(lg, rostered, starters, ["WR"]).map((f) => f.name);
 check("a free agent listed Out/IR is not offered", !hurt.includes("Puka Nacua"), hurt.join(", "));
 check("the healthy one still is", hurt.includes("Rome Odunze"), hurt.join(", "));
+
+// 2026-12-03: a stale "Out" (Kenneth Walker III, cleared by Sleeper a day
+// before the site's map caught up) must not hide a player the books are
+// pricing. Two or more books for his upcoming game overrule the status.
+console.log("=== ruled out, but the books are pricing him ===");
+const priced = harness(pool, new Set(), new Set(["puka nacua|WR"]), new Map([["Puka Nacua", 6]]))
+  .freeAgentsFor(lg, rostered, starters, ["WR"]).map((f) => f.name);
+check("a listed-Out free agent whom six books priced is offered", priced.includes("Puka Nacua"), priced.join(", "));
 
 console.log("=== every slot spent ===");
 check("nothing to offer", freeAgentsFor(lg, rostered, [], []).length === 0);

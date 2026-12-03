@@ -118,7 +118,10 @@ function hand(lines, fmt) {
   for (const fmt of ["half", "ppr", "std"]) {
     click(doc.querySelector('.proj-fmt .chip[data-fmt="' + fmt + '"]'));
     const by = new Map(rows().map((tr) => [nameOf(tr), +cellText(tr, COL.pts)]));
-    const bad = sample.filter((n) => by.has(n) && Math.abs(by.get(n) - hand(marketLines(n), fmt)) > 0.051)
+    // 0.056, not 0.051: pointsFromLines rounds to 2 dp (as Start/Sit does) and
+    // the cell to 1 dp, so 20.247 shows as 20.3 (via 20.25). Two roundings can
+    // be 0.055 apart from the exact total (Smith-Njigba, 2026-12-03).
+    const bad = sample.filter((n) => by.has(n) && Math.abs(by.get(n) - hand(marketLines(n), fmt)) > 0.056)
       .map((n) => n + " page " + by.get(n) + " hand " + hand(marketLines(n), fmt).toFixed(2));
     check(fmt + ": the top players' points equal their lines scored by hand", bad.length === 0, bad.slice(0, 3).join("; "));
     check(fmt + ": chip pressed", doc.querySelector('.proj-fmt .chip[data-fmt="' + fmt + '"]').getAttribute("aria-pressed") === "true");

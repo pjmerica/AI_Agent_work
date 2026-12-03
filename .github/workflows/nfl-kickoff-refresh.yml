@@ -1,8 +1,18 @@
 name: NFL Kickoff Refresh
 
-# A props refresh 20 minutes before each Sunday kickoff window (1pm, 4:05/4:25,
-# Sunday night, plus a London game when there is one), so the EZ Dubs Start/Sit
-# page is priced off near-closing lines. Added 2026-10-20.
+# A props refresh 20 minutes before each kickoff window, so the EZ Dubs
+# Start/Sit page is priced off near-closing lines and current injury statuses.
+# Added 2026-10-20 for Sunday (1pm, 4:05/4:25, Sunday night, London).
+#
+# Every game day since 2026-12-03. Until then only Sunday started the chain,
+# so Thursday and Monday night games (and December's Saturday games) got no
+# pre-kickoff refresh at all. On Thursday 2026-12-03 GitHub dropped all four
+# of nfl-props.yml's Thursday slots, the player map was two days old at the
+# Thursday night kickoff, and Start/Sit benched Kenneth Walker III on a stale
+# "Out" (and ~35 others on last week's designations). Starting the chain every
+# day costs nothing on a day without games: kickoff_wait.py finds no kickoff in
+# the next 20 hours and the job ends in seconds. Public repo, so the hours a
+# chain spends waiting are free too.
 #
 # Cron cannot do this: this account's scheduled runs start 1.5-4.5 h late. So
 # cron only STARTS the chain, early on Sunday; scripts/kickoff_wait.py then
@@ -24,8 +34,8 @@ name: NFL Kickoff Refresh
 
 on:
   schedule:
-    - cron: '30 7 * * 0'    # Sun 3:30am ET nominal: starts the chain (lands ~9-12 UTC)
-    - cron: '30 12 * * 0'   # backup start in case the first is dropped; a duplicate
+    - cron: '30 7 * * *'    # 3:30am ET nominal: starts the day's chain (lands ~9-12 UTC)
+    - cron: '30 12 * * *'   # backup start in case the first is dropped; a duplicate
                             # chain finds the refreshes already done and stops
   workflow_dispatch:
     inputs:

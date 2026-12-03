@@ -35,7 +35,8 @@ on:
   # Cost: one credit per market per event that has props posted; events with
   # none (next week's games, early in the week) cost nothing. Six markets over a
   # 13-14 game slate measured 78-84 credits a run in week 6 (2026-10-15..18),
-  # so eight runs a week is ~650/week, plus ~60 for the Tuesday run and ~110
+  # so nine runs a week (the Wednesday daytime one added 2026-11-18) is
+  # ~730/week, plus ~60 for the Tuesday run and ~110
   # for the Sunday pre-kickoff chain (nfl-kickoff-refresh.yml), ~3,550/month,
   # against the account's
   # 20,000/month (18,161 left on 10-18). The 36 measured on 10-06 was five
@@ -50,6 +51,12 @@ on:
     # After Monday night's game ends (~04:00 UTC Tuesday). Lands mid-morning to
     # early afternoon ET Tuesday with the usual lag; the site mirrors at 16:00.
     - cron: '0 10 * * 2'     # Tue  6:00am ET — replace the finished week
+    # Wednesday daytime (2026-11-18). The slot below is 02:00 UTC THURSDAY, so
+    # with the usual lag it landed overnight and the site mirrored it on
+    # Thursday: nothing refreshed on Wednesday at all (week 11's lines sat from
+    # Tuesday 18:50 UTC). This one lands Wednesday afternoon ET; the site
+    # mirrors at 21:00 UTC Wednesday.
+    - cron: '0 15 * * 3'     # Wed 10:00am ET — midweek pass
     - cron: '0 2 * * 4'      # Wed 10:00pm ET — books start opening Sunday props
     - cron: '0 14 * * 4'     # Thu 10:00am ET — morning pass
     - cron: '0 19 * * 4'     # Thu  3:00pm ET — afternoon pass
