@@ -1,10 +1,10 @@
 {
  "source": "The Odds API",
  "region": "us",
- "lastUpdated": "2026-12-04T03:00:35+00:00",
- "gameCount": 27,
- "quotaUsed": "338",
- "quotaRemaining": "19662",
+ "lastUpdated": "2026-12-04T08:28:03+00:00",
+ "gameCount": 28,
+ "quotaUsed": "418",
+ "quotaRemaining": "19582",
  "note": "Median spread and total across books. Implied team total = total/2 - spread/2. Used to score D/ST and K, which have no prop market.",
  "games": [
   {
@@ -446,6 +446,29 @@
    "bookCount": 7
   },
   {
+   "matchup": "KCCIN",
+   "home": "CIN",
+   "away": "KC",
+   "homeName": "Cincinnati Bengals",
+   "awayName": "Kansas City Chiefs",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "total": 48.5,
+   "homeSpread": 0.0,
+   "teams": {
+    "CIN": {
+     "implied": 24.25,
+     "spread": 0.0,
+     "oppImplied": 24.25
+    },
+    "KC": {
+     "implied": 24.25,
+     "spread": -0.0,
+     "oppImplied": 24.25
+    }
+   },
+   "bookCount": 5
+  },
+  {
    "matchup": "DENNYJ",
    "home": "NYJ",
    "away": "DEN",
@@ -499,17 +522,17 @@
    "awayName": "Houston Texans",
    "kickoff": "2026-12-13T18:00:00Z",
    "total": 45.5,
-   "homeSpread": 1.5,
+   "homeSpread": 2.5,
    "teams": {
     "WAS": {
-     "implied": 22.0,
-     "spread": 1.5,
-     "oppImplied": 23.5
+     "implied": 21.5,
+     "spread": 2.5,
+     "oppImplied": 24.0
     },
     "HOU": {
-     "implied": 23.5,
-     "spread": -1.5,
-     "oppImplied": 22.0
+     "implied": 24.0,
+     "spread": -2.5,
+     "oppImplied": 21.5
     }
    },
    "bookCount": 7
