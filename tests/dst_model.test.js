@@ -9,6 +9,10 @@ const src=fs.readFileSync("lineup/app.js","utf8");
 const g=(re)=>{const m=src.match(re); if(!m)throw new Error("MISS "+re); return m[0];};
 const parts=[
  g(/const DST_TEAM_ALIASES = \{[\s\S]*?\};/),g(/function teamKey\(t\)[\s\S]*?\n  \}/),
+ // gameLineFor has called weekEndAfter since 2026-10-26 (a team on bye takes
+ // no game). Without it here this backtest threw on its first team in every
+ // CI run from then until 2026-12-05, unseen because the step is non-fatal.
+ g(/function weekEndAfter\(now\)[\s\S]*?\n  \}/),
  g(/function gameLineFor\(team\)[\s\S]*?\n  \}/),g(/const SCORE_SD = [\d.]+;/),
  g(/function normCdf\(x\)[\s\S]*?\n  \}/),g(/function bucketProbs\(mean\)[\s\S]*?\n  \}/),
  g(/function dstVolume\(spread\)[\s\S]*?\n  \}/),g(/function dstPoints\(team, scoring\)[\s\S]*?\n  \}/),
