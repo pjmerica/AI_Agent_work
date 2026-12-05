@@ -50,13 +50,27 @@ function tokenize(title) {
     .filter(w => w.length > 1 && !STOP.has(w) && !/^\d+$/.test(w)); // strip pure numbers (years, dates)
 }
 
+// Per-title caches. findMatches scores every Polymarket market against every
+// PredictIt one -- ~7,400 x ~400 since the scrape reads all political markets
+// (2026-12-05) -- and re-tokenising both titles on each of those ~3 million
+// comparisons is what would make it slow. Callers only read these sets.
+function memoByTitle(fn) {
+  const cache = new Map();
+  return (title) => {
+    let v = cache.get(title);
+    if (v === undefined) { v = fn(title); cache.set(title, v); }
+    return v;
+  };
+}
+const tokenSet = memoByTitle((title) => new Set(tokenize(title)));
+
 function jaccard(a, b) {
-  const sa = new Set(tokenize(a));
-  const sb = new Set(tokenize(b));
+  const sa = tokenSet(a);
+  const sb = tokenSet(b);
   if (!sa.size || !sb.size) return 0;
-  const inter = [...sa].filter(w => sb.has(w)).length;
-  const union = new Set([...sa, ...sb]).size;
-  return inter / union;
+  let inter = 0;
+  for (const w of sa) if (sb.has(w)) inter++;
+  return inter / (sa.size + sb.size - inter);
 }
 
 // Words that look capitalized but are not meaningful named entities
@@ -156,69 +170,121 @@ function extractEntities(title) {
   return entities;
 }
 
+const entitySet = memoByTitle(extractEntities);
+
 function entityOverlap(titleA, titleB) {
-  const ea = extractEntities(titleA);
-  const eb = extractEntities(titleB);
-  return [...ea].filter(e => eb.has(e)).length;
+  const ea = entitySet(titleA);
+  const eb = entitySet(titleB);
+  let n = 0;
+  for (const e of ea) if (eb.has(e)) n++;
+  return n;
 }
 
 // ── Fetchers ──────────────────────────────────────────────────────────────────
-async function fetchPolymarket() {
-  console.log('Fetching Polymarket…');
-  // The Gamma API caps a page at 100 regardless of `limit`, and does it silently:
-  // limit=500 returns 100 with no error. That kept this widget empty for weeks --
-  // the top 100 by volume are weather, sports spreads and exact-score markets,
-  // while PredictIt is almost entirely US politics, so the two inputs had no
-  // topical overlap and nothing could match. The political markets are there
-  // (371 of them), below the cap.
-  const PAGE = 100;
-  const MAX_PAGES = 30;              // ~3,000; the active set is ~2,100
-  const data = [];
+// PredictIt is US politics plus some geopolitics and economic policy (NATO,
+// Greenland, the ECB, OPEC, cabinet departures), so those are the Polymarket
+// tags worth reading. "world" added 10 events of 366 on 2026-12-05; not worth it.
+const POLY_TAGS = ['politics', 'geopolitics', 'economy'];
+
+// Every open event under one tag, by Gamma's keyset cursor.
+//
+// This read /markets?offset=N until 2026-12-05. Gamma now refuses offsets past
+// 2,000 (HTTP 422 on page 21), so the scrape stopped at the first 2,100 markets
+// by id -- out of ~140,000 open -- whichever those happened to be, and logged
+// "page 21 failed" every six hours. The keyset endpoint has no offset to cap
+// (pred-arbitrage moved to it on 2026-09-25 for the same reason), and the tag
+// filter keeps it to the ~1,400 political events, about 7 seconds.
+//
+// Gamma pages at 100 events whatever `limit` says (it did the same to /markets
+// at 100 rows, silently, which kept this widget empty for weeks once).
+async function fetchPolymarketTag(tag, seenEvents) {
+  const MAX_PAGES = 80;              // politics was 15 pages on 2026-12-05
+  const events = [];
+  let cursor = null;
   for (let page = 0; page < MAX_PAGES; page++) {
-    // No `order` parameter. Paging this endpoint with &order=volume returns ZERO
-    // political markets at every offset, while the same pages without it return
-    // 371 -- including ones with 32k and 216k volume, so this is not the sort
-    // correctly de-prioritising thin markets, it is the sort dropping rows.
-    // Order does not matter here regardless: the matcher scores every pair.
-    const url = 'https://gamma-api.polymarket.com/markets'
-      + '?limit=' + PAGE + '&offset=' + (page * PAGE)
-      + '&active=true&closed=false';
+    const url = 'https://gamma-api.polymarket.com/events/keyset'
+      + '?limit=500&active=true&closed=false&tag_slug=' + encodeURIComponent(tag)
+      + (cursor ? '&after_cursor=' + encodeURIComponent(cursor) : '');
     const res = await fetch(url);
     if (!res.ok) {
-      // Only the first page is fatal. A later one failing should not throw away
+      // Only a first page is fatal. A later one failing should not throw away
       // an otherwise usable board.
-      if (page === 0) throw new Error(`Polymarket HTTP ${res.status}`);
-      console.error(`  page ${page} failed (HTTP ${res.status}); keeping ${data.length}`);
+      if (page === 0) throw new Error(`Polymarket ${tag} HTTP ${res.status}`);
+      console.error(`  ${tag} page ${page} failed (HTTP ${res.status}); keeping ${events.length} events`);
       break;
     }
-    const batch = await res.json();
-    if (!Array.isArray(batch) || batch.length === 0) break;
-    // The API mixes non-objects into the array -- that is what crashed a naive
-    // scan of this endpoint earlier -- so filter before anything reads a field.
-    for (const m of batch) {
-      if (m && typeof m === 'object') data.push(m);
+    const body = await res.json();
+    const batch = Array.isArray(body && body.events) ? body.events : [];
+    // An event under two tags is kept once, from the first tag that has it.
+    for (const e of batch) {
+      if (!e || typeof e !== 'object' || seenEvents.has(e.id)) continue;
+      seenEvents.add(e.id);
+      events.push(e);
     }
-    if (batch.length < PAGE) break;
+    const next = body && body.next_cursor;
+    if (!next || !batch.length) break;
+    // A cursor that hands back itself would re-read one page to MAX_PAGES.
+    if (next === cursor) {
+      console.error(`  ${tag}: cursor did not advance; keeping ${events.length} events`);
+      break;
+    }
+    cursor = next;
+  }
+  return events;
+}
+
+async function fetchPolymarket() {
+  console.log('Fetching Polymarket…');
+  const seenEvents = new Set();
+  const events = [];
+  for (const tag of POLY_TAGS) {
+    try {
+      const got = await fetchPolymarketTag(tag, seenEvents);
+      console.log(`  ${tag}: ${got.length} events`);
+      events.push(...got);
+    } catch (e) {
+      // Politics is the one PredictIt overlaps with; without it, fail.
+      if (tag === POLY_TAGS[0]) throw e;
+      console.error(`  ${tag} skipped: ${e.message}`);
+    }
   }
 
-  return data
-    .filter(m => m.question && m.outcomePrices && !m.closed)
-    .map(m => {
+  const out = [];
+  for (const e of events) {
+    for (const m of Array.isArray(e.markets) ? e.markets : []) {
+      if (!m || typeof m !== 'object') continue;
+      if (!m.question || !m.outcomePrices || m.closed || m.active === false) continue;
+      // Settled in all but name ("Macron out in 2025?" is still listed open).
+      if (m.acceptingOrders === false) continue;
       let prices;
-      try { prices = JSON.parse(m.outcomePrices); } catch { return null; }
-      const yesPrice = parseFloat(prices[0]);
-      const noPrice  = parseFloat(prices[1]);
-      if (isNaN(yesPrice) || isNaN(noPrice)) return null;
-      return {
+      try { prices = JSON.parse(m.outcomePrices); } catch { continue; }
+      // What a trade pays: the YES ask, and for NO one minus the YES bid.
+      // outcomePrices is the last trade or the midpoint, which no one will
+      // fill. A side with no quote has no ask, and the arb check skips it.
+      const ask = Number(m.bestAsk), bid = Number(m.bestBid);
+      const yesAsk = m.bestAsk != null && ask > 0 && ask < 1 ? ask : null;
+      const noAsk  = m.bestBid != null && bid > 0 && bid < 1
+        ? Math.round((1 - bid) * 10000) / 10000 : null;
+      const yesPrice = yesAsk != null ? yesAsk : parseFloat(prices[0]);
+      const noPrice  = noAsk  != null ? noAsk  : parseFloat(prices[1]);
+      if (isNaN(yesPrice) || isNaN(noPrice)) continue;
+      // A market lives at /event/<event>/<market>; a one-market event shares
+      // the slug, and the bare event page is the right link for it.
+      const url = 'https://polymarket.com/event/' + e.slug +
+        (m.slug && m.slug !== e.slug ? '/' + m.slug : '');
+      out.push({
         platform: 'Polymarket',
         title:    m.question,
         yesPrice,
         noPrice,
-        url:    `https://polymarket.com/event/${m.slug}`,
+        yesAsk,
+        noAsk,
+        url,
         volume: parseFloat(m.volume) || 0,
-      };
-    })
-    .filter(Boolean);
+      });
+    }
+  }
+  return out;
 }
 
 async function fetchPredictit() {
@@ -242,6 +308,9 @@ async function fetchPredictit() {
         title:    m.name,
         yesPrice: c.bestBuyYesCost,
         noPrice:  c.bestBuyNoCost,
+        // PredictIt quotes the cost to buy each side, so these are the asks.
+        yesAsk:   c.bestBuyYesCost,
+        noAsk:    c.bestBuyNoCost,
         url:      m.url,
         volume:   null,
       });
@@ -262,6 +331,9 @@ async function fetchPredictit() {
           title,
           yesPrice: c.bestBuyYesCost,
           noPrice:  c.bestBuyNoCost,
+          // PredictIt quotes the cost to buy each side, so these are the asks.
+          yesAsk:   c.bestBuyYesCost,
+          noAsk:    c.bestBuyNoCost,
           url:      m.url,
           volume:   null,
         });
@@ -279,9 +351,53 @@ const MIN_ENTITIES = 1;
 // of the same event (e.g. first-round placement vs. winning outright, or
 // announcing a run vs. winning a nomination).
 const STAGE_GROUPS = [
-  ['first round', 'second round', 'runoff', 'first place', 'qualify for', 'advance from'],
+  // PredictIt writes "1st round": "win the 2027 French presidential election"
+  // was pairing with "win the 1st round" at a 99-cent gap.
+  ['first round', 'second round', '1st round', '2nd round', 'runoff',
+   'first place', 'qualify for', 'advance from'],
   ['announce', 'run for', 'candidacy', 'declare'],
+  // The presidential and vice-presidential nominations are different races:
+  // Pete Hegseth for president was pairing with Pete Hegseth for VP.
+  // "vice president" also covers "vice presidential".
+  ['vice president', 'vice-president', 'running mate'],
+  // A margin ("win by 6% or more", "by 0%-3%") is not the race itself.
+  ['%'],
 ];
+
+// The office a title is about. Both naming one, but not the same one, means
+// different races: "the 2026 Kentucky Senate election" was pairing with "the
+// 2027 Kentucky governor election" (the years are not compared; see tokenize).
+const OFFICES = [
+  ['senate', /\bsenate\b/], ['house', /(?<!white )\bhouse\b/],
+  ['governor', /\b(governor|gubernatorial)\b/], ['mayor', /\bmayor(al)?\b/],
+  ['president', /\bpresiden(t|cy|tial)\b/], ['court', /\bsupreme court\b/],
+];
+const officeSet = memoByTitle((title) => {
+  const t = String(title).toLowerCase();
+  return new Set(OFFICES.filter(([, re]) => re.test(t)).map(([k]) => k));
+});
+
+// The states a title names. Two titles that both name a state but share none
+// are different races, whatever else they share: once the scrape read every
+// political market (2026-12-05), "J.D. Vance wins the South Carolina primary"
+// paired with "JD Vance wins the New Hampshire primary" on the name alone.
+const stateSet = memoByTitle((title) =>
+  new Set([...placeEntities(title)].filter((e) => e.startsWith('state:'))));
+
+// The counts a title names (vote ranges, margins, dates), years left out.
+// tokenize() drops every number so years cannot block a match, which also let
+// "245-249 votes for Jeffries" pair with "220 to 229 votes". Leading zeros go,
+// so a district written NH-01 still meets NH-1.
+const countSet = memoByTitle((title) => new Set(
+  (normalize(title).match(/\b\d+\b/g) || [])
+    .filter((n) => !/^(19|20)\d\d$/.test(n))
+    .map((n) => String(Number(n)))));
+
+function disjoint(a, b) {
+  if (!a.size || !b.size) return false;
+  for (const x of a) if (b.has(x)) return false;
+  return true;
+}
 
 function stagesCompatible(titleA, titleB) {
   const a = titleA.toLowerCase();
@@ -292,9 +408,13 @@ function stagesCompatible(titleA, titleB) {
     if (inA !== inB) return false; // one has the stage word, the other doesn't
   }
   // Primary vs. general election: reject if one is about a primary and the
-  // other is about the general election (contains "election" but not "primary")
-  const aPrimary = a.includes('primary');
-  const bPrimary = b.includes('primary');
+  // other is about the general election (contains "election" but not "primary").
+  // A nomination is a primary: "Brandon Presley is the Democratic nominee for
+  // Mississippi governor" was pairing with "a Democrat wins the 2027
+  // Mississippi governor election", and Vance's nomination with the presidency.
+  const primaryLike = /primary|caucus|\bnomin(ee|ation)\b/;
+  const aPrimary = primaryLike.test(a);
+  const bPrimary = primaryLike.test(b);
   const aGeneral  = a.includes('election') && !aPrimary;
   const bGeneral  = b.includes('election') && !bPrimary;
   if (aPrimary && bGeneral) return false;
@@ -304,11 +424,39 @@ function stagesCompatible(titleA, titleB) {
 
 function score(pmTitle, piTitle) {
   if (!stagesCompatible(pmTitle, piTitle)) return 0;
+  if (disjoint(stateSet(pmTitle), stateSet(piTitle))) return 0;
+  if (disjoint(countSet(pmTitle), countSet(piTitle))) return 0;
+  if (disjoint(officeSet(pmTitle), officeSet(piTitle))) return 0;
   const j = jaccard(pmTitle, piTitle);
   const e = entityOverlap(pmTitle, piTitle);
   if (e < MIN_ENTITIES) return 0;
   if (j < JACCARD_MIN)  return 0;
+  if (nationalOnly(pmTitle, piTitle)) return 0;
   return j + e * 0.3;
+}
+
+// True when the only thing two titles share is a national race tag
+// ("national:president") although one of them is about a named person.
+// "Will Vivek Ramaswamy win the 2028 Republican presidential nomination" and
+// "Will a woman win the 2028 Republican presidential nomination" share that tag
+// and nothing else. Chamber-control pairs name no person, so they still meet.
+function nationalOnly(a, b) {
+  const ea = entitySet(a), eb = entitySet(b);
+  let shared = false;
+  for (const x of ea) {
+    if (!eb.has(x)) continue;
+    if (!x.startsWith('national:')) return false;
+    shared = true;
+  }
+  if (!shared) return false;
+  const person = (s) => [...s].some((x) => !x.includes(':'));
+  // Every nomination market carries national:president ("win the ...
+  // presidential nomination"), so for those the tag says nothing. "John N.
+  // Kennedy" yields no name bigram (the initial is too short), which is how
+  // his nomination still met "a woman wins it".
+  const nomination = /\bnomin(ee|ation)\b|primary|caucus/;
+  return person(ea) || person(eb) ||
+    nomination.test(a.toLowerCase()) || nomination.test(b.toLowerCase());
 }
 
 /* Which party a market is asking to win, or null when it is not that kind of
@@ -392,6 +540,12 @@ function findMatches(polyMarkets, piMarkets) {
   const pairs  = [];
   const usedPI = new Set();
 
+  // Each Polymarket market's best PredictIt partner, then the pairs assigned
+  // strongest first. This used to hand a PredictIt market to whichever
+  // Polymarket market reached it first in API order; with ~9,000 candidates
+  // since 2026-12-05 (it was the first 2,100 by id), that would let a weak
+  // early match take a market a far better one wanted.
+  const candidates = [];
   for (const pm of polyMarkets) {
     let best = null, bestScore = 0;
 
@@ -399,8 +553,12 @@ function findMatches(polyMarkets, piMarkets) {
       const s = score(pm.title, pi.title);
       if (s > bestScore) { bestScore = s; best = pi; }
     }
+    if (best && bestScore > 0) candidates.push({ pm, best, bestScore });
+  }
+  candidates.sort((x, y) => y.bestScore - x.bestScore);
 
-    if (!best || bestScore === 0 || usedPI.has(best.url + best.title)) continue;
+  for (const { pm, best } of candidates) {
+    if (usedPI.has(best.url + best.title)) continue;
     usedPI.add(best.url + best.title);
 
     const jScore = jaccard(pm.title, best.title);
@@ -412,15 +570,32 @@ function findMatches(polyMarkets, piMarkets) {
     const pmParty = partyAsked(pm.title);
     const piParty = partyAsked(best.title);
     const flipped = Boolean(pmParty && piParty && pmParty !== piParty);
-    const piYes = flipped ? 1 - best.yesPrice : best.yesPrice;
+    // Flipped, "yes" on PM's proposition is PredictIt's NO contract.
+    const piYesAsk = flipped ? best.noAsk : best.yesAsk;
+    const piNoAsk  = flipped ? best.yesAsk : best.noAsk;
+    const piYes = flipped ? best.noPrice : best.yesPrice;
 
     const diff   = Math.abs(pm.yesPrice - piYes);
     const cheapIsPm = pm.yesPrice <= piYes;
-    const cheapPrice = cheapIsPm ? pm.yesPrice : piYes;
-    const dearPrice  = cheapIsPm ? piYes : pm.yesPrice;
     const [cheap, dear] = cheapIsPm ? [pm, best] : [best, pm];
-    const arbCost   = cheapPrice + (1 - dearPrice);
-    const arbProfit = (1 - arbCost) * 100;
+
+    // The cost of the two legs at what each actually sells for, both ways round.
+    // This used to price the NO leg as one minus the other side's YES, which
+    // ignores the spread and invents a return on any thin book: PredictIt quotes
+    // a contract nobody is selling at 99c YES and 99c NO, and "buy YES on
+    // Polymarket at 0.05c, NO on PredictIt at 1c" came out as a 99% arb (34
+    // pairs on 2026-12-05). Unknown asks (no seller) rule that direction out.
+    const legs = [];
+    if (pm.yesAsk != null && piNoAsk != null) {
+      legs.push({ cost: pm.yesAsk + piNoAsk, yesOn: pm.platform, noOn: best.platform });
+    }
+    if (piYesAsk != null && pm.noAsk != null) {
+      legs.push({ cost: piYesAsk + pm.noAsk, yesOn: best.platform, noOn: pm.platform });
+    }
+    legs.sort((x, y) => x.cost - y.cost);
+    const leg = legs[0] || null;
+    const arbCost   = leg ? leg.cost : Infinity;
+    const arbProfit = leg ? (1 - arbCost) * 100 : 0;
 
     pairs.push({
       polymarket: pm,
@@ -434,8 +609,8 @@ function findMatches(polyMarkets, piMarkets) {
       arb:        arbCost < 0.995,
       suspicion:  suspicionReasons(pm, best, { arbProfit, partyFlipped: flipped }),
       arbProfit:  Math.round(arbProfit * 10) / 10,
-      buyYesOn:   cheap.platform,
-      buyNoOn:    dear.platform,
+      buyYesOn:   leg ? leg.yesOn : cheap.platform,
+      buyNoOn:    leg ? leg.noOn : dear.platform,
     });
   }
 
@@ -483,4 +658,8 @@ async function main() {
   console.log(`Wrote ${outPath}`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+// Exported for tests/scrape_match.test.js; run directly, it scrapes.
+module.exports = { score, findMatches, fetchPolymarket };
+if (require.main === module) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}
