@@ -1,9 +1,19 @@
 """
-Scrape FantasyPros consensus season projections for QB/RB/WR/TE, compute
-PPR / half-PPR / standard fantasy points from raw stat lines, and write to
-nfl-props/data.json.
+Season projections for QB/RB/WR/TE from Sleeper's public projections feed
+(supplied to Sleeper by RotoWire), scored PPR / half-PPR / standard from the raw
+stat lines, written to nfl-props/data.json.
 
-No API key needed — FantasyPros draft-projection pages are publicly accessible.
+This file was the FantasyPros consensus until 2026-12-05. FantasyPros now draws
+its projections table in the browser, so the page this used to parse carries no
+player rows at all: every run from 2026-10-18 scraped 0 players and the
+collapse guard kept a 40-row file (FantasyPros had served only a dozen rows per
+position without JavaScript for a while before that). The table is behind
+their own scripts and a sign-in check, so there was nothing left to parse.
+
+Sleeper's feed needs no key, returns every player in one request and is what
+the Sleeper app itself shows. Same file, same schema, so every reader (the
+draft board, Start/Sit's projection fill, Book Spread's positions) keeps
+working; only the "source" field and the labels changed.
 
 Usage:
     python scripts/fetch_nfl_projections.py
@@ -12,21 +22,21 @@ Usage:
 from __future__ import annotations
 
 import json
-import re
 import sys
-import time
 from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 import os as _os
 sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from write_if_changed import refuse_collapse, write_json_if_changed  # noqa: E402
-from html.parser import HTMLParser
-from pathlib import Path
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError, URLError
 
-POSITIONS = ["qb", "rb", "wr", "te"]
-URL_TEMPLATE = "https://www.fantasypros.com/nfl/projections/{pos}.php?week=draft"
+POSITIONS = ["QB", "RB", "WR", "TE"]
+STATE_URL = "https://api.sleeper.app/v1/state/nfl"
+PROJ_URL = "https://api.sleeper.com/projections/nfl/{season}"
+SOURCE = "Sleeper (RotoWire)"
 
 OUT_FILE = Path(__file__).resolve().parent.parent / "nfl-props" / "data.json"
 
@@ -35,200 +45,45 @@ USER_AGENT = (
     "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 )
 
+# Sleeper's stat key -> ours. The same keys Clay's file and the scorers use.
+STAT_MAP = {
+    "pass_yd": "pass_yds", "pass_td": "pass_tds", "pass_int": "pass_ints",
+    "rush_yd": "rush_yds", "rush_td": "rush_tds",
+    "rec_yd": "rec_yds", "rec_td": "rec_tds", "rec": "receptions",
+    "fum_lost": "fumbles_lost",
+}
+STAT_KEYS = list(STAT_MAP.values())
 
-def http_get(url: str) -> str:
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+
+def http_json(url: str):
+    req = Request(url, headers={"User-Agent": USER_AGENT,
+                                "Accept": "application/json"})
     try:
-        with urlopen(req, timeout=30) as resp:
-            return resp.read().decode("utf-8", errors="replace")
+        with urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
     except HTTPError as e:
         print(f"  HTTP {e.code} for {url}", file=sys.stderr)
         raise
     except URLError as e:
-        print(f"  URL error: {e}", file=sys.stderr)
+        print(f"  URL error for {url}: {e}", file=sys.stderr)
         raise
 
 
-# ── HTML parsing ──────────────────────────────────────────────────────────────
-
-
-class ProjectionsTableParser(HTMLParser):
-    """Pull the #data table out of a FantasyPros projections page.
-
-    Output: self.rows is a list of lists — each inner list is the raw cell
-    text in column order. The first cell is always the Player cell.
-    Keeping positional (not dict-keyed) because FP repeats header labels
-    like ATT/YDS/TDS across passing AND rushing groups.
-    """
-
-    def __init__(self):
-        super().__init__()
-        self.in_target_table = False
-        self.in_thead = False
-        self.in_tbody = False
-        self.in_tr = False
-        self.in_th = False
-        self.in_td = False
-        self.cur_row: list[str] = []
-        self.cur_cell: list[str] = []
-        self.rows: list[list[str]] = []
-        # The LAST header row is the one with the stat labels; FantasyPros puts
-        # a grouping row ("PASSING | RUSHING | MISC") above it.
-        self.header_rows: list[list[str]] = []
-
-    def handle_starttag(self, tag, attrs):
-        d = dict(attrs)
-        if tag == "table" and d.get("id") == "data":
-            self.in_target_table = True
-        if not self.in_target_table:
-            return
-        if tag == "thead":
-            self.in_thead = True
-        elif tag == "tbody":
-            self.in_tbody = True
-        elif tag == "tr":
-            self.in_tr = True
-            self.cur_row = []
-        elif tag == "th":
-            self.in_th = True
-            self.cur_cell = []
-        elif tag == "td":
-            self.in_td = True
-            self.cur_cell = []
-
-    def handle_endtag(self, tag):
-        if not self.in_target_table:
-            return
-        if tag == "table":
-            self.in_target_table = False
-        elif tag == "thead":
-            self.in_thead = False
-        elif tag == "tbody":
-            self.in_tbody = False
-        elif tag == "tr":
-            self.in_tr = False
-            if self.in_tbody and self.cur_row:
-                self.rows.append(self.cur_row[:])
-            elif self.in_thead and self.cur_row:
-                self.header_rows.append(self.cur_row[:])
-        elif tag == "th":
-            if self.in_thead:
-                self.cur_row.append("".join(self.cur_cell).strip())
-            self.in_th = False
-        elif tag == "td":
-            if self.in_tbody:
-                self.cur_row.append("".join(self.cur_cell).strip())
-            self.in_td = False
-
-    def handle_data(self, data):
-        if self.in_th or self.in_td:
-            self.cur_cell.append(data)
-
-
-# ── Stat extraction ───────────────────────────────────────────────────────────
-
-
-def parse_float(s: str) -> float:
-    if not s:
-        return 0.0
-    s = s.replace(",", "").strip()
+def current_season() -> str:
+    """The NFL season Sleeper is on ("2026"), or this calendar year's."""
     try:
-        return float(s)
-    except ValueError:
-        return 0.0
+        season = str(http_json(STATE_URL).get("season") or "")
+        if season.isdigit():
+            return season
+    except Exception as e:  # the projections call will report a real outage
+        print(f"  could not read Sleeper's season ({e}); using the year",
+              file=sys.stderr)
+    return str(datetime.now(timezone.utc).year)
 
 
-def extract_name_and_team(player_cell: str) -> tuple[str, str]:
-    """FantasyPros player cell is like 'Josh Allen BUF' or 'Joe Burrow CIN'.
-    The HTML often joins the name and team with no separator after stripping tags."""
-    txt = re.sub(r"\s+", " ", player_cell).strip()
-    # Trailing 2-3 letter team abbreviation
-    m = re.match(r"^(.*?)([A-Z]{2,3})$", txt)
-    if m:
-        return m.group(1).strip(), m.group(2)
-    return txt, ""
-
-
-# Column lookup: each position has its own column layout.
-# We map *which raw header label* contains each stat.
-# FantasyPros sometimes uses identical column headers (e.g. ATT for passing AND rushing)
-# so we have to dedupe by position in the header row.
-def stat_columns(header: list[str], pos: str) -> dict:
-    """Map our stat keys to column indices, using the header labels.
-
-    Indices used to be hardcoded, and FantasyPros inserted a BYE column at
-    index 1. Every stat then read one column to its left: passing yards landed
-    in pass_tds, so Drake Maye came back with 4142.7 passing touchdowns and a
-    projection of 19,415 points. Nothing downstream noticed, because nothing
-    downstream knew what a plausible number looked like.
-
-    The labels repeat across stat groups -- ATT, YDS and TDS appear under both
-    PASSING and RUSHING -- so position alone is not enough to identify a column.
-    What disambiguates them is order: the groups always run passing, then
-    rushing, then receiving, in the layout each position uses. So this walks the
-    header left to right and assigns each repeated label to the next group in
-    that position's sequence.
-    """
-    # Which stat group each repeated label belongs to, in header order.
-    GROUPS = {
-        "qb": ["pass", "rush"],
-        "rb": ["rush", "rec"],
-        "wr": ["rec", "rush"],
-        "te": ["rec"],
-    }
-    # Label -> our key, per group.
-    KEYS = {
-        "pass": {"YDS": "pass_yds", "TDS": "pass_tds", "INTS": "pass_ints",
-                 "INT": "pass_ints"},
-        "rush": {"YDS": "rush_yds", "TDS": "rush_tds"},
-        "rec": {"YDS": "rec_yds", "TDS": "rec_tds", "REC": "receptions"},
-    }
-    groups = GROUPS.get(pos, [])
-    cols: dict[str, int] = {}
-    gi = 0
-    seen_in_group: set[str] = set()
-
-    for i, raw in enumerate(header):
-        label = raw.strip().upper()
-        if label in ("PLAYER", "BYE", ""):
-            continue
-        if label == "FL":
-            cols["fumbles_lost"] = i
-            continue
-        if label == "FPTS":
-            cols["fpts"] = i
-            continue
-        if label in ("ATT", "CMP"):
-            # Attempts and completions are not scored, but ATT marks the start
-            # of a new group for every position whose groups begin with it.
-            if label == "ATT" and seen_in_group:
-                gi += 1
-                seen_in_group = set()
-            continue
-        if gi >= len(groups):
-            continue
-        group = groups[gi]
-        # REC opens the receiving group for RB, where it follows rushing.
-        if label == "REC" and group != "rec" and "rec" in groups:
-            gi = groups.index("rec")
-            group = "rec"
-            seen_in_group = set()
-        if label in seen_in_group:
-            gi += 1
-            seen_in_group = set()
-            if gi >= len(groups):
-                continue
-            group = groups[gi]
-        key = KEYS.get(group, {}).get(label)
-        if key and key not in cols:
-            cols[key] = i
-            seen_in_group.add(label)
-    return cols
-
-
-# Sanity bounds for a FULL SEASON projection. A layout change shifts columns
-# rather than emptying them, so the failure mode is a plausible-looking number
-# in the wrong field -- which only a range check catches.
+# Sanity bounds for a FULL SEASON projection. A feed change is more likely to
+# put a number in the wrong field (or a weekly figure in a season one) than to
+# empty it, and only a range check catches that.
 STAT_BOUNDS = {
     "pass_yds": 6000.0, "pass_tds": 70.0, "pass_ints": 40.0,
     "rush_yds": 2500.0, "rush_tds": 35.0,
@@ -246,64 +101,59 @@ def implausible(stats: dict) -> str | None:
     return None
 
 
-def collect_stats(rows: list[list[str]], header: list[str], pos: str) -> list[dict]:
-    """Convert raw FantasyPros rows to normalized stat dicts."""
-    cols = stat_columns(header, pos)
-    if not cols:
-        print(f"  {pos.upper()}: could not map any columns from header "
-              f"{header!r}", file=sys.stderr)
-        return []
+def num(v) -> float:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return 0.0
+    return f if f == f else 0.0  # NaN -> 0
 
-    def cell(cells: list[str], key: str) -> float:
-        i = cols.get(key)
-        if i is None or i >= len(cells):
-            return 0.0
-        return parse_float(cells[i])
 
-    out = []
-    rejected = 0
-    for cells in rows:
-        if not cells:
+def parse_rows(rows: list) -> list[dict]:
+    """Sleeper projection rows -> our player dicts.
+
+    Kept: one of the four positions, on a team, with some projected yardage,
+    catches or touchdowns. Sleeper lists ~3,100 players including retirees and
+    free agents with empty stat lines; those are not projections of anything.
+    """
+    out, rejected, seen = [], 0, set()
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
             continue
-        name, team = extract_name_and_team(cells[0])
+        p = r.get("player") or {}
+        pos = (p.get("position") or "").upper()
+        team = r.get("team") or p.get("team")
+        if pos not in POSITIONS or not team:
+            continue
+        name = " ".join(x for x in (p.get("first_name"), p.get("last_name"))
+                        if x).strip()
         if not name:
             continue
-
-        stats = {
-            "pass_yds": cell(cells, "pass_yds"),
-            "pass_tds": cell(cells, "pass_tds"),
-            "pass_ints": cell(cells, "pass_ints"),
-            "rush_yds": cell(cells, "rush_yds"),
-            "rush_tds": cell(cells, "rush_tds"),
-            "rec_yds": cell(cells, "rec_yds"),
-            "rec_tds": cell(cells, "rec_tds"),
-            "receptions": cell(cells, "receptions"),
-            "fumbles_lost": cell(cells, "fumbles_lost"),
-        }
-
+        raw = r.get("stats") or {}
+        stats = {ours: round(num(raw.get(theirs)), 1)
+                 for theirs, ours in STAT_MAP.items()}
+        if not any(stats[k] for k in STAT_KEYS if k != "fumbles_lost"):
+            continue
         bad = implausible(stats)
         if bad:
             if rejected == 0:
-                print(f"  {pos.upper()}: {name} has {bad} -- column mapping is "
-                      f"probably wrong for this layout", file=sys.stderr)
+                print(f"  {name}: {bad} -- the feed's fields may have changed",
+                      file=sys.stderr)
             rejected += 1
             continue
-
-        i = cols.get("fpts")
-        fp_consensus = parse_float(cells[i]) if i is not None and i < len(cells) \
-            else parse_float(cells[-1])
-
+        key = (name.lower(), pos)
+        if key in seen:  # a duplicate row would double-count a player
+            continue
+        seen.add(key)
         out.append({
             "name": name,
             "team": team,
-            "position": pos.upper(),
+            "position": pos,
             "stats": stats,
-            "fp_consensus": fp_consensus,
+            "sleeper_id": str(r.get("player_id") or ""),
         })
-
     if rejected:
-        print(f"  {pos.upper()}: dropped {rejected} rows as implausible",
-              file=sys.stderr)
+        print(f"  dropped {rejected} rows as implausible", file=sys.stderr)
     return out
 
 
@@ -336,41 +186,28 @@ def fantasy_points(stats: dict, fmt: str) -> float:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 
-def fetch_position(pos: str) -> list[dict]:
-    url = URL_TEMPLATE.format(pos=pos)
-    print(f"  Fetching {pos.upper()}: {url}")
-    html = http_get(url)
-    parser = ProjectionsTableParser()
-    parser.feed(html)
-    if not parser.rows:
-        print(f"  WARNING: no rows parsed for {pos}")
-        return []
-    # The stat labels are on the LAST header row; the one above groups them
-    # into PASSING / RUSHING / RECEIVING.
-    header = parser.header_rows[-1] if parser.header_rows else []
-    if not header:
-        print(f"  WARNING: no header row for {pos}; cannot map columns")
-        return []
-    return collect_stats(parser.rows, header, pos)
+def fetch_rows(season: str) -> list:
+    query = urlencode([("season_type", "regular")] +
+                      [("position[]", pos) for pos in POSITIONS])
+    url = PROJ_URL.format(season=season) + "?" + query
+    print(f"  Fetching {url}")
+    return http_json(url)
 
 
 def main():
-    print("Scraping FantasyPros consensus projections…")
-    all_players = []
-    for pos in POSITIONS:
-        try:
-            players = fetch_position(pos)
-            print(f"    {len(players)} {pos.upper()}s")
-            all_players.extend(players)
-        except Exception as e:
-            print(f"  ERROR fetching {pos}: {e}", file=sys.stderr)
-        time.sleep(1.0)  # gentle pacing
+    print(f"Fetching {SOURCE} season projections…")
+    season = current_season()
+    try:
+        rows = fetch_rows(season)
+    except Exception as e:
+        print(f"  ERROR fetching projections: {e}", file=sys.stderr)
+        rows = []
+    players = parse_rows(rows)
+    counts = {pos: sum(p["position"] == pos for p in players) for pos in POSITIONS}
+    print("  " + ", ".join(f"{n} {pos}s" for pos, n in counts.items()))
 
-    # Compute fantasy points
     output_players = []
-    for p in all_players:
-        if not any(p["stats"].values()):
-            continue  # skip blank rows
+    for p in players:
         output_players.append({
             "name": p["name"],
             "team": p["team"],
@@ -381,16 +218,16 @@ def main():
                 "half":     fantasy_points(p["stats"], "half"),
                 "standard": fantasy_points(p["stats"], "standard"),
             },
-            "fp_consensus": p["fp_consensus"],
+            "sleeper_id": p["sleeper_id"],
         })
 
-    # Sort by PPR descending
-    output_players.sort(key=lambda x: x["projections"]["ppr"], reverse=True)
+    # Sort by PPR descending, name to break ties so a rerun is byte-stable.
+    output_players.sort(key=lambda x: (-x["projections"]["ppr"], x["name"]))
 
     payload = {
         "lastUpdated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "season": "2026",
-        "source": "FantasyPros consensus",
+        "season": season,
+        "source": SOURCE,
         "playerCount": len(output_players),
         "players": output_players,
     }

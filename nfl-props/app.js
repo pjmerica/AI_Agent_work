@@ -307,7 +307,7 @@
         if (fp)   cache["data"] = fp;
         if (clay) cache["clay"] = clay;
         cache["aggregated"] = buildAggregated([
-          { label: "FantasyPros", data: fp },
+          { label: "Sleeper", data: fp },
           { label: "Clay",        data: clay },
         ]);
         raw = cache["aggregated"];
@@ -359,7 +359,7 @@
     }
 
     $playerCount.textContent = raw.playerCount || (raw.players || []).length;
-    if ($eventCount) $eventCount.textContent = raw.source || "FantasyPros";
+    if ($eventCount) $eventCount.textContent = raw.source || "Sleeper";
     $lastUpdated.textContent = raw.lastUpdated
       ? new Date(raw.lastUpdated).toLocaleString()
       : "never";
@@ -901,7 +901,7 @@
     // same canonical names.
     if (!cache["aggregated"]) {
       cache["aggregated"] = buildAggregated([
-        { label: "FantasyPros", data: cache["data"] },
+        { label: "Sleeper", data: cache["data"] },
         { label: "Clay",        data: cache["clay"] },
       ]);
     }
@@ -930,7 +930,7 @@
       }
     };
 
-    attribute(cache["data"], "FantasyPros");
+    attribute(cache["data"], "Sleeper");
     attribute(cache["clay"], "Clay");
 
     const rows = [];
@@ -1537,7 +1537,7 @@
     // Make sure aggregated is built for the tier + distribution + violin charts
     if (!cache["aggregated"]) {
       cache["aggregated"] = buildAggregated([
-        { label: "FantasyPros", data: cache["data"] },
+        { label: "Sleeper", data: cache["data"] },
         { label: "Clay",        data: cache["clay"] },
       ]);
     }
@@ -1596,6 +1596,18 @@
    */
   function lookupProjExact(lut, name) {
     return lut.byKey.get(normPlayerName(name)) || null;
+  }
+
+  /* A position from the projection files: exact name matches before loose
+   * ones, Clay before data.json. data.json went from 40 rows to ~520 on
+   * 2026-12-05 (Sleeper's RotoWire projections replaced FantasyPros), and a
+   * loose hit there must not outrank an exact Clay row -- the loose key
+   * called Kyle Williams an RB, from Kyren Williams's row.
+   */
+  function projPositionOf(name, clayLut, fpLut) {
+    const row = lookupProjExact(clayLut, name) || lookupProjExact(fpLut, name) ||
+                lookupProj(clayLut, name) || lookupProj(fpLut, name);
+    return (row && row.position) || null;
   }
 
   /* Per-game baseline from a season projection.
@@ -1713,9 +1725,7 @@
       // Kalshi carries no position; backfill it from the projection files, which
       // are loaded for that purpose only — they are not shown as columns.
       if (!r.position) {
-        const fp   = lookupProj(fpLut, r.name);
-        const clay = lookupProj(clayLut, r.name);
-        r.position = (fp && fp.position) || (clay && clay.position) || null;
+        r.position = projPositionOf(r.name, clayLut, fpLut);
       }
 
       if (vegasPos !== "ALL" && r.position !== vegasPos) continue;
@@ -2747,26 +2757,34 @@
                      p.stats.any_tds.line != null;
 
       // Fill usage from the season projection when only a touchdown is priced.
-      // Clay first because it covers 424 players against the FantasyPros feed's
-      // 40. Exact name match only: a filled stat is a number, and the loose
-      // surname key is not safe for numbers.
+      // Clay first; data.json (Sleeper's RotoWire season projections since
+      // 2026-12-05, ~520 players) fills the players Clay never listed. Exact
+      // name match only: a filled stat is a number, and the loose surname key
+      // is not safe for numbers.
       let filled = false;
       if (tdOnly) {
-        const perGame = projPerGame(lookupProjExact(clayLut, p.name)) ||
-                        projPerGame(lookupProjExact(fpLut, p.name));
+        const clayGame = projPerGame(lookupProjExact(clayLut, p.name));
+        const perGame = clayGame || projPerGame(lookupProjExact(fpLut, p.name));
+        const projFrom = clayGame ? "Mike Clay"
+          : ((cache["data"] || {}).source || "Season");
         if (perGame) {
           for (const [statKey, v] of Object.entries(perGame)) {
             if (p.stats[statKey] && p.stats[statKey].line != null) continue;
-            p.stats[statKey] = { line: v, lineSource: "projected" };
+            p.stats[statKey] = { line: v, lineSource: "projected", projFrom };
             filled = true;
           }
         }
       }
 
+      // Exact name matches first; the loose key called Kyle Williams an RB
+      // (Kyren Williams's row). Kept identical to lineup's (apps_agree).
+      const posRow = lookupProjExact(clayLut, p.name) ||
+                     lookupProjExact(fpLut, p.name) || clay || fp;
+
       pool.set(key, {
         name: p.name,
         matchup: p.matchup || "",
-        position: (fp && fp.position) || (clay && clay.position) || null,
+        position: (posRow && posRow.position) || null,
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
         tdOnly: tdOnly && !filled,
@@ -3558,12 +3576,11 @@
     const clayLut = buildProjLookup(cache["clay"]);
 
     let players = mw.players.map((p) => {
-      const fp = lookupProj(fpLut, p.name), clay = lookupProj(clayLut, p.name);
       // Weeks covered varies per player: a bye or an unpriced game means fewer.
       const weeks = Math.max(...Object.values(p.stats).map((s) => s.weeks || 0), 0);
       return {
         ...p,
-        position: (fp && fp.position) || (clay && clay.position) || null,
+        position: projPositionOf(p.name, clayLut, fpLut),
         weeks,
         points: multiPoints(p.stats, fmt),
       };
@@ -3688,8 +3705,9 @@
       } else if (s.lineSource === "dk-td") {
         detail = `DraftKings ${s.odds}`;
       } else if (s.lineSource === "projected") {
-        detail = "Mike Clay season projection / 17. No book posted this " +
-          "market, so this is a neutral-matchup baseline, not a price.";
+        detail = (s.projFrom || "Mike Clay") + " season projection / 17. " +
+          "No book posted this market, so this is a neutral-matchup " +
+          "baseline, not a price.";
       } else {
         detail = `${s.rungs} strikes`;
       }
@@ -3818,13 +3836,12 @@
     }
 
     let players = [...merged.values()].map((p) => {
-      const fp = lookupProj(fpLut, p.name), clay = lookupProj(clayLut, p.name);
       const priced = Object.values(p.stats).filter((s) => s.line != null);
       const tdOnly = priced.length === 1 &&
                      p.stats.any_tds && p.stats.any_tds.line != null;
       return {
         ...p,
-        position: (fp && fp.position) || (clay && clay.position) || null,
+        position: projPositionOf(p.name, clayLut, fpLut),
         points: weeklyPoints(p.stats, fmt),
         // A player with ONLY a touchdown market priced has no yardage or
         // reception credit at all, so their total is a floor, not a projection.
@@ -4030,7 +4047,7 @@
 
       const fp = lookupProj(fpLut, p.name), clay = lookupProj(clayLut, p.name);
       if (!p.position) {
-        p.position = (fp && fp.position) || (clay && clay.position) ||
+        p.position = projPositionOf(p.name, clayLut, fpLut) ||
                      (adpRec && adpRec.pos) || null;
       }
       const req = REQUIRED_STATS[p.position];

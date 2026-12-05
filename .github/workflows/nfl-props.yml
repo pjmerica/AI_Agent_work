@@ -100,7 +100,7 @@ jobs:
       - name: Install Python deps for Clay PDF parser
         run: pip install pdfplumber
 
-      - name: Scrape FantasyPros consensus projections
+      - name: Fetch Sleeper (RotoWire) season projections
         run: python scripts/fetch_nfl_projections.py
 
       - name: Scrape Mike Clay projections (ESPN PDF)

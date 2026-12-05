@@ -6,7 +6,7 @@ Running list of things to build on top of the season-long data in this folder.
 
 | File | Source | Players | Stats | Shape |
 |---|---|---|---|---|
-| `data.json` | FantasyPros consensus | 479 | full stat line | projections |
+| `data.json` | Sleeper (RotoWire); FantasyPros until 2026-12-05 | 519 | full stat line | projections |
 | `clay.json` | Mike Clay (ESPN) | 429 | full stat line | projections |
 | `vegas.json` | FanDuel | 92 | pass/rush yds+TDs, rec yds | single O/U line |
 | `kalshi.json` | Kalshi | 142 | + **receptions**, **rec TDs** | threshold ladder |
@@ -84,7 +84,7 @@ Blockers to solve first:
   so the unobserved head below the first strike wrecks the integral. Fixing this
   properly means fitting a distribution (lognormal for yards, negative binomial
   for TDs) to the observed rungs and taking its mean.
-- Missing stats would need filling from FantasyPros/Clay, which makes the result
+- Missing stats would need filling from Sleeper/Clay, which makes the result
   a hybrid rather than a pure market projection. Label it clearly if so.
 
 That distribution fit is the highest-value unlock here: it turns 4 sparse points
