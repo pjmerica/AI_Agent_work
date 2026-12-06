@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T17:40:04+00:00",
+  "lastUpdated": "2026-12-06T18:26:37+00:00",
   "season": "2026",
   "source": "The Odds API (per-game, multi-book)",
   "note": "Per-game player props aggregated across US sportsbooks. `line` is the median across books; min/max show the spread and `quotes` keeps each book's own number.",
@@ -15,18 +15,18 @@
     "pass_yds": 26
   },
   "bookCounts": {
-    "draftkings": 821,
-    "williamhill_us": 792,
-    "fanduel": 817,
-    "betonlineag": 756,
-    "betrivers": 718,
-    "betmgm": 751,
-    "circasports": 279,
-    "bovada": 805,
-    "fanatics": 434
+    "draftkings": 380,
+    "williamhill_us": 366,
+    "fanduel": 373,
+    "betonlineag": 357,
+    "betrivers": 344,
+    "betmgm": 348,
+    "circasports": 132,
+    "bovada": 374,
+    "fanatics": 206
   },
-  "quotaRemaining": "19024",
-  "quotaUsed": "976",
+  "quotaRemaining": "18986",
+  "quotaUsed": "1014",
   "players": [
     {
       "name": "AJ Dillon",
@@ -38,7 +38,7 @@
         "any_tds": {
           "line": 0.0366,
           "books": 5,
-          "min": 0.0306,
+          "min": 0.0339,
           "max": 0.058,
           "quotes": [
             {
@@ -48,8 +48,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0339,
+              "odds": 2700
             },
             {
               "book": "betmgm",
@@ -63,8 +63,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0414,
+              "odds": 2200
             }
           ]
         }
@@ -81,7 +81,7 @@
           "line": 0.4986,
           "books": 9,
           "min": 0.4726,
-          "max": 0.5608,
+          "max": 0.5643,
           "quotes": [
             {
               "book": "draftkings",
@@ -95,8 +95,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.4986,
-              "odds": 125
+              "line": 0.4853,
+              "odds": 130
             },
             {
               "book": "betonlineag",
@@ -105,8 +105,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.5608,
-              "odds": 105
+              "line": 0.5643,
+              "odds": 104
             },
             {
               "book": "betmgm",
@@ -159,7 +159,7 @@
             {
               "book": "betrivers",
               "line": 7.5,
-              "odds": -118
+              "odds": -117
             },
             {
               "book": "betmgm",
@@ -176,7 +176,7 @@
         "receptions": {
           "line": 1.604,
           "books": 8,
-          "min": 1.548,
+          "min": 1.535,
           "max": 1.646,
           "quotes": [
             {
@@ -199,14 +199,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.615,
-              "odds": -101,
+              "line": 1.608,
+              "odds": 100,
               "posted": 1.5
             },
             {
               "book": "betrivers",
-              "line": 1.548,
-              "odds": 108,
+              "line": 1.535,
+              "odds": 110,
               "posted": 1.5
             },
             {
@@ -258,7 +258,7 @@
             {
               "book": "betrivers",
               "line": 39.5,
-              "odds": -121
+              "odds": -124
             },
             {
               "book": "betmgm",
@@ -289,7 +289,7 @@
         "any_tds": {
           "line": 0.0477,
           "books": 8,
-          "min": 0.0414,
+          "min": 0.0454,
           "max": 0.0923,
           "quotes": [
             {
@@ -304,8 +304,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "betonlineag",
@@ -347,7 +347,7 @@
           "line": 0.1223,
           "books": 8,
           "min": 0.097,
-          "max": 0.1308,
+          "max": 0.1264,
           "quotes": [
             {
               "book": "draftkings",
@@ -386,8 +386,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1223,
+              "odds": 700
             }
           ]
         }
@@ -448,7 +448,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Amar Johnson",
@@ -495,7 +496,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ameer Abdullah",
@@ -677,7 +679,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Amon-Ra St. Brown",
@@ -837,7 +840,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Andrei Iosivas",
@@ -987,7 +991,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Anthony Tyus III",
@@ -999,7 +1004,7 @@
         "any_tds": {
           "line": 0.0531,
           "books": 7,
-          "min": 0.0414,
+          "min": 0.0381,
           "max": 0.064,
           "quotes": [
             {
@@ -1014,8 +1019,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "betonlineag",
@@ -1024,8 +1029,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0381,
+              "odds": 2400
             },
             {
               "book": "bovada",
@@ -1034,8 +1039,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0599,
+              "odds": 1500
             }
           ]
         }
@@ -1061,7 +1066,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Arizona Cardinals D/ST",
@@ -1152,7 +1158,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Atlanta Falcons Defense",
@@ -1179,7 +1186,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Audric Estime",
@@ -1274,7 +1282,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Austin Ekeler",
@@ -1456,7 +1465,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Austin Hooper",
@@ -1513,7 +1523,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Baker Mayfield",
@@ -1738,7 +1749,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Barion Brown",
@@ -1795,7 +1807,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bauer Sharp",
@@ -1852,7 +1865,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Beaux Collins",
@@ -1904,7 +1918,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ben Sinnott",
@@ -1961,7 +1976,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ben Yurosek",
@@ -1973,7 +1989,7 @@
         "any_tds": {
           "line": 0.0741,
           "books": 8,
-          "min": 0.0599,
+          "min": 0.064,
           "max": 0.0923,
           "quotes": [
             {
@@ -1988,8 +2004,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.064,
+              "odds": 1400
             },
             {
               "book": "betonlineag",
@@ -2231,7 +2247,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Blake Whiteheart",
@@ -2288,7 +2305,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bo Melton",
@@ -2345,7 +2363,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bo Nix",
@@ -2402,13 +2421,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2011,
-              "odds": 400
+              "line": 0.1928,
+              "odds": 420
             }
           ]
         },
         "pass_tds": {
-          "line": 1.535,
+          "line": 1.556,
           "books": 9,
           "min": 1.44,
           "max": 1.615,
@@ -2427,14 +2446,14 @@
             },
             {
               "book": "fanduel",
-              "line": 1.521,
-              "odds": 112,
+              "line": 1.508,
+              "odds": 114,
               "posted": 1.5
             },
             {
               "book": "betonlineag",
-              "line": 1.563,
-              "odds": 106,
+              "line": 1.556,
+              "odds": 107,
               "posted": 1.5
             },
             {
@@ -2463,8 +2482,8 @@
             },
             {
               "book": "fanatics",
-              "line": 1.535,
-              "odds": 110,
+              "line": 1.57,
+              "odds": 105,
               "posted": 1.5
             }
           ]
@@ -2518,7 +2537,7 @@
             {
               "book": "fanatics",
               "line": 200.5,
-              "odds": -115
+              "odds": -120
             }
           ]
         },
@@ -2566,7 +2585,7 @@
             {
               "book": "fanatics",
               "line": 5.5,
-              "odds": -155
+              "odds": -170
             }
           ]
         }
@@ -2622,7 +2641,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Brian Thomas Jr",
@@ -2766,7 +2786,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Britain Covey",
@@ -2778,7 +2799,7 @@
         "any_tds": {
           "line": 0.0414,
           "books": 7,
-          "min": 0.0339,
+          "min": 0.0328,
           "max": 0.0687,
           "quotes": [
             {
@@ -2813,8 +2834,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0328,
+              "odds": 2800
             }
           ]
         }
@@ -3032,7 +3053,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Brock Wright",
@@ -3089,7 +3111,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bryce Lance",
@@ -3146,7 +3169,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Bryce Young",
@@ -3209,7 +3233,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.142,
+          "line": 1.127,
           "books": 9,
           "min": 1.1,
           "max": 1.29,
@@ -3222,9 +3246,9 @@
             },
             {
               "book": "williamhill_us",
-              "line": 1.228,
-              "odds": -270,
-              "posted": 0.5
+              "line": 1.175,
+              "odds": 185,
+              "posted": 1.5
             },
             {
               "book": "fanduel",
@@ -3234,8 +3258,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.142,
-              "odds": 195,
+              "line": 1.115,
+              "odds": 204,
               "posted": 1.5
             },
             {
@@ -3264,15 +3288,15 @@
             },
             {
               "book": "fanatics",
-              "line": 1.203,
-              "odds": -260,
-              "posted": 0.5
+              "line": 1.127,
+              "odds": 200,
+              "posted": 1.5
             }
           ]
         },
         "pass_yds": {
           "line": 225.5,
-          "books": 9,
+          "books": 8,
           "min": 222.5,
           "max": 235.5,
           "quotes": [
@@ -3283,12 +3307,12 @@
             },
             {
               "book": "williamhill_us",
-              "line": 225.5,
+              "line": 227.5,
               "odds": -113
             },
             {
               "book": "fanduel",
-              "line": 226.5,
+              "line": 231.5,
               "odds": -113
             },
             {
@@ -3299,7 +3323,7 @@
             {
               "book": "betrivers",
               "line": 222.5,
-              "odds": -118
+              "odds": -117
             },
             {
               "book": "betmgm",
@@ -3315,11 +3339,6 @@
               "book": "bovada",
               "line": 235.5,
               "odds": 110
-            },
-            {
-              "book": "fanatics",
-              "line": 225.5,
-              "odds": -115
             }
           ]
         },
@@ -3371,7 +3390,7 @@
       "matchupLong": "Carolina Panthers @ Minnesota Vikings",
       "stats": {
         "any_tds": {
-          "line": 0.0414,
+          "line": 0.03975,
           "books": 8,
           "min": 0.0366,
           "max": 0.0477,
@@ -3413,8 +3432,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -3626,7 +3645,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Buffalo Bills D/ST",
@@ -3742,7 +3762,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "CJ Williams",
@@ -3794,7 +3815,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cade Otton",
@@ -3950,7 +3972,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Caleb Douglas",
@@ -3962,7 +3985,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 8,
-          "min": 0.1585,
+          "min": 0.1655,
           "max": 0.1731,
           "quotes": [
             {
@@ -4002,8 +4025,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1655,
+              "odds": 500
             }
           ]
         },
@@ -4056,7 +4079,7 @@
           ]
         },
         "receptions": {
-          "line": 3.404,
+          "line": 3.435,
           "books": 7,
           "min": 3.395,
           "max": 3.509,
@@ -4081,8 +4104,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.404,
-              "odds": 115,
+              "line": 3.435,
+              "odds": 112,
               "posted": 3.5
             },
             {
@@ -4330,7 +4353,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Calvin Ridley",
@@ -4469,7 +4493,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cam Grandy",
@@ -4526,7 +4551,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cam Ward",
@@ -4746,7 +4772,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cameron Latu",
@@ -4758,7 +4785,7 @@
         "any_tds": {
           "line": 0.0231,
           "books": 8,
-          "min": 0.0155,
+          "min": 0.0185,
           "max": 0.0317,
           "quotes": [
             {
@@ -4798,8 +4825,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0231,
+              "odds": 4000
             }
           ]
         }
@@ -4968,7 +4995,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Carolina Panthers D/ST",
@@ -4981,7 +5009,7 @@
           "line": 0.1407,
           "books": 3,
           "min": 0.1407,
-          "max": 0.1585,
+          "max": 0.1461,
           "quotes": [
             {
               "book": "draftkings",
@@ -4995,8 +5023,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1585,
-              "odds": 525
+              "line": 0.1461,
+              "odds": 575
             }
           ]
         }
@@ -5079,7 +5107,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Charlie Kolar",
@@ -5229,7 +5258,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Charlie Woerner",
@@ -5286,7 +5316,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chase Brown",
@@ -5489,7 +5520,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chicago Bears D/ST",
@@ -5521,7 +5553,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chicago Bears Defense",
@@ -5548,7 +5581,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Bell",
@@ -5558,7 +5592,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.09465,
+          "line": 0.0923,
           "books": 8,
           "min": 0.0879,
           "max": 0.1023,
@@ -5600,8 +5634,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0923,
+              "odds": 950
             }
           ]
         },
@@ -5649,7 +5683,7 @@
           ]
         },
         "receptions": {
-          "line": 2.238,
+          "line": 2.276,
           "books": 7,
           "min": 2.075,
           "max": 2.331,
@@ -5662,8 +5696,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 2.238,
-              "odds": 144,
+              "line": 2.276,
+              "odds": 138,
               "posted": 2.5
             },
             {
@@ -5674,8 +5708,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.257,
-              "odds": 141,
+              "line": 2.29,
+              "odds": 136,
               "posted": 2.5
             },
             {
@@ -5750,7 +5784,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Brooks",
@@ -5807,7 +5842,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Godwin",
@@ -5962,7 +5998,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Manhertz",
@@ -6019,7 +6056,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Olave",
@@ -6179,7 +6217,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chris Rodriguez Jr.",
@@ -6360,7 +6399,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Christian McCaffrey",
@@ -6573,7 +6613,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Christian Watson",
@@ -6733,7 +6774,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Chuba Hubbard",
@@ -6745,8 +6787,8 @@
         "any_tds": {
           "line": 0.6979,
           "books": 9,
-          "min": 0.6431,
-          "max": 0.7279,
+          "min": 0.6328,
+          "max": 0.722,
           "quotes": [
             {
               "book": "draftkings",
@@ -6770,8 +6812,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.6431,
-              "odds": -118
+              "line": 0.6328,
+              "odds": -115
             },
             {
               "book": "betmgm",
@@ -6790,8 +6832,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.7279,
-              "odds": -145
+              "line": 0.6979,
+              "odds": -135
             }
           ]
         },
@@ -6824,7 +6866,7 @@
             {
               "book": "betrivers",
               "line": 18.5,
-              "odds": -113
+              "odds": -112
             },
             {
               "book": "betmgm",
@@ -6907,7 +6949,7 @@
             {
               "book": "williamhill_us",
               "line": 69.5,
-              "odds": -121
+              "odds": -120
             },
             {
               "book": "fanduel",
@@ -6922,7 +6964,7 @@
             {
               "book": "betrivers",
               "line": 69.5,
-              "odds": -129
+              "odds": -125
             },
             {
               "book": "betmgm",
@@ -6973,7 +7015,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cincinnati Bengals Defense",
@@ -7000,7 +7043,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cleveland Browns D/ST",
@@ -7032,7 +7076,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cleveland Browns Defense",
@@ -7059,7 +7104,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Cody White",
@@ -7069,7 +7115,7 @@
       "matchupLong": "Carolina Panthers @ Minnesota Vikings",
       "stats": {
         "any_tds": {
-          "line": 0.051699999999999996,
+          "line": 0.0533,
           "books": 6,
           "min": 0.0454,
           "max": 0.0599,
@@ -7101,8 +7147,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0599,
+              "odds": 1500
             }
           ]
         }
@@ -7223,7 +7269,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Colson Yankoff",
@@ -7275,7 +7322,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Corey Kiner",
@@ -7422,8 +7470,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2494,
-              "odds": 310
+              "line": 0.2563,
+              "odds": 300
             }
           ]
         },
@@ -7739,7 +7787,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "DJ Herman",
@@ -7786,8 +7835,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0206,
-              "odds": 4500
+              "line": 0.0231,
+              "odds": 4000
             }
           ]
         }
@@ -8045,15 +8094,15 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2563,
-              "odds": 300
+              "line": 0.2494,
+              "odds": 310
             }
           ]
         },
         "rec_yds": {
-          "line": 38.5,
+          "line": 38.0,
           "books": 8,
-          "min": 37.5,
+          "min": 36.5,
           "max": 38.5,
           "quotes": [
             {
@@ -8064,17 +8113,17 @@
             {
               "book": "williamhill_us",
               "line": 37.5,
-              "odds": -112
+              "odds": -110
             },
             {
               "book": "fanduel",
-              "line": 38.5,
+              "line": 36.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
               "line": 38.5,
-              "odds": -110
+              "odds": -108
             },
             {
               "book": "betrivers",
@@ -8099,7 +8148,7 @@
           ]
         },
         "receptions": {
-          "line": 3.225,
+          "line": 3.209,
           "books": 7,
           "min": 3.052,
           "max": 3.31,
@@ -8118,8 +8167,8 @@
             },
             {
               "book": "fanduel",
-              "line": 3.25,
-              "odds": 132,
+              "line": 3.201,
+              "odds": 138,
               "posted": 3.5
             },
             {
@@ -8276,7 +8325,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Darius Cooper",
@@ -8288,7 +8338,7 @@
         "any_tds": {
           "line": 0.2149,
           "books": 8,
-          "min": 0.1851,
+          "min": 0.1889,
           "max": 0.2494,
           "quotes": [
             {
@@ -8313,8 +8363,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1851,
-              "odds": 440
+              "line": 0.1889,
+              "odds": 430
             },
             {
               "book": "betmgm",
@@ -8328,8 +8378,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2149,
-              "odds": 370
+              "line": 0.2011,
+              "odds": 400
             }
           ]
         },
@@ -8362,12 +8412,12 @@
             {
               "book": "betrivers",
               "line": 20.5,
-              "odds": -167
+              "odds": -175
             },
             {
               "book": "betmgm",
-              "line": 25.5,
-              "odds": -115
+              "line": 24.5,
+              "odds": -120
             },
             {
               "book": "bovada",
@@ -8382,9 +8432,9 @@
           ]
         },
         "receptions": {
-          "line": 2.2664999999999997,
+          "line": 2.263,
           "books": 8,
-          "min": 2.238,
+          "min": 2.231,
           "max": 2.491,
           "quotes": [
             {
@@ -8419,8 +8469,8 @@
             },
             {
               "book": "betmgm",
-              "line": 2.296,
-              "odds": 135,
+              "line": 2.263,
+              "odds": 140,
               "posted": 2.5
             },
             {
@@ -8431,8 +8481,8 @@
             },
             {
               "book": "fanatics",
-              "line": 2.263,
-              "odds": 140,
+              "line": 2.231,
+              "odds": 145,
               "posted": 2.5
             }
           ]
@@ -8582,7 +8632,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Darren Waller",
@@ -8634,13 +8685,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1585,
+              "odds": 525
             }
           ]
         },
         "rec_yds": {
-          "line": 22.5,
+          "line": 22.0,
           "books": 8,
           "min": 21.5,
           "max": 25.5,
@@ -8657,18 +8708,18 @@
             },
             {
               "book": "fanduel",
-              "line": 22.5,
+              "line": 23.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
-              "line": 22.5,
-              "odds": -114
+              "line": 21.5,
+              "odds": -118
             },
             {
               "book": "betrivers",
               "line": 21.5,
-              "odds": -118
+              "odds": -117
             },
             {
               "book": "betmgm",
@@ -8688,7 +8739,7 @@
           ]
         },
         "receptions": {
-          "line": 2.303,
+          "line": 2.331,
           "books": 7,
           "min": 2.263,
           "max": 2.447,
@@ -8707,20 +8758,20 @@
             },
             {
               "book": "fanduel",
-              "line": 2.303,
-              "odds": 134,
+              "line": 2.407,
+              "odds": 120,
               "posted": 2.5
             },
             {
               "book": "betonlineag",
-              "line": 2.331,
-              "odds": 130,
+              "line": 2.346,
+              "odds": 128,
               "posted": 2.5
             },
             {
               "book": "betrivers",
-              "line": 2.346,
-              "odds": 128,
+              "line": 2.331,
+              "odds": 130,
               "posted": 2.5
             },
             {
@@ -8794,7 +8845,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "David Njoku",
@@ -8944,7 +8996,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dawson Knox",
@@ -8996,8 +9049,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1407,
+              "odds": 600
             }
           ]
         },
@@ -9025,7 +9078,7 @@
             {
               "book": "betonlineag",
               "line": 9.5,
-              "odds": -116
+              "odds": -118
             },
             {
               "book": "betrivers",
@@ -9151,7 +9204,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "DeMario Douglas",
@@ -9163,7 +9217,7 @@
         "any_tds": {
           "line": 0.1434,
           "books": 8,
-          "min": 0.1308,
+          "min": 0.1223,
           "max": 0.1781,
           "quotes": [
             {
@@ -9178,8 +9232,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1223,
+              "odds": 700
             },
             {
               "book": "betonlineag",
@@ -9314,7 +9368,7 @@
           "line": 0.3835,
           "books": 9,
           "min": 0.3757,
-          "max": 0.4538,
+          "max": 0.4607,
           "quotes": [
             {
               "book": "draftkings",
@@ -9328,8 +9382,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.3835,
-              "odds": 180
+              "line": 0.3757,
+              "odds": 185
             },
             {
               "book": "betonlineag",
@@ -9338,8 +9392,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.4538,
-              "odds": 143
+              "line": 0.4607,
+              "odds": 140
             },
             {
               "book": "betmgm",
@@ -9392,7 +9446,7 @@
             {
               "book": "betrivers",
               "line": 72.5,
-              "odds": -117
+              "odds": -118
             },
             {
               "book": "betmgm",
@@ -9415,7 +9469,7 @@
           "line": 5.567,
           "books": 7,
           "min": 5.538,
-          "max": 5.783,
+          "max": 5.808,
           "quotes": [
             {
               "book": "draftkings",
@@ -9443,8 +9497,8 @@
             },
             {
               "book": "betrivers",
-              "line": 5.783,
-              "odds": -118,
+              "line": 5.808,
+              "odds": -120,
               "posted": 5.5
             },
             {
@@ -9473,7 +9527,7 @@
         "any_tds": {
           "line": 0.049,
           "books": 8,
-          "min": 0.0414,
+          "min": 0.0366,
           "max": 0.1585,
           "quotes": [
             {
@@ -9488,8 +9542,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "betonlineag",
@@ -9513,8 +9567,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -9575,7 +9629,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Denver Broncos D/ST",
@@ -9767,7 +9822,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Detroit Lions D/ST",
@@ -9799,7 +9855,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Detroit Lions Defense",
@@ -9826,7 +9883,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Devaughn Vele",
@@ -9981,7 +10039,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Devin Singletary",
@@ -10179,7 +10238,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dillon Bell",
@@ -10226,7 +10286,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dohnte Meyers",
@@ -10376,7 +10437,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Drake London",
@@ -10536,7 +10598,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Drew Sample",
@@ -10588,7 +10651,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dyami Brown",
@@ -10727,7 +10791,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Dylan Sampson",
@@ -10915,7 +10980,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Efton Chism III",
@@ -10925,7 +10991,7 @@
       "matchupLong": "Buffalo Bills @ New England Patriots",
       "stats": {
         "any_tds": {
-          "line": 0.0565,
+          "line": 0.0547,
           "books": 8,
           "min": 0.0503,
           "max": 0.097,
@@ -10942,8 +11008,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "betonlineag",
@@ -10984,7 +11050,7 @@
         "any_tds": {
           "line": 0.1434,
           "books": 8,
-          "min": 0.1308,
+          "min": 0.1407,
           "max": 0.1655,
           "quotes": [
             {
@@ -10999,8 +11065,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1407,
+              "odds": 600
             },
             {
               "book": "betonlineag",
@@ -11024,8 +11090,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1407,
+              "odds": 600
             }
           ]
         },
@@ -11098,8 +11164,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.303,
-              "odds": 134,
+              "line": 2.29,
+              "odds": 136,
               "posted": 2.5
             },
             {
@@ -11134,13 +11200,13 @@
         "any_tds": {
           "line": 0.1082,
           "books": 8,
-          "min": 0.097,
+          "min": 0.1023,
           "max": 0.1308,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.1023,
+              "odds": 850
             },
             {
               "book": "williamhill_us",
@@ -11169,8 +11235,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.1052,
+              "odds": 825
             },
             {
               "book": "fanatics",
@@ -11180,15 +11246,15 @@
           ]
         },
         "rec_yds": {
-          "line": 8.5,
+          "line": 9.0,
           "books": 6,
           "min": 8.5,
-          "max": 8.5,
+          "max": 9.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 8.5,
-              "odds": -117
+              "line": 9.5,
+              "odds": -114
             },
             {
               "book": "williamhill_us",
@@ -11202,8 +11268,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 8.5,
-              "odds": -116
+              "line": 9.5,
+              "odds": -115
             },
             {
               "book": "betmgm",
@@ -11212,21 +11278,21 @@
             },
             {
               "book": "bovada",
-              "line": 8.5,
-              "odds": -120
+              "line": 9.5,
+              "odds": -115
             }
           ]
         },
         "receptions": {
-          "line": 1.2835,
+          "line": 1.303,
           "books": 6,
-          "min": 1.229,
-          "max": 1.294,
+          "min": 1.29,
+          "max": 1.317,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 1.233,
-              "odds": 169,
+              "line": 1.312,
+              "odds": 150,
               "posted": 1.5
             },
             {
@@ -11243,8 +11309,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.277,
-              "odds": 158,
+              "line": 1.317,
+              "odds": 149,
               "posted": 1.5
             },
             {
@@ -11255,8 +11321,8 @@
             },
             {
               "book": "bovada",
-              "line": 1.229,
-              "odds": 170,
+              "line": 1.312,
+              "odds": 150,
               "posted": 1.5
             }
           ]
@@ -11416,7 +11482,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Elijah Higgins",
@@ -11426,10 +11493,10 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0923,
+          "line": 0.09465,
           "books": 8,
           "min": 0.0879,
-          "max": 0.1889,
+          "max": 0.1851,
           "quotes": [
             {
               "book": "draftkings",
@@ -11438,8 +11505,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.0923,
-              "odds": 950
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "fanduel",
@@ -11453,8 +11520,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1889,
-              "odds": 430
+              "line": 0.1851,
+              "odds": 440
             },
             {
               "book": "betmgm",
@@ -11502,7 +11569,7 @@
             {
               "book": "betrivers",
               "line": 8.5,
-              "odds": -130
+              "odds": -129
             },
             {
               "book": "betmgm",
@@ -11517,9 +11584,9 @@
           ]
         },
         "receptions": {
-          "line": 1.365,
+          "line": 1.36,
           "books": 7,
-          "min": 1.36,
+          "min": 1.355,
           "max": 1.412,
           "quotes": [
             {
@@ -11542,8 +11609,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.365,
-              "odds": 139,
+              "line": 1.355,
+              "odds": 141,
               "posted": 1.5
             },
             {
@@ -11576,15 +11643,15 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.061950000000000005,
+          "line": 0.0687,
           "books": 8,
           "min": 0.0531,
-          "max": 0.1023,
+          "max": 0.0923,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0687,
+              "odds": 1300
             },
             {
               "book": "williamhill_us",
@@ -11603,18 +11670,18 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "betmgm",
-              "line": 0.1023,
-              "odds": 850
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "bovada",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0687,
+              "odds": 1300
             },
             {
               "book": "fanatics",
@@ -11624,7 +11691,7 @@
           ]
         },
         "rec_yds": {
-          "line": 8.5,
+          "line": 7.5,
           "books": 6,
           "min": 6.5,
           "max": 8.5,
@@ -11632,12 +11699,12 @@
             {
               "book": "draftkings",
               "line": 8.5,
-              "odds": -115
+              "odds": -112
             },
             {
               "book": "williamhill_us",
-              "line": 7.5,
-              "odds": -114
+              "line": 6.5,
+              "odds": -120
             },
             {
               "book": "fanduel",
@@ -11646,38 +11713,38 @@
             },
             {
               "book": "betonlineag",
-              "line": 8.5,
-              "odds": -118
+              "line": 7.5,
+              "odds": -108
             },
             {
               "book": "betmgm",
-              "line": 8.5,
-              "odds": -105
+              "line": 7.5,
+              "odds": -111
             },
             {
               "book": "bovada",
               "line": 8.5,
-              "odds": -120
+              "odds": -115
             }
           ]
         },
         "receptions": {
-          "line": 1.212,
+          "line": 1.1044999999999998,
           "books": 6,
-          "min": 0.995,
-          "max": 1.229,
+          "min": 0.985,
+          "max": 1.21,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 1.214,
-              "odds": 174,
+              "line": 1.203,
+              "odds": 177,
               "posted": 1.5
             },
             {
               "book": "williamhill_us",
-              "line": 1.175,
-              "odds": 185,
-              "posted": 1.5
+              "line": 0.985,
+              "odds": -185,
+              "posted": 0.5
             },
             {
               "book": "fanduel",
@@ -11687,20 +11754,20 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.214,
-              "odds": 174,
-              "posted": 1.5
+              "line": 1.073,
+              "odds": -213,
+              "posted": 0.5
             },
             {
               "book": "betmgm",
-              "line": 1.21,
-              "odds": 175,
-              "posted": 1.5
+              "line": 1.136,
+              "odds": -235,
+              "posted": 0.5
             },
             {
               "book": "bovada",
-              "line": 1.229,
-              "odds": 170,
+              "line": 1.21,
+              "odds": 175,
               "posted": 1.5
             }
           ]
@@ -11870,7 +11937,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Evan Engram",
@@ -11880,7 +11948,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.1655,
+          "line": 0.1693,
           "books": 8,
           "min": 0.1655,
           "max": 0.1908,
@@ -11922,8 +11990,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1731,
+              "odds": 475
             }
           ]
         },
@@ -12033,7 +12101,7 @@
           "line": 0.08595,
           "books": 8,
           "min": 0.0804,
-          "max": 0.2494,
+          "max": 0.2429,
           "quotes": [
             {
               "book": "draftkings",
@@ -12057,8 +12125,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.2494,
-              "odds": 310
+              "line": 0.2429,
+              "odds": 320
             },
             {
               "book": "betmgm",
@@ -12125,7 +12193,7 @@
       "matchupLong": "Carolina Panthers @ Minnesota Vikings",
       "stats": {
         "any_tds": {
-          "line": 0.0206,
+          "line": 0.0185,
           "books": 5,
           "min": 0.0185,
           "max": 0.0271,
@@ -12152,8 +12220,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0206,
-              "odds": 4500
+              "line": 0.0185,
+              "odds": 5000
             }
           ]
         }
@@ -12374,7 +12442,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Grant Calcaterra",
@@ -12384,20 +12453,20 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0328,
+          "line": 0.029249999999999998,
           "books": 8,
           "min": 0.0231,
           "max": 0.0477,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0263,
+              "odds": 3500
             },
             {
               "book": "williamhill_us",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0306,
+              "odds": 3000
             },
             {
               "book": "fanduel",
@@ -12421,13 +12490,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0279,
+              "odds": 3300
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0231,
+              "odds": 4000
             }
           ]
         }
@@ -12463,7 +12532,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Green Bay Packers Defense",
@@ -12490,7 +12560,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Greg Desrosiers Jr.",
@@ -12590,7 +12661,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Greg Dortch",
@@ -12657,7 +12729,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.1148,
+          "line": 0.1115,
           "books": 8,
           "min": 0.1023,
           "max": 0.1223,
@@ -12699,8 +12771,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1148,
-              "odds": 750
+              "line": 0.1082,
+              "odds": 800
             }
           ]
         },
@@ -12748,7 +12820,7 @@
           ]
         },
         "receptions": {
-          "line": 3.129,
+          "line": 3.139,
           "books": 8,
           "min": 3.003,
           "max": 3.267,
@@ -12797,8 +12869,8 @@
             },
             {
               "book": "fanatics",
-              "line": 3.106,
-              "odds": -165,
+              "line": 3.139,
+              "odds": -170,
               "posted": 2.5
             }
           ]
@@ -12953,7 +13025,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Harold Fannin Jr.",
@@ -13113,7 +13186,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Harrison Wallace III",
@@ -13155,8 +13229,8 @@
             },
             {
               "book": "betmgm",
-              "line": 0.1731,
-              "odds": 475
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "bovada",
@@ -13199,7 +13273,7 @@
             {
               "book": "betrivers",
               "line": 26.5,
-              "odds": -118
+              "odds": -115
             },
             {
               "book": "betmgm",
@@ -13214,7 +13288,7 @@
           ]
         },
         "receptions": {
-          "line": 2.742,
+          "line": 2.733,
           "books": 7,
           "min": 2.679,
           "max": 2.768,
@@ -13245,8 +13319,8 @@
             },
             {
               "book": "betrivers",
-              "line": 2.742,
-              "odds": -117,
+              "line": 2.725,
+              "odds": -115,
               "posted": 2.5
             },
             {
@@ -13433,15 +13507,15 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0547,
+          "line": 0.0563,
           "books": 8,
           "min": 0.0414,
           "max": 0.0662,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "williamhill_us",
@@ -13619,7 +13693,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Isaiah Bond",
@@ -13676,7 +13751,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Isaiah Likely",
@@ -13836,7 +13912,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "J. Michael Sturdivant",
@@ -13878,7 +13955,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "J.J. McCarthy",
@@ -14103,7 +14181,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ja'Marr Chase",
@@ -14253,7 +14332,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ja'Tavion Sanders",
@@ -14263,7 +14343,7 @@
       "matchupLong": "Carolina Panthers @ Minnesota Vikings",
       "stats": {
         "any_tds": {
-          "line": 0.03435,
+          "line": 0.03545,
           "books": 8,
           "min": 0.0263,
           "max": 0.0477,
@@ -14305,8 +14385,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0328,
+              "odds": 2800
             }
           ]
         }
@@ -14460,7 +14540,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jackson Hawes",
@@ -14512,8 +14593,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         }
@@ -14549,7 +14630,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jacksonville Jaguars Defense",
@@ -14576,7 +14658,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jacob Cowing",
@@ -14633,7 +14716,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jacob Saylors",
@@ -14685,7 +14769,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jacory Croskey-Merritt",
@@ -14893,7 +14978,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jahdae Walker",
@@ -14950,7 +15036,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jahmyr Gibbs",
@@ -15163,7 +15250,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jakobi Meyers",
@@ -15323,7 +15411,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jaleel McLaughlin",
@@ -15350,7 +15439,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jalen Coker",
@@ -15362,7 +15452,7 @@
         "any_tds": {
           "line": 0.2309,
           "books": 9,
-          "min": 0.2253,
+          "min": 0.2149,
           "max": 0.2752,
           "quotes": [
             {
@@ -15372,13 +15462,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.2309,
-              "odds": 340
+              "line": 0.2367,
+              "odds": 330
             },
             {
               "book": "fanduel",
-              "line": 0.2253,
-              "odds": 350
+              "line": 0.2309,
+              "odds": 340
             },
             {
               "book": "betonlineag",
@@ -15407,13 +15497,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2563,
-              "odds": 300
+              "line": 0.2149,
+              "odds": 370
             }
           ]
         },
         "rec_yds": {
-          "line": 47.5,
+          "line": 48.0,
           "books": 8,
           "min": 46.5,
           "max": 52.5,
@@ -15425,12 +15515,12 @@
             },
             {
               "book": "williamhill_us",
-              "line": 47.5,
+              "line": 48.5,
               "odds": -115
             },
             {
               "book": "fanduel",
-              "line": 47.5,
+              "line": 49.5,
               "odds": -113
             },
             {
@@ -15441,7 +15531,7 @@
             {
               "book": "betrivers",
               "line": 46.5,
-              "odds": -127
+              "odds": -125
             },
             {
               "book": "betmgm",
@@ -15461,9 +15551,9 @@
           ]
         },
         "receptions": {
-          "line": 3.962,
+          "line": 3.971,
           "books": 7,
-          "min": 3.88,
+          "min": 3.908,
           "max": 4.137,
           "quotes": [
             {
@@ -15480,20 +15570,20 @@
             },
             {
               "book": "fanduel",
-              "line": 3.88,
-              "odds": -130,
+              "line": 3.953,
+              "odds": -138,
               "posted": 3.5
             },
             {
               "book": "betonlineag",
-              "line": 3.962,
-              "odds": -139,
+              "line": 3.98,
+              "odds": -141,
               "posted": 3.5
             },
             {
               "book": "betrivers",
-              "line": 4.04,
-              "odds": -148,
+              "line": 3.997,
+              "odds": -143,
               "posted": 3.5
             },
             {
@@ -15562,7 +15652,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jalen Reagor",
@@ -15589,8 +15680,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0231,
+              "odds": 4000
             },
             {
               "book": "betonlineag",
@@ -15728,7 +15819,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jam Miller",
@@ -15770,7 +15862,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jameis Winston",
@@ -15817,7 +15910,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "James Cook",
@@ -15972,8 +16066,8 @@
             },
             {
               "book": "fanatics",
-              "line": 1.412,
-              "odds": 130,
+              "line": 1.44,
+              "odds": 125,
               "posted": 1.5
             }
           ]
@@ -16088,7 +16182,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jameson Williams",
@@ -16254,7 +16349,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jared Goff",
@@ -16458,7 +16554,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jared Wayne",
@@ -16699,7 +16796,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jaylen Waddle",
@@ -16726,8 +16824,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.2972,
-              "odds": 250
+              "line": 0.288,
+              "odds": 260
             },
             {
               "book": "betonlineag",
@@ -16756,8 +16854,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2972,
-              "odds": 250
+              "line": 0.2793,
+              "odds": 270
             }
           ]
         },
@@ -16784,7 +16882,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 39.5,
+              "line": 40.5,
               "odds": -114
             },
             {
@@ -16810,12 +16908,12 @@
             {
               "book": "fanatics",
               "line": 40.5,
-              "odds": -105
+              "odds": -120
             }
           ]
         },
         "receptions": {
-          "line": 3.435,
+          "line": 3.424,
           "books": 7,
           "min": 3.404,
           "max": 3.566,
@@ -16840,8 +16938,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.455,
-              "odds": 110,
+              "line": 3.424,
+              "odds": 113,
               "posted": 3.5
             },
             {
@@ -16874,9 +16972,9 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0581,
+          "line": 0.0599,
           "books": 8,
-          "min": 0.0531,
+          "min": 0.0477,
           "max": 0.0741,
           "quotes": [
             {
@@ -16891,8 +16989,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0563,
-              "odds": 1600
+              "line": 0.0599,
+              "odds": 1500
             },
             {
               "book": "betonlineag",
@@ -16916,8 +17014,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         }
@@ -16931,15 +17029,15 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0359,
+          "line": 0.034,
           "books": 6,
-          "min": 0.0279,
+          "min": 0.0306,
           "max": 0.0414,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "williamhill_us",
@@ -16948,8 +17046,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0279,
-              "odds": 3300
+              "line": 0.0306,
+              "odds": 3000
             },
             {
               "book": "betmgm",
@@ -16958,13 +17056,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0414,
+              "odds": 2200
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0328,
+              "odds": 2800
             }
           ]
         }
@@ -17118,7 +17216,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jeshaun Jones",
@@ -17130,7 +17229,7 @@
         "any_tds": {
           "line": 0.0599,
           "books": 7,
-          "min": 0.0477,
+          "min": 0.0503,
           "max": 0.064,
           "quotes": [
             {
@@ -17155,8 +17254,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "bovada",
@@ -17390,7 +17489,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Joe Milton",
@@ -17402,7 +17502,7 @@
         "any_tds": {
           "line": 0.2972,
           "books": 9,
-          "min": 0.2635,
+          "min": 0.2712,
           "max": 0.307,
           "quotes": [
             {
@@ -17427,8 +17527,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.2635,
-              "odds": 290
+              "line": 0.2712,
+              "odds": 280
             },
             {
               "book": "betmgm",
@@ -17456,7 +17556,7 @@
           "line": 1.29,
           "books": 9,
           "min": 1.222,
-          "max": 1.335,
+          "max": 1.345,
           "quotes": [
             {
               "book": "draftkings",
@@ -17484,8 +17584,8 @@
             },
             {
               "book": "betrivers",
-              "line": 1.312,
-              "odds": 150,
+              "line": 1.345,
+              "odds": 143,
               "posted": 1.5
             },
             {
@@ -17508,8 +17608,8 @@
             },
             {
               "book": "fanatics",
-              "line": 1.29,
-              "odds": 155,
+              "line": 1.269,
+              "odds": 160,
               "posted": 1.5
             }
           ]
@@ -17543,11 +17643,11 @@
             {
               "book": "betrivers",
               "line": 206.5,
-              "odds": -118
+              "odds": -122
             },
             {
               "book": "betmgm",
-              "line": 211.5,
+              "line": 210.5,
               "odds": -115
             },
             {
@@ -17575,8 +17675,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 25.5,
-              "odds": -118
+              "line": 26.5,
+              "odds": -110
             },
             {
               "book": "fanduel",
@@ -17591,7 +17691,7 @@
             {
               "book": "betrivers",
               "line": 25.5,
-              "odds": -115
+              "odds": -118
             },
             {
               "book": "betmgm",
@@ -17611,7 +17711,7 @@
             {
               "book": "fanatics",
               "line": 25.5,
-              "odds": -115
+              "odds": -120
             }
           ]
         }
@@ -17672,7 +17772,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "John Metchie III",
@@ -17724,8 +17825,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0741,
-              "odds": 1200
+              "line": 0.0804,
+              "odds": 1100
             }
           ]
         },
@@ -17776,7 +17877,7 @@
           "line": 1.247,
           "books": 6,
           "min": 1.108,
-          "max": 1.29,
+          "max": 1.277,
           "quotes": [
             {
               "book": "draftkings",
@@ -17786,8 +17887,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 1.229,
-              "odds": 170,
+              "line": 1.192,
+              "odds": 180,
               "posted": 1.5
             },
             {
@@ -17798,14 +17899,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.253,
-              "odds": 164,
+              "line": 1.277,
+              "odds": 158,
               "posted": 1.5
             },
             {
               "book": "betrivers",
-              "line": 1.29,
-              "odds": 155,
+              "line": 1.269,
+              "odds": 160,
               "posted": 1.5
             },
             {
@@ -17826,7 +17927,7 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0328,
+          "line": 0.0317,
           "books": 8,
           "min": 0.0231,
           "max": 0.0599,
@@ -17838,8 +17939,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0306,
+              "odds": 3000
             },
             {
               "book": "fanduel",
@@ -17930,15 +18031,15 @@
             },
             {
               "book": "fanatics",
-              "line": 0.9251,
-              "odds": -225
+              "line": 0.9354,
+              "odds": -230
             }
           ]
         },
         "rec_yds": {
           "line": 16.5,
           "books": 8,
-          "min": 16.5,
+          "min": 15.5,
           "max": 18.5,
           "quotes": [
             {
@@ -17973,7 +18074,7 @@
             },
             {
               "book": "circasports",
-              "line": 16.5,
+              "line": 15.5,
               "odds": -110
             },
             {
@@ -18094,7 +18195,7 @@
           "line": 0.1131,
           "books": 8,
           "min": 0.1023,
-          "max": 0.1521,
+          "max": 0.1461,
           "quotes": [
             {
               "book": "draftkings",
@@ -18118,8 +18219,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1461,
+              "odds": 575
             },
             {
               "book": "betmgm",
@@ -18233,7 +18334,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jordan Addison",
@@ -18243,20 +18345,20 @@
       "matchupLong": "Carolina Panthers @ Minnesota Vikings",
       "stats": {
         "any_tds": {
-          "line": 0.354,
+          "line": 0.3409,
           "books": 9,
-          "min": 0.3409,
+          "min": 0.3348,
           "max": 0.3835,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.3348,
+              "odds": 215
             },
             {
               "book": "williamhill_us",
-              "line": 0.3595,
-              "odds": 196
+              "line": 0.3474,
+              "odds": 205
             },
             {
               "book": "fanduel",
@@ -18270,8 +18372,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.354,
-              "odds": 200
+              "line": 0.3609,
+              "odds": 195
             },
             {
               "book": "betmgm",
@@ -18285,13 +18387,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.3348,
+              "odds": 215
             },
             {
               "book": "fanatics",
-              "line": 0.354,
-              "odds": 200
+              "line": 0.3409,
+              "odds": 210
             }
           ]
         },
@@ -18299,12 +18401,12 @@
           "line": 45.5,
           "books": 7,
           "min": 43.5,
-          "max": 49.5,
+          "max": 48.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 44.5,
-              "odds": -114
+              "line": 43.5,
+              "odds": -113
             },
             {
               "book": "williamhill_us",
@@ -18318,7 +18420,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 45.5,
+              "line": 43.5,
               "odds": -115
             },
             {
@@ -18333,27 +18435,27 @@
             },
             {
               "book": "bovada",
-              "line": 49.5,
+              "line": 48.5,
               "odds": 110
             }
           ]
         },
         "receptions": {
-          "line": 3.6175,
+          "line": 3.5545,
           "books": 6,
-          "min": 3.577,
+          "min": 3.509,
           "max": 3.678,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 3.612,
-              "odds": -104,
+              "line": 3.509,
+              "odds": 105,
               "posted": 3.5
             },
             {
               "book": "williamhill_us",
-              "line": 3.623,
-              "odds": -105,
+              "line": 3.566,
+              "odds": 100,
               "posted": 3.5
             },
             {
@@ -18364,8 +18466,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.577,
-              "odds": -101,
+              "line": 3.543,
+              "odds": 102,
               "posted": 3.5
             },
             {
@@ -18376,8 +18478,8 @@
             },
             {
               "book": "bovada",
-              "line": 3.623,
-              "odds": -105,
+              "line": 3.509,
+              "odds": 105,
               "posted": 3.5
             }
           ]
@@ -18586,7 +18688,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jordan Mason",
@@ -18599,7 +18702,7 @@
           "line": 0.43025,
           "books": 8,
           "min": 0.4184,
-          "max": 0.5309,
+          "max": 0.5372,
           "quotes": [
             {
               "book": "draftkings",
@@ -18623,8 +18726,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.5309,
-              "odds": 114
+              "line": 0.5372,
+              "odds": 112
             },
             {
               "book": "betmgm",
@@ -18644,7 +18747,7 @@
           ]
         },
         "rec_yds": {
-          "line": 2.5,
+          "line": 3.0,
           "books": 6,
           "min": 1.5,
           "max": 3.5,
@@ -18656,8 +18759,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 1.5,
-              "odds": -122
+              "line": 2.5,
+              "odds": -108
             },
             {
               "book": "fanduel",
@@ -18666,8 +18769,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.5,
-              "odds": -102
+              "line": 3.5,
+              "odds": -109
             },
             {
               "book": "betmgm",
@@ -18748,7 +18851,7 @@
             {
               "book": "betrivers",
               "line": 54.5,
-              "odds": -124
+              "odds": -125
             },
             {
               "book": "betmgm",
@@ -18911,7 +19014,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Jordyn Tyson",
@@ -19071,7 +19175,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Josh Allen",
@@ -19134,7 +19239,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.535,
+          "line": 1.5314999999999999,
           "books": 8,
           "min": 1.47,
           "max": 1.57,
@@ -19159,8 +19264,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.535,
-              "odds": 110,
+              "line": 1.521,
+              "odds": 112,
               "posted": 1.5
             },
             {
@@ -19190,9 +19295,9 @@
           ]
         },
         "pass_yds": {
-          "line": 228.0,
-          "books": 8,
-          "min": 227.5,
+          "line": 227.5,
+          "books": 9,
+          "min": 225.5,
           "max": 238.5,
           "quotes": [
             {
@@ -19202,7 +19307,7 @@
             },
             {
               "book": "williamhill_us",
-              "line": 228.5,
+              "line": 227.5,
               "odds": -115
             },
             {
@@ -19234,6 +19339,11 @@
               "book": "bovada",
               "line": 238.5,
               "odds": 110
+            },
+            {
+              "book": "fanatics",
+              "line": 225.5,
+              "odds": -115
             }
           ]
         },
@@ -19261,7 +19371,7 @@
             {
               "book": "betonlineag",
               "line": 26.5,
-              "odds": -109
+              "odds": -110
             },
             {
               "book": "betrivers",
@@ -19445,7 +19555,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Josh Jacobs",
@@ -19631,7 +19742,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Josh Johnson",
@@ -19705,7 +19817,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Julius Chestnut",
@@ -19762,7 +19875,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Justin Herbert",
@@ -19981,7 +20095,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Justin Jefferson",
@@ -19993,8 +20108,8 @@
         "any_tds": {
           "line": 0.6011,
           "books": 9,
-          "min": 0.5789,
-          "max": 0.6886,
+          "min": 0.5974,
+          "max": 0.701,
           "quotes": [
             {
               "book": "draftkings",
@@ -20018,8 +20133,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.6886,
-              "odds": -132
+              "line": 0.701,
+              "odds": -136
             },
             {
               "book": "betmgm",
@@ -20038,8 +20153,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.5789,
-              "odds": 100
+              "line": 0.5974,
+              "odds": -105
             }
           ]
         },
@@ -20072,7 +20187,7 @@
             {
               "book": "betrivers",
               "line": 87.5,
-              "odds": -115
+              "odds": -121
             },
             {
               "book": "betmgm",
@@ -20092,10 +20207,10 @@
           ]
         },
         "receptions": {
-          "line": 7.129,
+          "line": 7.095,
           "books": 7,
           "min": 7.023,
-          "max": 7.353,
+          "max": 7.431,
           "quotes": [
             {
               "book": "draftkings",
@@ -20117,14 +20232,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 7.152,
-              "odds": -147,
+              "line": 7.083,
+              "odds": -141,
               "posted": 6.5
             },
             {
               "book": "betrivers",
-              "line": 7.353,
-              "odds": 110,
+              "line": 7.431,
+              "odds": 105,
               "posted": 7.5
             },
             {
@@ -20152,8 +20267,8 @@
       "stats": {
         "any_tds": {
           "line": 0.0185,
-          "books": 7,
-          "min": 0.0124,
+          "books": 6,
+          "min": 0.0155,
           "max": 0.0271,
           "quotes": [
             {
@@ -20165,11 +20280,6 @@
               "book": "williamhill_us",
               "line": 0.0185,
               "odds": 5000
-            },
-            {
-              "book": "fanduel",
-              "line": 0.0124,
-              "odds": 7500
             },
             {
               "book": "betonlineag",
@@ -20188,8 +20298,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0133,
-              "odds": 7000
+              "line": 0.0155,
+              "odds": 6000
             }
           ]
         }
@@ -20337,7 +20447,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "K.J. Osborn",
@@ -20379,7 +20490,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "KC Concepcion",
@@ -20539,7 +20651,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kaelon Black",
@@ -20639,7 +20752,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kaleb Johnson",
@@ -20714,7 +20828,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kalif Raymond",
@@ -20864,7 +20979,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kameron Johnson",
@@ -20921,7 +21037,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kaytron Allen",
@@ -20931,7 +21048,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0267,
+          "line": 0.0263,
           "books": 8,
           "min": 0.0231,
           "max": 0.0414,
@@ -20973,8 +21090,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0263,
+              "odds": 3500
             }
           ]
         }
@@ -21035,7 +21152,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Keaton Mitchell",
@@ -21212,7 +21330,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kedon Slovis",
@@ -21222,15 +21341,15 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0879,
+          "line": 0.097,
           "books": 9,
-          "min": 0.0804,
+          "min": 0.084,
           "max": 0.1023,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0804,
-              "odds": 1100
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "williamhill_us",
@@ -21244,8 +21363,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "betrivers",
@@ -21264,13 +21383,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.0804,
-              "odds": 1100
+              "line": 0.097,
+              "odds": 900
             },
             {
               "book": "fanatics",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.097,
+              "odds": 900
             }
           ]
         },
@@ -21278,7 +21397,7 @@
           "line": 1.0114999999999998,
           "books": 8,
           "min": 0.952,
-          "max": 1.094,
+          "max": 1.079,
           "quotes": [
             {
               "book": "draftkings",
@@ -21306,8 +21425,8 @@
             },
             {
               "book": "betrivers",
-              "line": 1.094,
-              "odds": -220,
+              "line": 1.064,
+              "odds": -210,
               "posted": 0.5
             },
             {
@@ -21359,7 +21478,7 @@
             {
               "book": "betrivers",
               "line": 175.5,
-              "odds": -122
+              "odds": -118
             },
             {
               "book": "betmgm",
@@ -21581,7 +21700,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Keleki Latu",
@@ -21591,7 +21711,7 @@
       "matchupLong": "Buffalo Bills @ New England Patriots",
       "stats": {
         "any_tds": {
-          "line": 0.0306,
+          "line": 0.029249999999999998,
           "books": 8,
           "min": 0.0231,
           "max": 0.0414,
@@ -21608,8 +21728,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0279,
+              "odds": 3300
             },
             {
               "book": "betonlineag",
@@ -21648,7 +21768,7 @@
       "matchupLong": "Buffalo Bills @ New England Patriots",
       "stats": {
         "any_tds": {
-          "line": 0.1815,
+          "line": 0.1773,
           "books": 8,
           "min": 0.1521,
           "max": 0.1908,
@@ -21690,8 +21810,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1731,
+              "odds": 475
             }
           ]
         },
@@ -21800,7 +21920,7 @@
         "any_tds": {
           "line": 0.07139999999999999,
           "books": 8,
-          "min": 0.0687,
+          "min": 0.064,
           "max": 0.097,
           "quotes": [
             {
@@ -21815,8 +21935,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0687,
-              "odds": 1300
+              "line": 0.064,
+              "odds": 1400
             },
             {
               "book": "betonlineag",
@@ -21858,8 +21978,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 10.5,
-              "odds": -120
+              "line": 11.5,
+              "odds": -110
             },
             {
               "book": "fanduel",
@@ -21995,7 +22115,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Khalil Shakir",
@@ -22202,15 +22323,15 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0804,
-              "odds": 1100
+              "line": 0.0879,
+              "odds": 1000
             }
           ]
         },
         "pass_tds": {
-          "line": 1.896,
+          "line": 1.9020000000000001,
           "books": 8,
-          "min": 1.863,
+          "min": 1.881,
           "max": 1.968,
           "quotes": [
             {
@@ -22233,14 +22354,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.887,
-              "odds": -141,
+              "line": 1.899,
+              "odds": -143,
               "posted": 1.5
             },
             {
               "book": "betrivers",
-              "line": 1.863,
-              "odds": -137,
+              "line": 1.887,
+              "odds": -141,
               "posted": 1.5
             },
             {
@@ -22264,9 +22385,9 @@
           ]
         },
         "pass_yds": {
-          "line": 238.0,
-          "books": 8,
-          "min": 236.5,
+          "line": 239.5,
+          "books": 9,
+          "min": 235.5,
           "max": 246.5,
           "quotes": [
             {
@@ -22276,23 +22397,23 @@
             },
             {
               "book": "williamhill_us",
-              "line": 238.5,
+              "line": 239.5,
               "odds": -114
             },
             {
               "book": "fanduel",
-              "line": 237.5,
+              "line": 241.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
               "line": 237.5,
-              "odds": -119
+              "odds": -112
             },
             {
               "book": "betrivers",
               "line": 241.5,
-              "odds": -124
+              "odds": -125
             },
             {
               "book": "betmgm",
@@ -22308,12 +22429,17 @@
               "book": "bovada",
               "line": 246.5,
               "odds": 110
+            },
+            {
+              "book": "fanatics",
+              "line": 235.5,
+              "odds": -120
             }
           ]
         },
         "rush_yds": {
           "line": 0.5,
-          "books": 5,
+          "books": 6,
           "min": 0.5,
           "max": 5.5,
           "quotes": [
@@ -22323,9 +22449,14 @@
               "odds": -101
             },
             {
+              "book": "williamhill_us",
+              "line": 0.5,
+              "odds": -108
+            },
+            {
               "book": "fanduel",
               "line": 0.5,
-              "odds": -102
+              "odds": -106
             },
             {
               "book": "circasports",
@@ -22340,7 +22471,7 @@
             {
               "book": "fanatics",
               "line": 5.5,
-              "odds": 215
+              "odds": 220
             }
           ]
         }
@@ -22396,7 +22527,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kyle Juszczyk",
@@ -22524,7 +22656,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kyle McCord",
@@ -22534,7 +22667,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0599,
+          "line": 0.0563,
           "books": 9,
           "min": 0.0531,
           "max": 0.064,
@@ -22551,8 +22684,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0563,
+              "odds": 1600
             },
             {
               "book": "betonlineag",
@@ -22643,7 +22776,7 @@
           ]
         },
         "pass_yds": {
-          "line": 140.5,
+          "line": 141.5,
           "books": 8,
           "min": 138.5,
           "max": 145.5,
@@ -22655,12 +22788,12 @@
             },
             {
               "book": "williamhill_us",
-              "line": 140.5,
+              "line": 142.5,
               "odds": -108
             },
             {
               "book": "fanduel",
-              "line": 140.5,
+              "line": 143.5,
               "odds": -113
             },
             {
@@ -22889,7 +23022,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kyle Pitts",
@@ -23049,7 +23183,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Kyle Williams",
@@ -23062,7 +23197,7 @@
           "line": 0.0741,
           "books": 8,
           "min": 0.064,
-          "max": 0.097,
+          "max": 0.1082,
           "quotes": [
             {
               "book": "draftkings",
@@ -23101,8 +23236,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.1082,
+              "odds": 800
             }
           ]
         }
@@ -23163,7 +23298,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ladd McConkey",
@@ -23323,7 +23459,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Lan Larison",
@@ -23335,7 +23472,7 @@
         "any_tds": {
           "line": 0.0414,
           "books": 8,
-          "min": 0.0366,
+          "min": 0.0381,
           "max": 0.064,
           "quotes": [
             {
@@ -23375,8 +23512,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0366,
-              "odds": 2500
+              "line": 0.0414,
+              "odds": 2200
             }
           ]
         }
@@ -23437,7 +23574,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Lil'Jordan Humphrey",
@@ -23449,7 +23587,7 @@
         "any_tds": {
           "line": 0.0687,
           "books": 7,
-          "min": 0.0599,
+          "min": 0.064,
           "max": 0.0804,
           "quotes": [
             {
@@ -23464,8 +23602,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.064,
-              "odds": 1400
+              "line": 0.0687,
+              "odds": 1300
             },
             {
               "book": "betonlineag",
@@ -23484,8 +23622,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0599,
-              "odds": 1500
+              "line": 0.0741,
+              "odds": 1200
             }
           ]
         }
@@ -23521,7 +23659,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Los Angeles Chargers Defense",
@@ -23548,7 +23687,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Luke Farrell",
@@ -23605,7 +23745,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Luther Burden III",
@@ -23765,7 +23906,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Mack Hollins",
@@ -23824,7 +23966,7 @@
         },
         "rec_yds": {
           "line": 26.5,
-          "books": 7,
+          "books": 6,
           "min": 25.5,
           "max": 27.5,
           "quotes": [
@@ -23846,17 +23988,12 @@
             {
               "book": "betonlineag",
               "line": 26.5,
-              "odds": -116
+              "odds": -115
             },
             {
               "book": "betrivers",
               "line": 27.5,
               "odds": -117
-            },
-            {
-              "book": "betmgm",
-              "line": 27.5,
-              "odds": -115
             },
             {
               "book": "bovada",
@@ -23866,9 +24003,9 @@
           ]
         },
         "receptions": {
-          "line": 2.907,
-          "books": 7,
-          "min": 2.811,
+          "line": 2.9215,
+          "books": 6,
+          "min": 2.835,
           "max": 3.003,
           "quotes": [
             {
@@ -23891,20 +24028,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.907,
-              "odds": -137,
+              "line": 2.891,
+              "odds": -135,
               "posted": 2.5
             },
             {
               "book": "betrivers",
               "line": 2.952,
               "odds": -143,
-              "posted": 2.5
-            },
-            {
-              "book": "betmgm",
-              "line": 2.811,
-              "odds": -125,
               "posted": 2.5
             },
             {
@@ -23928,12 +24059,12 @@
           "line": 0.2309,
           "books": 9,
           "min": 0.2149,
-          "max": 0.3409,
+          "max": 0.3474,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.22,
-              "odds": 360
+              "line": 0.2149,
+              "odds": 370
             },
             {
               "book": "williamhill_us",
@@ -23952,8 +24083,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.3474,
+              "odds": 205
             },
             {
               "book": "betmgm",
@@ -23967,20 +24098,20 @@
             },
             {
               "book": "bovada",
-              "line": 0.22,
-              "odds": 360
+              "line": 0.2149,
+              "odds": 370
             },
             {
               "book": "fanatics",
-              "line": 0.2149,
-              "odds": 370
+              "line": 0.2309,
+              "odds": 340
             }
           ]
         },
         "rec_yds": {
           "line": 37.5,
           "books": 8,
-          "min": 36.5,
+          "min": 35.5,
           "max": 39.5,
           "quotes": [
             {
@@ -23990,8 +24121,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 38.5,
-              "odds": -112
+              "line": 37.5,
+              "odds": -117
             },
             {
               "book": "fanduel",
@@ -24006,11 +24137,11 @@
             {
               "book": "betrivers",
               "line": 39.5,
-              "odds": -125
+              "odds": -127
             },
             {
               "book": "betmgm",
-              "line": 36.5,
+              "line": 35.5,
               "odds": -115
             },
             {
@@ -24026,10 +24157,10 @@
           ]
         },
         "receptions": {
-          "line": 3.87,
+          "line": 3.851,
           "books": 7,
-          "min": 3.793,
-          "max": 4.057,
+          "min": 3.783,
+          "max": 4.073,
           "quotes": [
             {
               "book": "draftkings",
@@ -24057,14 +24188,14 @@
             },
             {
               "book": "betrivers",
-              "line": 4.057,
-              "odds": -150,
+              "line": 4.073,
+              "odds": -152,
               "posted": 3.5
             },
             {
               "book": "betmgm",
-              "line": 3.88,
-              "odds": -130,
+              "line": 3.783,
+              "odds": -120,
               "posted": 3.5
             },
             {
@@ -24235,7 +24366,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Malik Nabers",
@@ -24401,7 +24533,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "MarShawn Lloyd",
@@ -24428,7 +24561,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Mark Redman",
@@ -24485,7 +24619,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Marvin Mims Jr.",
@@ -24495,7 +24630,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.10525000000000001,
+          "line": 0.09965,
           "books": 8,
           "min": 0.0923,
           "max": 0.1655,
@@ -24512,8 +24647,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "betonlineag",
@@ -24537,8 +24672,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1082,
-              "odds": 800
+              "line": 0.0923,
+              "odds": 950
             }
           ]
         }
@@ -24708,7 +24843,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Max Bredeson",
@@ -24730,8 +24866,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "fanduel",
@@ -24760,8 +24896,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -24991,7 +25127,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Mike Evans",
@@ -25156,7 +25293,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Mike Gesicki",
@@ -25311,7 +25449,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Minnesota Vikings D/ST",
@@ -25430,7 +25569,7 @@
         "rec_yds": {
           "line": 11.5,
           "books": 8,
-          "min": 9.5,
+          "min": 10.5,
           "max": 11.5,
           "quotes": [
             {
@@ -25440,18 +25579,18 @@
             },
             {
               "book": "williamhill_us",
-              "line": 10.5,
+              "line": 11.5,
               "odds": -110
             },
             {
               "book": "fanduel",
-              "line": 9.5,
+              "line": 11.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
               "line": 11.5,
-              "odds": -119
+              "odds": -118
             },
             {
               "book": "betrivers",
@@ -25471,14 +25610,14 @@
             {
               "book": "fanatics",
               "line": 10.5,
-              "odds": -115
+              "odds": -105
             }
           ]
         },
         "receptions": {
-          "line": 1.592,
+          "line": 1.623,
           "books": 7,
-          "min": 1.556,
+          "min": 1.548,
           "max": 1.646,
           "quotes": [
             {
@@ -25495,20 +25634,20 @@
             },
             {
               "book": "fanduel",
-              "line": 1.563,
-              "odds": 106,
+              "line": 1.623,
+              "odds": -102,
               "posted": 1.5
             },
             {
               "book": "betonlineag",
-              "line": 1.592,
-              "odds": 102,
+              "line": 1.615,
+              "odds": -101,
               "posted": 1.5
             },
             {
               "book": "betrivers",
-              "line": 1.556,
-              "odds": 107,
+              "line": 1.548,
+              "odds": 108,
               "posted": 1.5
             },
             {
@@ -25582,7 +25721,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Myles Price",
@@ -25661,8 +25801,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1148,
-              "odds": 750
+              "line": 0.1082,
+              "odds": 800
             },
             {
               "book": "betonlineag",
@@ -25686,8 +25826,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1082,
-              "odds": 800
+              "line": 0.1148,
+              "odds": 750
             }
           ]
         }
@@ -25841,7 +25981,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "New England Patriots D/ST",
@@ -25932,7 +26073,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "New Orleans Saints Defense",
@@ -25959,7 +26101,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "New York Giants D/ST",
@@ -25991,7 +26134,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "New York Giants Defense",
@@ -26018,7 +26162,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Nicholas Singleton",
@@ -26103,7 +26248,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Nick Muse",
@@ -26160,7 +26306,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Noah Fant",
@@ -26293,7 +26440,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Olamide Zaccheaus",
@@ -26421,7 +26569,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ollie Gordon II",
@@ -26478,8 +26627,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.354,
+              "odds": 200
             }
           ]
         },
@@ -26557,8 +26706,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.922,
-              "odds": -139,
+              "line": 2.937,
+              "odds": -141,
               "posted": 2.5
             },
             {
@@ -26582,10 +26731,10 @@
           ]
         },
         "rush_yds": {
-          "line": 52.0,
+          "line": 51.5,
           "books": 8,
           "min": 50.5,
-          "max": 54.5,
+          "max": 53.5,
           "quotes": [
             {
               "book": "draftkings",
@@ -26594,18 +26743,18 @@
             },
             {
               "book": "williamhill_us",
-              "line": 53.5,
+              "line": 52.5,
               "odds": -120
             },
             {
               "book": "fanduel",
-              "line": 54.5,
+              "line": 53.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
-              "line": 54.5,
-              "odds": -110
+              "line": 51.5,
+              "odds": -115
             },
             {
               "book": "betrivers",
@@ -26615,7 +26764,7 @@
             {
               "book": "betmgm",
               "line": 50.5,
-              "odds": -120
+              "odds": -135
             },
             {
               "book": "circasports",
@@ -26832,7 +26981,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Oronde Gadsden II",
@@ -26982,7 +27132,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Oscar Delp",
@@ -27039,7 +27190,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Pat Bryant",
@@ -27097,7 +27249,7 @@
           ]
         },
         "rec_yds": {
-          "line": 25.5,
+          "line": 24.5,
           "books": 7,
           "min": 23.5,
           "max": 25.5,
@@ -27119,8 +27271,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 25.5,
-              "odds": -115
+              "line": 24.5,
+              "odds": -119
             },
             {
               "book": "betrivers",
@@ -27246,7 +27398,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Payne Durham",
@@ -27303,7 +27456,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Phil Mafah",
@@ -27355,7 +27509,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Philadelphia Eagles D/ST",
@@ -27424,8 +27579,8 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.0352,
-          "books": 5,
+          "line": 0.034,
+          "books": 6,
           "min": 0.0306,
           "max": 0.0366,
           "quotes": [
@@ -27443,6 +27598,11 @@
               "book": "fanduel",
               "line": 0.0306,
               "odds": 3000
+            },
+            {
+              "book": "betmgm",
+              "line": 0.0328,
+              "odds": 2800
             },
             {
               "book": "bovada",
@@ -27508,7 +27668,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Quentin Johnston",
@@ -27652,7 +27813,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Quinshon Judkins",
@@ -27860,7 +28022,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Quintin Morris",
@@ -27917,7 +28080,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "RJ Harvey",
@@ -27929,7 +28093,7 @@
         "any_tds": {
           "line": 0.2398,
           "books": 8,
-          "min": 0.22,
+          "min": 0.2253,
           "max": 0.2793,
           "quotes": [
             {
@@ -27969,8 +28133,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.22,
-              "odds": 360
+              "line": 0.2367,
+              "odds": 330
             }
           ]
         },
@@ -28090,8 +28254,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 15.5,
-              "odds": -115
+              "line": 16.5,
+              "odds": -109
             },
             {
               "book": "betrivers",
@@ -28233,7 +28397,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Raheim Sanders",
@@ -28290,7 +28455,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ray Davis",
@@ -28300,7 +28466,7 @@
       "matchupLong": "Buffalo Bills @ New England Patriots",
       "stats": {
         "any_tds": {
-          "line": 0.097,
+          "line": 0.09465,
           "books": 8,
           "min": 0.0879,
           "max": 0.1082,
@@ -28312,8 +28478,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "fanduel",
@@ -28342,15 +28508,15 @@
             },
             {
               "book": "fanatics",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0879,
+              "odds": 1000
             }
           ]
         },
         "rush_yds": {
           "line": 6.5,
           "books": 5,
-          "min": 5.5,
+          "min": 6.5,
           "max": 6.5,
           "quotes": [
             {
@@ -28360,8 +28526,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 5.5,
-              "odds": -120
+              "line": 6.5,
+              "odds": -109
             },
             {
               "book": "fanduel",
@@ -28392,7 +28558,7 @@
         "any_tds": {
           "line": 0.0208,
           "books": 8,
-          "min": 0.0133,
+          "min": 0.0143,
           "max": 0.0454,
           "quotes": [
             {
@@ -28432,8 +28598,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0133,
-              "odds": 7000
+              "line": 0.0185,
+              "odds": 5000
             }
           ]
         }
@@ -28449,8 +28615,8 @@
         "any_tds": {
           "line": 0.0581,
           "books": 8,
-          "min": 0.0531,
-          "max": 0.097,
+          "min": 0.0503,
+          "max": 0.0923,
           "quotes": [
             {
               "book": "draftkings",
@@ -28464,8 +28630,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "betonlineag",
@@ -28479,8 +28645,8 @@
             },
             {
               "book": "betmgm",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "bovada",
@@ -28569,8 +28735,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 20.5,
-              "odds": -118
+              "line": 21.5,
+              "odds": -110
             },
             {
               "book": "fanduel",
@@ -28605,7 +28771,7 @@
             {
               "book": "fanatics",
               "line": 20.5,
-              "odds": -125
+              "odds": -135
             }
           ]
         },
@@ -28660,19 +28826,19 @@
           ]
         },
         "rush_yds": {
-          "line": 54.0,
+          "line": 53.5,
           "books": 8,
           "min": 53.5,
           "max": 55.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 55.5,
-              "odds": -109
+              "line": 53.5,
+              "odds": -112
             },
             {
               "book": "williamhill_us",
-              "line": 54.5,
+              "line": 53.5,
               "odds": -111
             },
             {
@@ -28702,7 +28868,7 @@
             },
             {
               "book": "bovada",
-              "line": 55.5,
+              "line": 53.5,
               "odds": -115
             }
           ]
@@ -28729,7 +28895,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Rome Odunze",
@@ -28889,7 +29056,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Romeo Doubs",
@@ -28901,7 +29069,7 @@
         "any_tds": {
           "line": 0.1356,
           "books": 7,
-          "min": 0.1308,
+          "min": 0.1223,
           "max": 0.1731,
           "quotes": [
             {
@@ -28936,8 +29104,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1223,
+              "odds": 700
             }
           ]
         },
@@ -29080,7 +29248,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Salvon Ahmed",
@@ -29137,7 +29306,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Sam LaPorta",
@@ -29292,7 +29462,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Sam Roush",
@@ -29442,7 +29613,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Samaje Perine",
@@ -29646,7 +29818,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "San Francisco 49ers D/ST",
@@ -29678,7 +29851,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "San Francisco 49ers Defense",
@@ -29705,7 +29879,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Saquon Barkley",
@@ -29717,7 +29892,7 @@
         "any_tds": {
           "line": 0.5128,
           "books": 9,
-          "min": 0.4853,
+          "min": 0.4905,
           "max": 0.5437,
           "quotes": [
             {
@@ -29742,8 +29917,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.4853,
-              "odds": 130
+              "line": 0.4905,
+              "odds": 128
             },
             {
               "book": "betmgm",
@@ -29762,8 +29937,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.5128,
-              "odds": 120
+              "line": 0.5278,
+              "odds": 115
             }
           ]
         },
@@ -29801,7 +29976,7 @@
             {
               "book": "betmgm",
               "line": 5.5,
-              "odds": -115
+              "odds": -111
             },
             {
               "book": "bovada",
@@ -29811,7 +29986,7 @@
           ]
         },
         "receptions": {
-          "line": 1.253,
+          "line": 1.265,
           "books": 7,
           "min": 1.222,
           "max": 1.29,
@@ -29836,8 +30011,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.253,
-              "odds": 164,
+              "line": 1.265,
+              "odds": 161,
               "posted": 1.5
             },
             {
@@ -29873,7 +30048,7 @@
             },
             {
               "book": "williamhill_us",
-              "line": 51.5,
+              "line": 52.5,
               "odds": -114
             },
             {
@@ -29889,7 +30064,7 @@
             {
               "book": "betrivers",
               "line": 50.5,
-              "odds": -124
+              "odds": -127
             },
             {
               "book": "betmgm",
@@ -30058,7 +30233,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Scott Matlock",
@@ -30115,7 +30291,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Sean Tucker",
@@ -30210,7 +30387,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Seydou Traore",
@@ -30220,9 +30398,9 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0162,
-          "books": 8,
-          "min": 0.0124,
+          "line": 0.0206,
+          "books": 7,
+          "min": 0.0116,
           "max": 0.0306,
           "quotes": [
             {
@@ -30232,13 +30410,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.0169,
-              "odds": 5500
-            },
-            {
-              "book": "fanduel",
-              "line": 0.0124,
-              "odds": 7500
+              "line": 0.0206,
+              "odds": 4500
             },
             {
               "book": "betonlineag",
@@ -30262,8 +30435,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0116,
+              "odds": 8000
             }
           ]
         }
@@ -30486,7 +30659,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Simi Fehoko",
@@ -30499,7 +30673,7 @@
           "line": 0.1655,
           "books": 8,
           "min": 0.1521,
-          "max": 0.2367,
+          "max": 0.2309,
           "quotes": [
             {
               "book": "draftkings",
@@ -30523,13 +30697,13 @@
             },
             {
               "book": "betrivers",
-              "line": 0.2367,
-              "odds": 330
+              "line": 0.2309,
+              "odds": 340
             },
             {
               "book": "betmgm",
-              "line": 0.2055,
-              "odds": 390
+              "line": 0.2101,
+              "odds": 380
             },
             {
               "book": "bovada",
@@ -30567,12 +30741,12 @@
             {
               "book": "betonlineag",
               "line": 29.5,
-              "odds": -114
+              "odds": -118
             },
             {
               "book": "betrivers",
               "line": 31.5,
-              "odds": -125
+              "odds": -124
             },
             {
               "book": "betmgm",
@@ -30590,7 +30764,7 @@
           "line": 2.661,
           "books": 7,
           "min": 2.604,
-          "max": 2.899,
+          "max": 2.883,
           "quotes": [
             {
               "book": "draftkings",
@@ -30618,8 +30792,8 @@
             },
             {
               "book": "betrivers",
-              "line": 2.899,
-              "odds": -136,
+              "line": 2.883,
+              "odds": -134,
               "posted": 2.5
             },
             {
@@ -30813,7 +30987,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Skyler Bell",
@@ -30922,7 +31097,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Spencer Rattler",
@@ -31142,7 +31318,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Stefon Diggs",
@@ -31302,7 +31479,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Stephen Carlson",
@@ -31457,7 +31635,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "T.J. Hockenson",
@@ -31484,8 +31663,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.3681,
-              "odds": 190
+              "line": 0.3757,
+              "odds": 185
             },
             {
               "book": "betonlineag",
@@ -31514,13 +31693,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.3916,
-              "odds": 175
+              "line": 0.354,
+              "odds": 200
             }
           ]
         },
         "rec_yds": {
-          "line": 47.5,
+          "line": 46.5,
           "books": 8,
           "min": 46.5,
           "max": 52.5,
@@ -31532,7 +31711,7 @@
             },
             {
               "book": "williamhill_us",
-              "line": 47.5,
+              "line": 46.5,
               "odds": -114
             },
             {
@@ -31542,13 +31721,13 @@
             },
             {
               "book": "betonlineag",
-              "line": 47.5,
+              "line": 46.5,
               "odds": -114
             },
             {
               "book": "betrivers",
               "line": 46.5,
-              "odds": -129
+              "odds": -127
             },
             {
               "book": "betmgm",
@@ -31593,14 +31772,14 @@
             },
             {
               "book": "betonlineag",
-              "line": 4.784,
-              "odds": -119,
+              "line": 4.726,
+              "odds": -114,
               "posted": 4.5
             },
             {
               "book": "betrivers",
-              "line": 4.796,
-              "odds": -120,
+              "line": 4.773,
+              "odds": -118,
               "posted": 4.5
             },
             {
@@ -31674,7 +31853,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tai Felton",
@@ -31686,7 +31866,7 @@
         "any_tds": {
           "line": 0.2149,
           "books": 7,
-          "min": 0.1546,
+          "min": 0.1585,
           "max": 0.2253,
           "quotes": [
             {
@@ -31711,8 +31891,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1546,
-              "odds": 540
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "bovada",
@@ -31721,8 +31901,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2101,
-              "odds": 380
+              "line": 0.2011,
+              "odds": 400
             }
           ]
         }
@@ -31758,7 +31938,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tampa Bay Buccaneers Defense",
@@ -31785,7 +31966,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tanner Koziol",
@@ -31842,7 +32024,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tay Martin",
@@ -31894,7 +32077,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Teagan Quitoriano",
@@ -31946,8 +32130,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0231,
-              "odds": 4000
+              "line": 0.0206,
+              "odds": 4500
             }
           ]
         }
@@ -32101,7 +32285,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tennessee Titans D/ST",
@@ -32133,7 +32318,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tennessee Titans Defense",
@@ -32155,7 +32341,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tetairoa McMillan",
@@ -32168,7 +32355,7 @@
           "line": 0.2972,
           "books": 9,
           "min": 0.2752,
-          "max": 0.3231,
+          "max": 0.3176,
           "quotes": [
             {
               "book": "draftkings",
@@ -32182,8 +32369,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.2793,
-              "odds": 270
+              "line": 0.288,
+              "odds": 260
             },
             {
               "book": "betonlineag",
@@ -32192,8 +32379,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.3231,
-              "odds": 225
+              "line": 0.3176,
+              "odds": 230
             },
             {
               "book": "betmgm",
@@ -32212,13 +32399,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2972,
-              "odds": 250
+              "line": 0.307,
+              "odds": 240
             }
           ]
         },
         "rec_yds": {
-          "line": 58.5,
+          "line": 59.0,
           "books": 8,
           "min": 56.5,
           "max": 63.5,
@@ -32230,23 +32417,23 @@
             },
             {
               "book": "williamhill_us",
-              "line": 58.5,
+              "line": 59.5,
               "odds": -113
             },
             {
               "book": "fanduel",
-              "line": 58.5,
+              "line": 59.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
               "line": 58.5,
-              "odds": -112
+              "odds": -115
             },
             {
               "book": "betrivers",
               "line": 56.5,
-              "odds": -115
+              "odds": -114
             },
             {
               "book": "betmgm",
@@ -32266,10 +32453,10 @@
           ]
         },
         "receptions": {
-          "line": 4.829,
+          "line": 4.862,
           "books": 7,
-          "min": 4.773,
-          "max": 4.905,
+          "min": 4.796,
+          "max": 4.988,
           "quotes": [
             {
               "book": "draftkings",
@@ -32279,26 +32466,26 @@
             },
             {
               "book": "williamhill_us",
-              "line": 4.773,
-              "odds": -118,
+              "line": 4.84,
+              "odds": -124,
               "posted": 4.5
             },
             {
               "book": "fanduel",
-              "line": 4.818,
-              "odds": -122,
+              "line": 4.988,
+              "odds": -138,
               "posted": 4.5
             },
             {
               "book": "betonlineag",
-              "line": 4.829,
-              "odds": -123,
+              "line": 4.884,
+              "odds": -128,
               "posted": 4.5
             },
             {
               "book": "betrivers",
-              "line": 4.851,
-              "odds": -125,
+              "line": 4.84,
+              "odds": -124,
               "posted": 4.5
             },
             {
@@ -32372,7 +32559,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Theo Johnson",
@@ -32394,7 +32582,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Theo Wease Jr.",
@@ -32441,7 +32630,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Thomas Fidone",
@@ -32558,7 +32748,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tommy DeVito",
@@ -32615,8 +32806,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1308,
+              "odds": 650
             }
           ]
         },
@@ -32684,8 +32875,8 @@
         },
         "pass_yds": {
           "line": 173.5,
-          "books": 9,
-          "min": 170.5,
+          "books": 8,
+          "min": 172.5,
           "max": 182.5,
           "quotes": [
             {
@@ -32727,11 +32918,6 @@
               "book": "bovada",
               "line": 182.5,
               "odds": 110
-            },
-            {
-              "book": "fanatics",
-              "line": 170.5,
-              "odds": -115
             }
           ]
         },
@@ -32805,13 +32991,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "fanduel",
-              "line": 0.1407,
-              "odds": 600
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "betonlineag",
@@ -32835,15 +33021,15 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1407,
+              "odds": 600
             }
           ]
         },
         "rec_yds": {
           "line": 17.5,
           "books": 7,
-          "min": 16.5,
+          "min": 17.5,
           "max": 17.5,
           "quotes": [
             {
@@ -32858,18 +33044,18 @@
             },
             {
               "book": "fanduel",
-              "line": 16.5,
+              "line": 17.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
               "line": 17.5,
-              "odds": -118
+              "odds": -116
             },
             {
               "book": "betrivers",
               "line": 17.5,
-              "odds": -121
+              "odds": -120
             },
             {
               "book": "betmgm",
@@ -33130,7 +33316,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Travis Etienne Jr.",
@@ -33333,7 +33520,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Travis Hunter",
@@ -33483,7 +33671,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tre Harris",
@@ -33638,7 +33827,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Trevor Etienne",
@@ -33650,7 +33840,7 @@
         "any_tds": {
           "line": 0.0563,
           "books": 8,
-          "min": 0.0503,
+          "min": 0.0477,
           "max": 0.0741,
           "quotes": [
             {
@@ -33665,8 +33855,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0531,
+              "odds": 1700
             },
             {
               "book": "betonlineag",
@@ -33690,8 +33880,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0477,
+              "odds": 1900
             }
           ]
         }
@@ -33914,7 +34104,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Trey McBride",
@@ -33924,10 +34115,10 @@
       "matchupLong": "Philadelphia Eagles @ Arizona Cardinals",
       "stats": {
         "any_tds": {
-          "line": 0.3348,
+          "line": 0.3288,
           "books": 9,
           "min": 0.3176,
-          "max": 0.4002,
+          "max": 0.3916,
           "quotes": [
             {
               "book": "draftkings",
@@ -33951,8 +34142,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.4002,
-              "odds": 170
+              "line": 0.3916,
+              "odds": 175
             },
             {
               "book": "betmgm",
@@ -33971,8 +34162,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.3409,
-              "odds": 210
+              "line": 0.3288,
+              "odds": 220
             }
           ]
         },
@@ -34005,7 +34196,7 @@
             {
               "book": "betrivers",
               "line": 56.5,
-              "odds": -124
+              "odds": -121
             },
             {
               "book": "betmgm",
@@ -34224,7 +34415,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Troy Franklin",
@@ -34234,9 +34426,9 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0687,
+          "line": 0.07139999999999999,
           "books": 8,
-          "min": 0.064,
+          "min": 0.0687,
           "max": 0.1023,
           "quotes": [
             {
@@ -34251,8 +34443,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.064,
-              "odds": 1400
+              "line": 0.0687,
+              "odds": 1300
             },
             {
               "book": "betonlineag",
@@ -34276,8 +34468,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0687,
-              "odds": 1300
+              "line": 0.0741,
+              "odds": 1200
             }
           ]
         }
@@ -34441,7 +34633,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Ty Johnson",
@@ -34542,7 +34735,7 @@
           ]
         },
         "receptions": {
-          "line": 2.317,
+          "line": 2.324,
           "books": 7,
           "min": 2.219,
           "max": 2.346,
@@ -34567,8 +34760,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.317,
-              "odds": 132,
+              "line": 2.331,
+              "odds": 130,
               "posted": 2.5
             },
             {
@@ -34638,7 +34831,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tyler Allgeier",
@@ -34675,8 +34869,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.5278,
-              "odds": 115
+              "line": 0.5128,
+              "odds": 120
             },
             {
               "book": "betmgm",
@@ -34747,7 +34941,7 @@
           "line": 1.85,
           "books": 7,
           "min": 1.819,
-          "max": 1.968,
+          "max": 1.996,
           "quotes": [
             {
               "book": "draftkings",
@@ -34781,8 +34975,8 @@
             },
             {
               "book": "betmgm",
-              "line": 1.968,
-              "odds": -155,
+              "line": 1.996,
+              "odds": -160,
               "posted": 1.5
             },
             {
@@ -34822,7 +35016,7 @@
             {
               "book": "betrivers",
               "line": 64.5,
-              "odds": -124
+              "odds": -120
             },
             {
               "book": "betmgm",
@@ -34851,7 +35045,7 @@
       "matchupLong": "Miami Dolphins @ Denver Broncos",
       "stats": {
         "any_tds": {
-          "line": 0.0879,
+          "line": 0.0901,
           "books": 8,
           "min": 0.0771,
           "max": 0.097,
@@ -34893,8 +35087,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0923,
+              "odds": 950
             }
           ]
         }
@@ -34955,7 +35149,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Tyrell Shavers",
@@ -35129,7 +35324,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Washington Commanders D/ST",
@@ -35161,7 +35357,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Washington Commanders Defense",
@@ -35188,7 +35385,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Will Kacmarek",
@@ -35200,7 +35398,7 @@
         "any_tds": {
           "line": 0.0328,
           "books": 8,
-          "min": 0.0263,
+          "min": 0.0306,
           "max": 0.0414,
           "quotes": [
             {
@@ -35240,8 +35438,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0328,
+              "odds": 2800
             }
           ]
         }
@@ -35257,8 +35455,8 @@
         "any_tds": {
           "line": 0.162,
           "books": 8,
-          "min": 0.1461,
-          "max": 0.2149,
+          "min": 0.1407,
+          "max": 0.22,
           "quotes": [
             {
               "book": "draftkings",
@@ -35282,8 +35480,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.2149,
-              "odds": 370
+              "line": 0.22,
+              "odds": 360
             },
             {
               "book": "betmgm",
@@ -35297,8 +35495,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1407,
+              "odds": 600
             }
           ]
         },
@@ -35326,7 +35524,7 @@
             {
               "book": "betonlineag",
               "line": 5.5,
-              "odds": -114
+              "odds": -115
             },
             {
               "book": "betmgm",
@@ -35341,10 +35539,10 @@
           ]
         },
         "receptions": {
-          "line": 1.333,
+          "line": 1.335,
           "books": 6,
           "min": 1.29,
-          "max": 1.335,
+          "max": 1.34,
           "quotes": [
             {
               "book": "draftkings",
@@ -35366,8 +35564,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.331,
-              "odds": 146,
+              "line": 1.34,
+              "odds": 144,
               "posted": 1.5
             },
             {
@@ -35408,12 +35606,12 @@
             {
               "book": "betonlineag",
               "line": 19.5,
-              "odds": -114
+              "odds": -118
             },
             {
               "book": "betrivers",
               "line": 19.5,
-              "odds": -120
+              "odds": -124
             },
             {
               "book": "betmgm",
@@ -35484,7 +35682,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Xavier Restrepo",
@@ -35634,7 +35833,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Zach Ertz",
@@ -35646,13 +35846,13 @@
         "any_tds": {
           "line": 0.1655,
           "books": 8,
-          "min": 0.1655,
-          "max": 0.1815,
+          "min": 0.1521,
+          "max": 0.1851,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "williamhill_us",
@@ -35671,8 +35871,8 @@
             },
             {
               "book": "betrivers",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1851,
+              "odds": 440
             },
             {
               "book": "betmgm",
@@ -35681,13 +35881,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "fanatics",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1521,
+              "odds": 550
             }
           ]
         },
@@ -35695,7 +35895,7 @@
           "line": 11.5,
           "books": 6,
           "min": 10.5,
-          "max": 12.5,
+          "max": 11.5,
           "quotes": [
             {
               "book": "draftkings",
@@ -35719,8 +35919,8 @@
             },
             {
               "book": "betmgm",
-              "line": 12.5,
-              "odds": -110
+              "line": 11.5,
+              "odds": -120
             },
             {
               "book": "bovada",
@@ -35890,7 +36090,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Zaire Mitchell-Paden",
@@ -35937,7 +36138,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Zavion Thomas",
@@ -35994,7 +36196,8 @@
             }
           ]
         }
-      }
+      },
+      "lockedAtKickoff": true
     },
     {
       "name": "Brevin Jordan",
@@ -36004,9 +36207,9 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0306,
+          "line": 0.0339,
           "books": 7,
-          "min": 0.0263,
+          "min": 0.0231,
           "max": 0.0477,
           "quotes": [
             {
@@ -36021,8 +36224,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0339,
+              "odds": 2700
             },
             {
               "book": "betonlineag",
@@ -36041,8 +36244,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0231,
+              "odds": 4000
             }
           ]
         }
@@ -36109,7 +36312,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.172,
+          "line": 1.162,
           "books": 9,
           "min": 1.127,
           "max": 1.29,
@@ -36122,8 +36325,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 1.2,
-              "odds": 178,
+              "line": 1.162,
+              "odds": 189,
               "posted": 1.5
             },
             {
@@ -36164,15 +36367,15 @@
             },
             {
               "book": "fanatics",
-              "line": 1.175,
-              "odds": 185,
+              "line": 1.192,
+              "odds": 180,
               "posted": 1.5
             }
           ]
         },
         "pass_yds": {
-          "line": 215.5,
-          "books": 9,
+          "line": 216.0,
+          "books": 8,
           "min": 208.5,
           "max": 229.5,
           "quotes": [
@@ -36215,11 +36418,6 @@
               "book": "bovada",
               "line": 229.5,
               "odds": 110
-            },
-            {
-              "book": "fanatics",
-              "line": 215.5,
-              "odds": -120
             }
           ]
         },
@@ -36283,7 +36481,7 @@
         "any_tds": {
           "line": 0.0366,
           "books": 8,
-          "min": 0.0306,
+          "min": 0.0328,
           "max": 0.0477,
           "quotes": [
             {
@@ -36298,8 +36496,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0306,
-              "odds": 3000
+              "line": 0.0339,
+              "odds": 2700
             },
             {
               "book": "betonlineag",
@@ -36340,7 +36538,7 @@
         "any_tds": {
           "line": 0.2011,
           "books": 9,
-          "min": 0.1928,
+          "min": 0.1968,
           "max": 0.2253,
           "quotes": [
             {
@@ -36350,13 +36548,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.2055,
-              "odds": 390
+              "line": 0.2101,
+              "odds": 380
             },
             {
               "book": "fanduel",
-              "line": 0.1928,
-              "odds": 420
+              "line": 0.1968,
+              "odds": 410
             },
             {
               "book": "betonlineag",
@@ -36385,8 +36583,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1928,
-              "odds": 420
+              "line": 0.2011,
+              "odds": 400
             }
           ]
         },
@@ -36664,9 +36862,9 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.1434,
+          "line": 0.1407,
           "books": 8,
-          "min": 0.1308,
+          "min": 0.1223,
           "max": 0.1585,
           "quotes": [
             {
@@ -36676,8 +36874,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1407,
+              "odds": 600
             },
             {
               "book": "fanduel",
@@ -36706,8 +36904,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1223,
+              "odds": 700
             }
           ]
         },
@@ -36809,8 +37007,8 @@
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.4002,
-              "odds": 170
+              "line": 0.3916,
+              "odds": 175
             },
             {
               "book": "williamhill_us",
@@ -36819,8 +37017,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.3916,
-              "odds": 175
+              "line": 0.4002,
+              "odds": 170
             },
             {
               "book": "betonlineag",
@@ -36844,13 +37042,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.4002,
-              "odds": 170
+              "line": 0.3916,
+              "odds": 175
             },
             {
               "book": "fanatics",
-              "line": 0.3916,
-              "odds": 175
+              "line": 0.4002,
+              "odds": 170
             }
           ]
         },
@@ -37005,7 +37203,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0383,
+          "line": 0.0347,
           "books": 6,
           "min": 0.0169,
           "max": 0.0477,
@@ -37017,13 +37215,13 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.0352,
-              "odds": 2600
+              "line": 0.0328,
+              "odds": 2800
             },
             {
               "book": "fanduel",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "betonlineag",
@@ -37037,8 +37235,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0328,
+              "odds": 2800
             }
           ]
         }
@@ -37052,9 +37250,9 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0454,
+          "line": 0.0434,
           "books": 8,
-          "min": 0.0414,
+          "min": 0.0366,
           "max": 0.0477,
           "quotes": [
             {
@@ -37094,8 +37292,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0477,
-              "odds": 1900
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -37109,7 +37307,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0879,
+          "line": 0.0901,
           "books": 8,
           "min": 0.0687,
           "max": 0.097,
@@ -37151,8 +37349,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0879,
-              "odds": 1000
+              "line": 0.0923,
+              "odds": 950
             }
           ]
         }
@@ -37166,20 +37364,20 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.1521,
+          "line": 0.1546,
           "books": 9,
-          "min": 0.1308,
+          "min": 0.1461,
           "max": 0.1655,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1308,
-              "odds": 650
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "williamhill_us",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "fanduel",
@@ -37208,8 +37406,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.1356,
-              "odds": 625
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "fanatics",
@@ -37221,13 +37419,13 @@
         "rec_yds": {
           "line": 22.5,
           "books": 8,
-          "min": 21.5,
+          "min": 22.5,
           "max": 23.5,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 21.5,
-              "odds": -113
+              "line": 22.5,
+              "odds": -108
             },
             {
               "book": "williamhill_us",
@@ -37261,8 +37459,8 @@
             },
             {
               "book": "bovada",
-              "line": 21.5,
-              "odds": -115
+              "line": 22.5,
+              "odds": -110
             }
           ]
         },
@@ -37391,7 +37589,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.4678,
+          "line": 0.4607,
           "books": 9,
           "min": 0.4493,
           "max": 0.4853,
@@ -37438,8 +37636,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.4726,
-              "odds": 135
+              "line": 0.4607,
+              "odds": 140
             }
           ]
         },
@@ -37492,7 +37690,7 @@
             {
               "book": "fanatics",
               "line": 15.5,
-              "odds": -115
+              "odds": -110
             }
           ]
         },
@@ -37564,7 +37762,7 @@
             },
             {
               "book": "fanduel",
-              "line": 62.5,
+              "line": 61.5,
               "odds": -113
             },
             {
@@ -37658,8 +37856,8 @@
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0169,
-              "odds": 5500
+              "line": 0.0185,
+              "odds": 5000
             },
             {
               "book": "williamhill_us",
@@ -37725,8 +37923,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0531,
-              "odds": 1700
+              "line": 0.0503,
+              "odds": 1800
             },
             {
               "book": "betonlineag",
@@ -37767,7 +37965,7 @@
         "any_tds": {
           "line": 0.1655,
           "books": 8,
-          "min": 0.1461,
+          "min": 0.1521,
           "max": 0.1851,
           "quotes": [
             {
@@ -37807,8 +38005,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1521,
+              "odds": 550
             }
           ]
         },
@@ -37951,8 +38149,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0687,
-              "odds": 1300
+              "line": 0.0741,
+              "odds": 1200
             }
           ]
         },
@@ -38013,9 +38211,9 @@
           ]
         },
         "pass_yds": {
-          "line": 158.5,
-          "books": 8,
-          "min": 148.5,
+          "line": 159.5,
+          "books": 9,
+          "min": 150.5,
           "max": 169.5,
           "quotes": [
             {
@@ -38025,23 +38223,23 @@
             },
             {
               "book": "williamhill_us",
-              "line": 158.5,
+              "line": 161.5,
               "odds": -114
             },
             {
               "book": "fanduel",
-              "line": 158.5,
+              "line": 163.5,
               "odds": -113
             },
             {
               "book": "betonlineag",
-              "line": 158.5,
-              "odds": -111
+              "line": 159.5,
+              "odds": -115
             },
             {
               "book": "betrivers",
-              "line": 148.5,
-              "odds": -115
+              "line": 150.5,
+              "odds": -114
             },
             {
               "book": "betmgm",
@@ -38057,34 +38255,39 @@
               "book": "bovada",
               "line": 169.5,
               "odds": 110
+            },
+            {
+              "book": "fanatics",
+              "line": 160.5,
+              "odds": -120
             }
           ]
         },
         "rush_yds": {
           "line": 5.5,
-          "books": 9,
+          "books": 8,
           "min": 5.5,
-          "max": 5.5,
+          "max": 6.5,
           "quotes": [
             {
               "book": "draftkings",
               "line": 5.5,
-              "odds": -104
+              "odds": -119
             },
             {
               "book": "williamhill_us",
-              "line": 5.5,
-              "odds": -112
+              "line": 6.5,
+              "odds": -108
             },
             {
               "book": "fanduel",
-              "line": 5.5,
-              "odds": -113
+              "line": 6.5,
+              "odds": -120
             },
             {
               "book": "betonlineag",
               "line": 5.5,
-              "odds": -111
+              "odds": -123
             },
             {
               "book": "betrivers",
@@ -38104,12 +38307,7 @@
             {
               "book": "bovada",
               "line": 5.5,
-              "odds": -105
-            },
-            {
-              "book": "fanatics",
-              "line": 5.5,
-              "odds": -110
+              "odds": -120
             }
           ]
         }
@@ -38140,8 +38338,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "betonlineag",
@@ -38506,15 +38704,15 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.1655,
+          "line": 0.162,
           "books": 8,
           "min": 0.1308,
           "max": 0.1655,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1521,
+              "odds": 550
             },
             {
               "book": "williamhill_us",
@@ -38523,8 +38721,8 @@
             },
             {
               "book": "fanduel",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1655,
+              "odds": 500
             },
             {
               "book": "betonlineag",
@@ -38543,13 +38741,13 @@
             },
             {
               "book": "bovada",
-              "line": 0.1655,
-              "odds": 500
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "fanatics",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1585,
+              "odds": 525
             }
           ]
         },
@@ -38659,7 +38857,7 @@
           "line": 0.1731,
           "books": 3,
           "min": 0.1731,
-          "max": 0.1815,
+          "max": 0.1928,
           "quotes": [
             {
               "book": "draftkings",
@@ -38673,8 +38871,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1928,
+              "odds": 420
             }
           ]
         }
@@ -38715,7 +38913,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.288,
+          "line": 0.28364999999999996,
           "books": 8,
           "min": 0.2752,
           "max": 0.3176,
@@ -38732,13 +38930,13 @@
             },
             {
               "book": "fanduel",
-              "line": 0.288,
-              "odds": 260
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "betonlineag",
-              "line": 0.307,
-              "odds": 240
+              "line": 0.2972,
+              "odds": 250
             },
             {
               "book": "betrivers",
@@ -38856,10 +39054,10 @@
           ]
         },
         "rush_yds": {
-          "line": 38.5,
-          "books": 8,
-          "min": 36.5,
-          "max": 39.5,
+          "line": 37.5,
+          "books": 9,
+          "min": 35.5,
+          "max": 38.5,
           "quotes": [
             {
               "book": "draftkings",
@@ -38868,12 +39066,12 @@
             },
             {
               "book": "williamhill_us",
-              "line": 39.5,
-              "odds": -112
+              "line": 37.5,
+              "odds": -113
             },
             {
               "book": "fanduel",
-              "line": 39.5,
+              "line": 35.5,
               "odds": -113
             },
             {
@@ -38893,13 +39091,18 @@
             },
             {
               "book": "circasports",
-              "line": 39.5,
+              "line": 36.5,
               "odds": -110
             },
             {
               "book": "bovada",
               "line": 38.5,
               "odds": -115
+            },
+            {
+              "book": "fanatics",
+              "line": 35.5,
+              "odds": -120
             }
           ]
         }
@@ -38913,15 +39116,15 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.01805,
+          "line": 0.019549999999999998,
           "books": 6,
           "min": 0.0155,
           "max": 0.0306,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0169,
+              "odds": 5500
             },
             {
               "book": "williamhill_us",
@@ -38940,8 +39143,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0185,
+              "odds": 5000
             },
             {
               "book": "fanatics",
@@ -38960,9 +39163,9 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0231,
-          "books": 8,
-          "min": 0.0143,
+          "line": 0.0263,
+          "books": 7,
+          "min": 0.0206,
           "max": 0.0317,
           "quotes": [
             {
@@ -38974,11 +39177,6 @@
               "book": "williamhill_us",
               "line": 0.0231,
               "odds": 4000
-            },
-            {
-              "book": "fanduel",
-              "line": 0.0143,
-              "odds": 6500
             },
             {
               "book": "betonlineag",
@@ -39002,8 +39200,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0263,
+              "odds": 3500
             }
           ]
         }
@@ -39322,7 +39520,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.0206,
+          "line": 0.01805,
           "books": 8,
           "min": 0.0155,
           "max": 0.0381,
@@ -39364,8 +39562,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0206,
-              "odds": 4500
+              "line": 0.0155,
+              "odds": 6000
             }
           ]
         }
@@ -39379,7 +39577,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.2338,
+          "line": 0.2309,
           "books": 8,
           "min": 0.22,
           "max": 0.307,
@@ -39421,8 +39619,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2367,
-              "odds": 330
+              "line": 0.2309,
+              "odds": 340
             }
           ]
         },
@@ -39571,7 +39769,7 @@
       "matchupLong": "Houston Texans @ Pittsburgh Steelers",
       "stats": {
         "any_tds": {
-          "line": 0.18614999999999998,
+          "line": 0.18445,
           "books": 8,
           "min": 0.1716,
           "max": 0.2055,
@@ -39613,8 +39811,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1815,
-              "odds": 450
+              "line": 0.1731,
+              "odds": 475
             }
           ]
         },
@@ -39662,7 +39860,7 @@
           ]
         },
         "receptions": {
-          "line": 2.613,
+          "line": 2.632,
           "books": 7,
           "min": 2.564,
           "max": 2.725,
@@ -39687,8 +39885,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.613,
-              "odds": -103,
+              "line": 2.632,
+              "odds": -105,
               "posted": 2.5
             },
             {
@@ -40187,7 +40385,7 @@
           ]
         },
         "rec_yds": {
-          "line": 84.5,
+          "line": 83.5,
           "books": 8,
           "min": 82.5,
           "max": 86.5,
@@ -40209,7 +40407,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 84.5,
+              "line": 82.5,
               "odds": -114
             },
             {
@@ -41518,7 +41716,7 @@
           ]
         },
         "rec_yds": {
-          "line": 112.5,
+          "line": 113.0,
           "books": 8,
           "min": 111.5,
           "max": 113.5,
@@ -41540,8 +41738,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 112.5,
-              "odds": -115
+              "line": 113.5,
+              "odds": -114
             },
             {
               "book": "betrivers",
@@ -42053,8 +42251,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 2.594,
-              "odds": -101,
+              "line": 2.613,
+              "odds": -103,
               "posted": 2.5
             },
             {
@@ -42135,7 +42333,7 @@
           ]
         },
         "pass_tds": {
-          "line": 2.1115,
+          "line": 2.122,
           "books": 8,
           "min": 2.091,
           "max": 2.323,
@@ -42148,9 +42346,9 @@
             },
             {
               "book": "williamhill_us",
-              "line": 2.101,
-              "odds": 168,
-              "posted": 2.5
+              "line": 2.252,
+              "odds": -213,
+              "posted": 1.5
             },
             {
               "book": "fanduel",
@@ -42653,8 +42851,8 @@
             },
             {
               "book": "bovada",
-              "line": 2.1,
-              "odds": -180,
+              "line": 2.124,
+              "odds": -185,
               "posted": 1.5
             },
             {
