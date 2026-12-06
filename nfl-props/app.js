@@ -1879,6 +1879,7 @@
         position: p.position,
         matchup: p.matchup,
         points: pts,
+        stats: p.stats,
         upgrade: gain,
         replaces: dropped.length ? dropped[0] : null,
       });
@@ -1902,7 +1903,9 @@
       "<th>Player</th><th>Pos</th><th>Game</th>" +
       '<th style="text-align:right">Proj</th>' +
       '<th style="text-align:right">Lineup gain</th>' +
-      "<th>Would bench</th></tr></thead><tbody>";
+      "<th>Would bench</th>" +
+      // The lines behind Proj, as the lineup table shows them (2026-12-05).
+      "<th>Market lines</th></tr></thead><tbody>";
     for (const f of gains) {
       html += '<tr><td class="player-name">' + escapeHtml(f.name) + "</td>" +
         '<td><span class="pos-badge pos-' + escapeHtml(f.position) + '">' +
@@ -1915,7 +1918,8 @@
         (f.replaces ? escapeHtml(f.replaces.name) + " (" +
           f.replaces.points.toFixed(1) + ")"
           : '<span style="color:#6a6a8a">fills an open slot</span>') +
-        "</td></tr>";
+        "</td>" +
+        "<td>" + (f.stats ? weeklyChips(f) : "") + "</td></tr>";
     }
     html += "</tbody></table></div>";
     return html;
