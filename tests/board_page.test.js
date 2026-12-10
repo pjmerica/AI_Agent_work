@@ -1,6 +1,7 @@
 /* Every tab on the nfl-props board renders without error.
  *
- * Nine tabs, several of which had never been exercised by anything. This walks
+ * Ten tabs (Weeks 15-17 added 2026-12-10), several of which had never been
+ * exercised by anything. This walks
  * them in order, checks each panel becomes visible and produces rows, and
  * verifies the week labels are stamped from the data rather than left at the
  * markup's hardcoded "Week 1".
@@ -44,10 +45,11 @@ const check = (label, cond, detail) => {
 const PANEL = {
   rankings: "table-view", viz: "viz-view", vegas: "vegas-view",
   market: "market-view", weekly: "weekly-view", multi: "multi-view",
+  playoffs: "playoffs-view",
   sitstart: "sitstart-view", h2h: "h2h-view", sleeper: "sleeper-view",
 };
 // Tabs that render a table from data, as opposed to waiting for user input.
-const DATA_TABS = ["rankings", "vegas", "market", "weekly", "multi"];
+const DATA_TABS = ["rankings", "vegas", "market", "weekly", "multi", "playoffs"];
 
 setTimeout(async () => {
   const wk = JSON.parse(fs.readFileSync(path.join(dataDir, "weekly.json"), "utf8"));
@@ -65,7 +67,7 @@ setTimeout(async () => {
   console.log("");
   console.log("=== every tab renders ===");
   const tabs = [...window.document.querySelectorAll(".view-tab")];
-  check("nine tabs", tabs.length === 9, tabs.length + "");
+  check("ten tabs", tabs.length === 10, tabs.length + "");
   for (const t of tabs) {
     const view = t.dataset.view;
     t.click();

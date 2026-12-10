@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NFL Season Projections</title>
-  <link rel="stylesheet" href="style.css?v=2026-10-01-cal" />
+  <link rel="stylesheet" href="style.css?v=2026-12-10-playoffs" />
 </head>
 <body>
   <div class="container">
@@ -21,6 +21,7 @@
       <button class="view-tab" data-view="market">Market Points</button>
       <button class="view-tab" data-view="weekly" data-week-label>Week 1</button>
       <button class="view-tab" data-view="multi">Weeks 1-4 Avg</button>
+      <button class="view-tab" data-view="playoffs">Weeks 15-17</button>
       <button class="view-tab" data-view="sitstart">Start/Sit</button>
       <button class="view-tab" data-view="h2h">H2H</button>
       <button class="view-tab" data-view="sleeper">My Leagues</button>
@@ -358,6 +359,92 @@
         </div>
       </div>
 
+      <div id="playoffs-view" class="hidden">
+        <div class="callout">
+          <strong>Who to have for the fantasy playoffs, weeks 15-17.</strong>
+          Every player&rsquo;s closing sportsbook props this season (passing
+          yards and touchdowns, rushing yards, receiving yards, receptions,
+          anytime touchdown) are turned into fantasy points, adjusted to a
+          league-average offense and averaged, recent weeks counting more.
+          Each playoff week then scales that by how many points his team is
+          expected to score: from the posted look-ahead line where one
+          exists, otherwise from the market&rsquo;s team ratings, fit to
+          every line posted this season.
+          <span id="playoffs-posted"></span>
+          <br /><br />
+          <span id="playoffs-check"></span>
+          <br /><br />
+          <strong>Sources.</strong> Player props: The Odds API, the median of
+          the US sportsbooks it carries (DraftKings, FanDuel, BetMGM, Caesars,
+          BetRivers, Bovada, BetOnline, Fanatics), the same feed as this
+          board&rsquo;s weekly tab, every week&rsquo;s closing line since
+          week 1. Game spreads and totals: The Odds API and nflverse.
+          Schedules, weekly stats, rosters and injury reports: nflverse.
+          Interceptions and fumbles have no market and are charged at the
+          league average. Players without props are not projected, and
+          nothing here knows news the books have not priced yet.
+        </div>
+
+        <div class="vegas-controls">
+          <div class="chip-group" id="playoffs-pos-chips">
+            <button class="chip active" data-pos="ALL">All</button>
+            <button class="chip" data-pos="QB">QB</button>
+            <button class="chip" data-pos="FLEX" title="RB, WR and TE">FLEX</button>
+            <button class="chip" data-pos="RB">RB</button>
+            <button class="chip" data-pos="WR">WR</button>
+            <button class="chip" data-pos="TE">TE</button>
+          </div>
+          <div class="chip-group" id="playoffs-scoring">
+            <button class="chip active" data-scoring="ud" title="Underdog: 0.5 per reception, -2 per fumble lost">Half-PPR</button>
+            <button class="chip" data-scoring="ppr" title="1 per reception, no yardage bonuses">PPR</button>
+            <button class="chip" data-scoring="dk" title="DraftKings: full PPR plus 3 for a 300-yard passing, 100-yard rushing or 100-yard receiving game">DraftKings</button>
+          </div>
+          <label class="delta-toggle" title="Players on a reserve list, without a line in their team's latest game, or not their team's starting QB. Shown with their projection if they play.">
+            <input type="checkbox" id="playoffs-show-out" />
+            Show injured / out
+          </label>
+          <span class="weekly-meta" id="playoffs-meta"></span>
+        </div>
+
+        <div id="playoffs-empty" class="empty hidden">No players match.</div>
+        <div class="table-wrap">
+          <table class="rankings market-table playoffs-table">
+            <thead>
+              <tr>
+                <th class="rank">#</th>
+                <th>Player</th>
+                <th>Pos</th>
+                <th class="num">Wk 15</th>
+                <th class="num">Wk 16</th>
+                <th class="num">Wk 17</th>
+                <th class="num">Total</th>
+                <th class="num" title="Fantasy points per game he has actually scored this season">Pts/g so far</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="playoffs-rows"></tbody>
+          </table>
+        </div>
+
+        <h3 class="playoffs-h3">Schedule strength: points each team is expected to score</h3>
+        <p class="weekly-meta">From the spread and total. <span class="playoffs-est">Italic</span> weeks have no posted line yet and come from the team ratings.</p>
+        <div class="table-wrap">
+          <table class="rankings market-table playoffs-table">
+            <thead>
+              <tr>
+                <th class="rank">#</th>
+                <th>Team</th>
+                <th class="num">Wk 15</th>
+                <th class="num">Wk 16</th>
+                <th class="num">Wk 17</th>
+                <th class="num">Average</th>
+              </tr>
+            </thead>
+            <tbody id="playoffs-team-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div id="sitstart-view" class="hidden">
         <div class="callout">
           <strong>Paste your roster, get the optimal lineup.</strong>
@@ -567,6 +654,6 @@
   <!-- Version query busts the 10-minute GitHub Pages cache on app.js. Without
        it a stale script can pair with fresh markup and shift every column.
        Bump on any app.js change. -->
-  <script src="app.js?v=2026-10-01-cal"></script>
+  <script src="app.js?v=2026-12-10-playoffs"></script>
 </body>
 </html>

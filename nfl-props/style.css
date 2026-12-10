@@ -283,6 +283,7 @@ header h1 { font-size: 28px; font-weight: 700; color: #fff; }
 #market-view.hidden,
 #weekly-view.hidden,
 #multi-view.hidden,
+#playoffs-view.hidden,
 #sitstart-view.hidden,
 #h2h-view.hidden,
 #sleeper-view.hidden { display: none !important; }
@@ -906,3 +907,19 @@ tr.row-nan:hover { opacity: 0.85; }
   color: #ffc9c9;
 }
 .coverage-note.stale-week strong { color: #ff8f8f; }
+
+/* Weeks 15-17 tab. Each week cell shows the projection with the opponent under
+   it; italic = that week's team total comes from the market's team ratings,
+   not a posted line. Rows for injured / out players are dimmed. */
+.playoffs-opp {
+  display: block;
+  font-size: 11px;
+  color: #9a9ab0;
+  white-space: nowrap;
+}
+.playoffs-est { font-style: italic; }
+.playoffs-team { font-size: 12px; font-weight: 400; color: #9a9ab0; margin-left: 4px; }
+.playoffs-note { font-size: 12px; color: #9a9ab0; min-width: 9rem; white-space: normal; }
+.playoffs-out td { opacity: 0.6; }
+.playoffs-h3 { margin: 24px 0 4px; font-size: 16px; color: #f0f0f8; }
+#playoffs-view .chip-group + .chip-group { margin-left: 4px; }

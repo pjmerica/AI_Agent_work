@@ -471,6 +471,7 @@
     else if (currentView === "market") renderMarket();
     else if (currentView === "weekly") renderWeekly();
     else if (currentView === "multi") renderMulti();
+    else if (currentView === "playoffs") renderPlayoffs();
     else render();
   });
 
@@ -482,6 +483,7 @@
   const $marketView = document.getElementById("market-view");
   const $weeklyView = document.getElementById("weekly-view");
   const $multiView = document.getElementById("multi-view");
+  const $playoffsView = document.getElementById("playoffs-view");
   const $sitstartView = document.getElementById("sitstart-view");
   const $h2hView = document.getElementById("h2h-view");
   const $sleeperView = document.getElementById("sleeper-view");
@@ -493,6 +495,7 @@
     if ($marketView) $marketView.classList.add("hidden");
     if ($weeklyView) $weeklyView.classList.add("hidden");
     if ($multiView) $multiView.classList.add("hidden");
+    if ($playoffsView) $playoffsView.classList.add("hidden");
     if ($sitstartView) $sitstartView.classList.add("hidden");
     if ($h2hView) $h2hView.classList.add("hidden");
     if ($sleeperView) $sleeperView.classList.add("hidden");
@@ -731,6 +734,16 @@
     renderMulti();
   }
 
+  async function showPlayoffsView() {
+    hideAllViews();
+    if ($playoffsView) $playoffsView.classList.remove("hidden");
+    if (!cache["playoffs"]) {
+      try { cache["playoffs"] = await fetchJson("playoffs.json"); }
+      catch (e) { cache["playoffs"] = null; }
+    }
+    renderPlayoffs();
+  }
+
   async function showSleeperView() {
     hideAllViews();
     if ($sleeperView) $sleeperView.classList.remove("hidden");
@@ -840,12 +853,16 @@
       if ($sourceTabsContainer) {
         $sourceTabsContainer.classList.toggle("hidden", !showSources);
       }
+      // Weeks 15-17 carries its own scorings (half-PPR, PPR, DraftKings), so
+      // the page-wide PPR / Half-PPR / Standard switch would do nothing there.
+      if ($fmtGroup) $fmtGroup.classList.toggle("hidden", currentView === "playoffs");
 
       if (currentView === "rankings") showTableView();
       else if (currentView === "vegas") showVegasView();
       else if (currentView === "market") showMarketView();
       else if (currentView === "weekly") showWeeklyView();
       else if (currentView === "multi") showMultiView();
+      else if (currentView === "playoffs") showPlayoffsView();
       else if (currentView === "sitstart") showSitStartView();
       else if (currentView === "h2h") showH2HView();
       else if (currentView === "sleeper") showSleeperView();
@@ -3672,6 +3689,143 @@
   document.querySelector('[data-xsort="pts"]')?.addEventListener("click", () => {
     multiSortDesc = !multiSortDesc;
     renderMulti();
+  });
+
+  // ── Weeks 15-17 view ───────────────────────────────────────────────────────
+  // Fantasy-playoff projections, built outside this repo by FF Starters'
+  // "week 15-17 lines" project: each player's closing props from this board's
+  // own Odds API history (oddsapi.json's git log), scaled by his team's implied
+  // points in each of weeks 15-17 (posted look-ahead line, else team ratings
+  // fit to every line this season). playoffs.json is copied in by that
+  // project's export_page.py; nothing here recomputes it.
+  let playoffsPos = "ALL";
+  let playoffsScoring = "ud";
+  let playoffsShowOut = false;
+  const PLAYOFF_SCORING_NAME = { ud: "half-PPR", ppr: "PPR", dk: "DraftKings" };
+  const PLAYOFF_FLEX = new Set(["RB", "WR", "TE"]);
+
+  function playoffsNum(v) {
+    return v === null || v === undefined || !Number.isFinite(+v) ? "" : (+v).toFixed(1);
+  }
+
+  function playoffsWeekCell(pts, opp, src) {
+    const est = src === "rating" ? " playoffs-est" : "";
+    return `<td class="num"><span class="market-pts">${playoffsNum(pts)}</span>` +
+      `<span class="playoffs-opp${est}">${escapeHtml(opp || "")}</span></td>`;
+  }
+
+  function renderPlayoffs() {
+    const $rows = document.getElementById("playoffs-rows");
+    const $teams = document.getElementById("playoffs-team-rows");
+    const $empty = document.getElementById("playoffs-empty");
+    const $meta = document.getElementById("playoffs-meta");
+    const $posted = document.getElementById("playoffs-posted");
+    const $check = document.getElementById("playoffs-check");
+    if (!$rows) return;
+
+    const d = cache["playoffs"];
+    if (!d || !Array.isArray(d.players)) {
+      $rows.innerHTML = "";
+      if ($teams) $teams.innerHTML = "";
+      if ($empty) {
+        $empty.textContent = "No weeks 15-17 projections published yet.";
+        $empty.classList.remove("hidden");
+      }
+      if ($meta) $meta.textContent = "";
+      return;
+    }
+    const s = playoffsScoring;
+    const weeks = Array.isArray(d.weeks) ? d.weeks : [15, 16, 17];
+
+    if ($posted) {
+      const posted = weeks.filter((w) => (d.postedWeeks || []).includes(w));
+      const rated = weeks.filter((w) => !posted.includes(w));
+      const say = (ws) => (ws.length > 1 ? "Weeks " : "Week ") + ws.join(" and ");
+      $posted.textContent =
+        (posted.length ? say(posted) + (posted.length > 1 ? " have" : " has") + " posted lines; " : "") +
+        (rated.length ? say(rated) + (rated.length > 1 ? " come" : " comes") + " from the ratings until books post them." : "");
+    }
+    if ($check) {
+      const bt = (d.backtest || []).find((r) => r.position === "All" && r.scoring === (s === "dk" ? "dk" : "ud"));
+      $check.textContent = bt
+        ? `Checked on this season: projecting three weeks ahead from weeks 6-9 the same way, it ranked ` +
+          `each position's players better than points per game to date (Spearman ${(+bt.lookahead_rho).toFixed(2)} ` +
+          `against ${(+bt.ppg_rho).toFixed(2)}; ${bt.lookahead_hits} against ${bt.ppg_hits} of ${bt.possible_hits} ` +
+          `top finishers picked).`
+        : "";
+    }
+
+    const q = search ? search.toLowerCase() : "";
+    const players = d.players
+      .filter((p) => {
+        if (playoffsPos === "FLEX") { if (!PLAYOFF_FLEX.has(p.pos)) return false; }
+        else if (playoffsPos !== "ALL" && p.pos !== playoffsPos) return false;
+        if (!playoffsShowOut && !p.available) return false;
+        if (q && !String(p.name).toLowerCase().includes(q) && !String(p.team).toLowerCase().includes(q)) return false;
+        return true;
+      })
+      .sort((a, b) => (b.available - a.available) || ((b.total || {})[s] || 0) - ((a.total || {})[s] || 0));
+
+    if ($meta) {
+      $meta.innerHTML = escapeHtml(`${players.length} players · ${PLAYOFF_SCORING_NAME[s]} · lines as of ` +
+        String(d.linesAsOf || "").slice(0, 10)) + ageNote(d.linesAsOf);
+    }
+
+    if (!players.length) {
+      $rows.innerHTML = "";
+      if ($empty) { $empty.textContent = "No players match."; $empty.classList.remove("hidden"); }
+    } else {
+      if ($empty) $empty.classList.add("hidden");
+      $rows.innerHTML = players.map((p, i) => {
+        const pts = (p.pts || {})[s] || [];
+        const pos = escapeHtml(p.pos || "?");
+        return `<tr class="${p.available ? "" : "playoffs-out"}">
+          <td class="rank-num">${i + 1}</td>
+          <td class="player-name">${escapeHtml(p.name)} <span class="playoffs-team">${escapeHtml(p.team || "")}</span></td>
+          <td><span class="pos-badge pos-${pos}">${pos}</span></td>
+          ${weeks.map((w, j) => playoffsWeekCell(pts[j], (p.opp || [])[j], (p.src || [])[j])).join("")}
+          <td class="num"><span class="market-pts">${playoffsNum((p.total || {})[s])}</span></td>
+          <td class="num weekly-game">${playoffsNum((p.ppg || {})[s])}</td>
+          <td class="playoffs-note">${escapeHtml(p.note || "")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    if ($teams) {
+      $teams.innerHTML = (d.teams || []).map((t, i) => `<tr>
+          <td class="rank-num">${i + 1}</td>
+          <td class="player-name">${escapeHtml(t.team)}</td>
+          ${weeks.map((w, j) => playoffsWeekCell((t.tt || [])[j], (t.opp || [])[j], (t.src || [])[j])).join("")}
+          <td class="num"><span class="market-pts">${playoffsNum(t.avg)}</span></td>
+        </tr>`).join("");
+    }
+  }
+
+  const $playoffsPosChips = document.getElementById("playoffs-pos-chips");
+  if ($playoffsPosChips) {
+    $playoffsPosChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#playoffs-pos-chips .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      playoffsPos = chip.dataset.pos;
+      renderPlayoffs();
+    });
+  }
+  const $playoffsScoring = document.getElementById("playoffs-scoring");
+  if ($playoffsScoring) {
+    $playoffsScoring.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#playoffs-scoring .chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      playoffsScoring = chip.dataset.scoring;
+      renderPlayoffs();
+    });
+  }
+  document.getElementById("playoffs-show-out")?.addEventListener("change", (e) => {
+    playoffsShowOut = e.target.checked;
+    renderPlayoffs();
   });
 
   // ── Week N view ────────────────────────────────────────────────────────────
