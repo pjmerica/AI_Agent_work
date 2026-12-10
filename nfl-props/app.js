@@ -1605,9 +1605,33 @@
    * called Kyle Williams an RB, from Kyren Williams's row.
    */
   function projPositionOf(name, clayLut, fpLut) {
-    const row = lookupProjExact(clayLut, name) || lookupProjExact(fpLut, name) ||
-                lookupProj(clayLut, name) || lookupProj(fpLut, name);
-    return (row && row.position) || null;
+    // Then Sleeper's own position, then the loose key (2026-12-09): the loose
+    // key alone called CJ Williams a QB and David Martin-Robinson a WR.
+    // Identical to lineup's positionFor (apps_agree).
+    const exact = lookupProjExact(clayLut, name) || lookupProjExact(fpLut, name);
+    if (exact && exact.position) return exact.position;
+    const s = sleeperPositionOf(name);
+    if (s) return s;
+    const loose = lookupProj(clayLut, name) || lookupProj(fpLut, name);
+    return (loose && loose.position) || null;
+  }
+
+  // Sleeper's position for a name, exact match only; null when two players
+  // at different positions share it. Same as lineup's.
+  let sleeperPosCache = { pm: null, map: new Map() };
+  function sleeperPositionOf(name) {
+    const pm = (cache["sleeperPlayers"] || {}).players || null;
+    if (!pm) return null;
+    if (sleeperPosCache.pm !== pm) {
+      const map = new Map();
+      for (const e of Object.values(pm)) {
+        if (!Array.isArray(e) || !["QB", "RB", "WR", "TE"].includes(e[1])) continue;
+        const k = normPlayerName(e[0]);
+        map.set(k, map.has(k) && map.get(k) !== e[1] ? "" : e[1]);
+      }
+      sleeperPosCache = { pm, map };
+    }
+    return sleeperPosCache.map.get(normPlayerName(name)) || null;
   }
 
   /* Per-game baseline from a season projection.
@@ -2755,7 +2779,6 @@
     for (const [key, p] of merged) {
       const ko = kickoffOf.get((p.matchup || "").trim());
       if (ko && ko >= weekEnd) continue;
-      const fp = lookupProj(fpLut, p.name), clay = lookupProj(clayLut, p.name);
       const priced = Object.values(p.stats).filter((s) => s.line != null);
       const tdOnly = priced.length === 1 && p.stats.any_tds &&
                      p.stats.any_tds.line != null;
@@ -2780,15 +2803,12 @@
         }
       }
 
-      // Exact name matches first; the loose key called Kyle Williams an RB
-      // (Kyren Williams's row). Kept identical to lineup's (apps_agree).
-      const posRow = lookupProjExact(clayLut, p.name) ||
-                     lookupProjExact(fpLut, p.name) || clay || fp;
-
+      // Exact name matches, then Sleeper, then the loose key (projPositionOf).
+      // Kept identical to lineup's (apps_agree).
       pool.set(key, {
         name: p.name,
         matchup: p.matchup || "",
-        position: (posRow && posRow.position) || null,
+        position: projPositionOf(p.name, clayLut, fpLut),
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
         tdOnly: tdOnly && !filled,

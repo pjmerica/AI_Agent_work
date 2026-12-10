@@ -13,7 +13,9 @@
  *              healthy in the map, Out live        -> tagged Out
  *              Out in the map, cleared live        -> ranked, no tag
  *              a roster id the map lacks           -> named from the feed
- *              the status line says the statuses are live
+ *              the status line and each tag's tooltip say live, and when
+ *   tab left open: shown again inside ten minutes -> no new read; after ten
+ *              -> read again, and a new Out appears without signing in
  *   feed down: the map's statuses, and the status line gives the map's time
  *
  *   node tests/live_injury.test.js
@@ -75,14 +77,14 @@ for (const p of roster) {
 // Sleeper's feed: every map player as the map has him, then the changes.
 const liveStatus = new Map([[idOf(A), ["Questionable", "Groin"]], [idOf(B), ["Out", "Knee"]],
                             [idOf(C), ["", ""]]]);
-const liveRows = Object.entries(pmFake.players).map(([pid, e]) => {
+// Built on each request, so a test can change a status between reads.
+const liveRows = () => Object.entries(pmFake.players).map(([pid, e]) => {
   const [st, part] = liveStatus.get(pid) || [e[3] || "", e[4] || ""];
   const [first, ...rest] = e[0].split(" ");
   return { player_id: pid, team: e[2], player: { first_name: first, last_name: rest.join(" "),
     position: e[1], team: e[2], injury_status: st || null, injury_body_part: part || null } };
-});
-liveRows.push({ player_id: NEW_ID, team: "ATL", player: { first_name: "Testy",
-  last_name: "McNewsigning", position: "WR", team: "ATL", injury_status: null } });
+}).concat([{ player_id: NEW_ID, team: "ATL", player: { first_name: "Testy",
+  last_name: "McNewsigning", position: "WR", team: "ATL", injury_status: null } }]);
 
 const slots = ["QB", "RB", "RB", "WR", "WR", "TE", "FLEX"];
 const ids = roster.map(idOf);
@@ -122,7 +124,7 @@ async function signIn(feedUp) {
     const s = String(u);
     if (s.startsWith("https://api.sleeper.com/")) {
       asked.push(s);
-      return feedUp ? { ok: true, status: 200, json: async () => liveRows }
+      return feedUp ? { ok: true, status: 200, json: async () => liveRows() }
                     : { ok: false, status: 503, json: async () => null };
     }
     if (s.startsWith("https://api.sleeper.app")) {
@@ -141,16 +143,21 @@ async function signIn(feedUp) {
   window.console.warn = () => {};   // the feed-down run warns, as it should
   window.eval(appSrc);
   await new Promise((r) => setTimeout(r, 1500));
-  const $out = window.document.getElementById("sleeper-output");
-  const $status = window.document.getElementById("sleeper-status");
-  const rows = [...$out.querySelectorAll("table tbody tr")];
-  const rowOf = (p) => rows.find((tr) => key((tr.querySelector(".pname") || {}).textContent || "") === key(p.name));
-  const tagOf = (p) => { const r = rowOf(p); const t = r && r.querySelector(".injury-tag[title]"); return t ? t.textContent : ""; };
-  const injuredHead = [...$out.querySelectorAll(".sitstart-section")].find((h) => /^Injured/.test(h.textContent));
-  const injured = injuredHead && injuredHead.nextElementSibling ? injuredHead.nextElementSibling.textContent : "";
-  return { window, errors, asked, rows, rowOf, tagOf, injured,
-           text: $out.textContent.replace(/\s+/g, " "),
-           status: $status ? $status.textContent : "" };
+  // What the page shows now; called again after a refresh.
+  const look = () => {
+    const $out = window.document.getElementById("sleeper-output");
+    const $status = window.document.getElementById("sleeper-status");
+    const rows = [...$out.querySelectorAll("table tbody tr")];
+    const rowOf = (p) => rows.find((tr) => key((tr.querySelector(".pname") || {}).textContent || "") === key(p.name));
+    const tagEl = (p) => { const r = rowOf(p); return r && r.querySelector(".injury-tag[title]"); };
+    const tagOf = (p) => { const t = tagEl(p); return t ? t.textContent : ""; };
+    const injuredHead = [...$out.querySelectorAll(".sitstart-section")].find((h) => /^Injured/.test(h.textContent));
+    const injured = injuredHead && injuredHead.nextElementSibling ? injuredHead.nextElementSibling.textContent : "";
+    return { window, errors, asked, rows, rowOf, tagEl, tagOf, injured, look,
+             text: $out.textContent.replace(/\s+/g, " "),
+             status: $status ? $status.textContent : "" };
+  };
+  return look();
 }
 
 (async () => {
@@ -172,8 +179,32 @@ async function signIn(feedUp) {
   check("a roster id the map lacks is named from the feed",
     r.text.includes(NEW_NAME) && !r.text.includes("Unknown (" + NEW_ID + ")"),
     r.text.includes("Unknown (" + NEW_ID + ")") ? "still Unknown" : "name missing");
-  check("the status line says the statuses are live",
-    /injuries live from Sleeper/.test(r.status), r.status);
+  check("the status line says the statuses are live, and when",
+    /injuries live from Sleeper \(\d{1,2}:\d\d [AP]M\)/.test(r.status), r.status);
+  check("a tag's tooltip says where its status came from",
+    /Read from Sleeper at \d{1,2}:\d\d [AP]M/.test((r.tagEl(A) || {}).title || ""),
+    (r.tagEl(A) || {}).title);
+
+  console.log("=== the tab is left open, and a status changes ===");
+  const { window } = r;
+  const realNow = window.Date.now.bind(window.Date);
+  liveStatus.set(idOf(A), ["Out", "Hamstring"]);
+  // Shown again five minutes on: inside the CDN's ten, so no new read.
+  window.Date.now = () => realNow() + 5 * 60e3;
+  window.document.dispatchEvent(new window.Event("visibilitychange"));
+  await new Promise((res) => setTimeout(res, 400));
+  check("within ten minutes, coming back does not read again", r.asked.length === 1, r.asked.length);
+  // Eleven minutes on: read again, and the page follows.
+  window.Date.now = () => realNow() + 11 * 60e3;
+  window.document.dispatchEvent(new window.Event("visibilitychange"));
+  await new Promise((res) => setTimeout(res, 600));
+  const r2 = r.look();
+  check("after ten minutes, coming back reads Sleeper again", r.asked.length === 2, r.asked.length);
+  check(A.name + "'s new Out is shown without signing in again",
+    /Out \(Hamstring\)/.test(r2.tagOf(A)) || (!r2.rowOf(A) && key(r2.injured).includes(key(A.name))),
+    r2.tagOf(A) || "(no tag)");
+  check("no script errors through the refresh", r.errors.length === 0, r.errors.join(" | "));
+  liveStatus.set(idOf(A), ["Questionable", "Groin"]);
 
   console.log("=== Sleeper's feed is down ===");
   r = await signIn(false);
@@ -184,6 +215,10 @@ async function signIn(feedUp) {
     (!r.rowOf(C) && key(r.injured).includes(key(C.name))), r.tagOf(C) || "(no tag)");
   check("the status line gives the map's time instead",
     /injuries as of /.test(r.status) && !/live/.test(r.status), r.status);
+  const tipA = (r.tagEl(A) || r.tagEl(C) || {}).title || "";
+  check("and a tag's tooltip says it is the site's copy",
+    /live feed did not answer, so this is the site's copy from /.test(tipA) ||
+    (!r.tagEl(A) && !r.tagEl(C)), tipA);
 
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

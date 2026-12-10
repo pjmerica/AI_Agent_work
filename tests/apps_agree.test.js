@@ -37,6 +37,10 @@ const WANTED = [
   /function buildProjLookup\(data\)[\s\S]*?\n  \}/,
   /function lookupProj\(lut, name\)[\s\S]*?\n  \}/,
   /function lookupProjExact\(lut, name\)[\s\S]*?\n  \}/,
+  // A position: exact projection row, then Sleeper, then the loose key
+  // (2026-12-09). Sleeper's map is in the cache below so that step is compared.
+  /let sleeperPosCache = [\s\S]*?function sleeperPositionOf\(name\)[\s\S]*?\n  \}/,
+  /function projPositionOf\(name, clayLut, fpLut\)[\s\S]*?\n  \}/,
   /const GAMES_IN_SEASON = \d+;/,
   /const PROJ_FILL_STATS = \[[\s\S]*?\];/,
   /function projPerGame\(proj\)[\s\S]*?\n  \}/,
@@ -60,6 +64,7 @@ function loadPool(file) {
   const cache = {
     weekly: J("weekly.json"), oddsapi: J("oddsapi.json"), dktd: J("dk_td.json"),
     data: J("data.json"), clay: J("clay.json"),
+    sleeperPlayers: J("sleeper_players.json"),
   };
   const api = eval("(function(){const cache=arguments[0];" + parts.join("\n") +
     ";return{buildSitStartPoolFull}})")(cache);
