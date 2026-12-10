@@ -29,12 +29,33 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from write_if_changed import refuse_collapse  # noqa: E402
+
 OUT_FILE = Path(__file__).resolve().parent.parent / "nfl-props" / "sleeper_players.json"
 API = "https://api.sleeper.app/v1/players/nfl"
 
 # Positions that can occupy a fantasy lineup slot. Everything else (OL, DL,
 # individual defenders in non-IDP leagues) is dead weight in this map.
 KEEP_POS = {"QB", "RB", "WR", "TE", "K", "DEF"}
+
+
+def write_map(out_file: Path, payload: dict) -> None:
+    """Write the map, unless it would replace a full one with a stub.
+
+    Since 2026-12-09 this runs daily on its own (nfl-player-map.yml) as well
+    as with every props and kickoff refresh, and the site's pages fall back to
+    this file when Sleeper's live feed does not answer. A truncated or empty
+    answer from Sleeper must not blank it: an empty map, or one under half the
+    size of the file there now, exits 1 and leaves the file alone.
+    """
+    why = refuse_collapse(out_file, payload)
+    if why:
+        print(f"ERROR: {why}; keeping the existing {out_file.name}.", file=sys.stderr)
+        sys.exit(1)
+    # Separators matter here: at this size, pretty-printing roughly triples it.
+    out_file.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
 
 
 def main() -> None:
@@ -94,8 +115,7 @@ def main() -> None:
         "playerCount": len(out),
         "players": out,
     }
-    # Separators matter here: at this size, pretty-printing roughly triples it.
-    OUT_FILE.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    write_map(OUT_FILE, payload)
 
     kb = OUT_FILE.stat().st_size / 1024
     hurt = sum(1 for v in out.values() if len(v) > 3)

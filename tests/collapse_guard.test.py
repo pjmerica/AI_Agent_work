@@ -112,6 +112,23 @@ check("a previous file with no players is allowed",
       not refuses(g2, tmp_json({"players": []}), rows(5)))
 
 print()
+print("=== Sleeper player map (runs daily on its own since 2026-12-09) ===")
+pm = load("scripts/build_sleeper_playermap.py")
+
+
+def pmap(n: int) -> dict:
+    return {"players": {str(i): [f"P{i}", "WR", "ATL"] for i in range(n)}}
+
+
+f = tmp_json(pmap(900))
+check("a truncated answer is refused and the file kept",
+      refuses(pm.write_map, f, pmap(40)) and len(json.loads(f.read_text())["players"]) == 900)
+check("an empty answer is refused", refuses(pm.write_map, tmp_json(pmap(900)), pmap(0)))
+check("an ordinary rebuild is written",
+      not refuses(pm.write_map, f, pmap(880)) and len(json.loads(f.read_text())["players"]) == 880)
+check("the first build, with no file yet, is written", not refuses(pm.write_map, tmp_json(None), pmap(5)))
+
+print()
 print("=== against the files actually on disk ===")
 # A guard that blocks the real pipeline is worse than no guard, so this asserts
 # the committed data would still be allowed through.

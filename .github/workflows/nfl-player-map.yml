@@ -1,0 +1,67 @@
+name: NFL Player Map
+
+# Rebuild nfl-props/sleeper_players.json once a day, whatever else runs.
+#
+# The map (names, positions, teams, injury statuses) was only rebuilt by
+# nfl-props.yml and the kickoff refresh. Midweek GitHub starts the props runs
+# hours late or drops them, and a day without a game has no kickoff refresh:
+# on Wednesday 2026-12-09 the map was 28 hours old and 96 of its 926 players
+# read differently from Sleeper.
+#
+# The EZ Dubs Start/Sit and Root For/Against pages now read injury statuses
+# live from Sleeper at sign-in, so this map is their fallback when that read
+# fails, and the source of positions and teams for Book Spread and Vegas
+# Projections. Daily keeps it at most about a day old; the site's 16:00 UTC
+# mirror picks up this 10:00 run even when GitHub starts it hours late.
+#
+# Sleeper asks that its full player list (/v1/players/nfl, ~15 MB) be fetched
+# at most about once a day; this is one fetch.
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-player-map
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Sleeper player map
+        run: python scripts/build_sleeper_playermap.py
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add nfl-props/sleeper_players.json
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore: refresh Sleeper player map [skip ci]"
+          # A concurrent props or kickoff run may push first. This map is the
+          # newest, so a conflict on it resolves in this run's favour.
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "Pushed on attempt $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git pull --rebase -X theirs origin master || git rebase --abort || true
+          done
+          echo "Push failed after 5 attempts." >&2
+          exit 1
