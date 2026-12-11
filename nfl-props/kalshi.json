@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T09:38:01+00:00",
+  "lastUpdated": "2026-12-11T11:52:52+00:00",
   "season": "2026",
   "source": "Kalshi",
   "book": "Kalshi",
@@ -88,7 +88,7 @@
             {
               "strike": 99.5,
               "prob": 0.01,
-              "spread": 0.02,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 344.18
             },
@@ -523,7 +523,7 @@
             {
               "strike": 119.5,
               "prob": 0.41,
-              "spread": 0.57,
+              "spread": 0.56,
               "confident": false,
               "openInterest": 158.0
             }
@@ -544,8 +544,8 @@
           "ladder": [
             {
               "strike": 9.5,
-              "prob": 0.735,
-              "spread": 0.13,
+              "prob": 0.73,
+              "spread": 0.14,
               "confident": true,
               "openInterest": 806.61
             },
@@ -559,7 +559,7 @@
             {
               "strike": 13.5,
               "prob": 0.18,
-              "spread": 0.8,
+              "spread": 0.81,
               "confident": false,
               "openInterest": 168.22
             }
@@ -567,7 +567,7 @@
           "median": 10.6,
           "fit": {
             "median": 10.8,
-            "sigma": 0.2177,
+            "sigma": 0.2201,
             "points": 3
           },
           "line": 10.6,
@@ -685,24 +685,24 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.395,
-              "spread": 0.13,
+              "prob": 0.41,
+              "spread": 0.14,
               "confident": true,
-              "openInterest": 326.92
+              "openInterest": 331.92
             }
           ],
           "median": null,
           "fit": {
-            "median": 679.2,
+            "median": 689.0,
             "sigma": 0.37,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 679.2,
+          "line": 689.0,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
-          "maxOpenInterest": 326.92
+          "maxOpenInterest": 331.92
         },
         "receptions": {
           "ladder": [
@@ -776,7 +776,7 @@
             {
               "strike": 19.5,
               "prob": 0.15,
-              "spread": 0.77,
+              "spread": 0.78,
               "confident": false,
               "openInterest": 261.26
             },
@@ -908,21 +908,21 @@
             },
             {
               "strike": 1499.5,
-              "prob": 0.655,
-              "spread": 0.03,
+              "prob": 0.665,
+              "spread": 0.05,
               "confident": true,
-              "openInterest": 2712.93
+              "openInterest": 2709.93
             }
           ],
           "median": null,
           "fit": {
-            "median": 1589.7,
-            "sigma": 0.1464,
+            "median": 1598.2,
+            "sigma": 0.1497,
             "points": 2
           },
-          "line": 1589.7,
+          "line": 1598.2,
           "lineSource": "fitted",
-          "expected": 1469.5,
+          "expected": 1472.0,
           "confidentRungs": 2,
           "maxOpenInterest": 3056.2
         },
@@ -937,8 +937,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.5,
-              "spread": 0.12,
+              "prob": 0.505,
+              "spread": 0.11,
               "confident": true,
               "openInterest": 1548.53
             },
@@ -967,7 +967,7 @@
           "median": 9.5,
           "fit": {
             "median": 9.6,
-            "sigma": 0.2397,
+            "sigma": 0.2394,
             "points": 5
           },
           "line": 9.5,
@@ -1119,7 +1119,7 @@
               "prob": 0.2,
               "spread": 0.18,
               "confident": true,
-              "openInterest": 79.97
+              "openInterest": 79.99
             },
             {
               "strike": 29.5,
@@ -1146,7 +1146,7 @@
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
-          "maxOpenInterest": 79.97
+          "maxOpenInterest": 79.99
         }
       }
     },
@@ -1157,28 +1157,28 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.11,
-              "spread": 0.1,
+              "prob": 0.115,
+              "spread": 0.11,
               "confident": true,
               "openInterest": 730.0
             },
             {
               "strike": 999.5,
-              "prob": 0.02,
-              "spread": 0.04,
+              "prob": 0.025,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 791.44
             },
             {
               "strike": 1249.5,
-              "prob": 0.02,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 120.0
             },
             {
               "strike": 1499.5,
-              "prob": 0.02,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 47.57
@@ -1186,13 +1186,12 @@
           ],
           "median": null,
           "fit": {
-            "median": 470.3,
-            "sigma": 0.38,
-            "points": 1,
-            "assumedSigma": true
+            "median": 341.5,
+            "sigma": 0.6549,
+            "points": 4
           },
-          "line": 470.3,
-          "lineSource": "assumed-sigma",
+          "line": 341.5,
+          "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 4,
           "maxOpenInterest": 791.44
@@ -1317,8 +1316,8 @@
             {
               "strike": 999.5,
               "prob": 0.01,
-              "spread": 0.29,
-              "confident": false,
+              "spread": 0.1,
+              "confident": true,
               "openInterest": 992.66
             },
             {
@@ -1334,7 +1333,7 @@
           "line": null,
           "lineSource": null,
           "expected": null,
-          "confidentRungs": 0,
+          "confidentRungs": 1,
           "maxOpenInterest": 992.66
         },
         "receptions": {
@@ -1425,15 +1424,15 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.325,
-              "spread": 0.09,
+              "prob": 0.315,
+              "spread": 0.11,
               "confident": true,
               "openInterest": 7253.89
             },
             {
               "strike": 1249.5,
-              "prob": 0.325,
-              "spread": 0.52,
+              "prob": 0.315,
+              "spread": 0.59,
               "confident": false,
               "openInterest": 2688.84
             },
@@ -1445,15 +1444,15 @@
               "openInterest": 92.0
             }
           ],
-          "median": 928.4,
+          "median": 925.5,
           "fit": {
-            "median": 1025.3,
-            "sigma": 0.2052,
+            "median": 1022.5,
+            "sigma": 0.2048,
             "points": 4
           },
-          "line": 928.4,
+          "line": 925.5,
           "lineSource": "interpolated",
-          "expected": 993.3,
+          "expected": 988.3,
           "confidentRungs": 3,
           "maxOpenInterest": 7253.89
         },
@@ -1462,7 +1461,7 @@
             {
               "strike": 74.5,
               "prob": 0.44,
-              "spread": 0.76,
+              "spread": 0.77,
               "confident": false,
               "openInterest": 1034.48
             },
@@ -1497,33 +1496,33 @@
           "ladder": [
             {
               "strike": 7.5,
-              "prob": 0.62,
-              "spread": 0.14,
+              "prob": 0.61,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 1002.21
             },
             {
               "strike": 9.5,
-              "prob": 0.195,
+              "prob": 0.185,
               "spread": 0.03,
               "confident": true,
               "openInterest": 3732.59
             },
             {
               "strike": 11.5,
-              "prob": 0.195,
+              "prob": 0.185,
               "spread": 0.39,
               "confident": false,
               "openInterest": 551.55
             }
           ],
-          "median": 8.1,
+          "median": 8.0,
           "fit": {
-            "median": 8.2,
-            "sigma": 0.2849,
+            "median": 8.1,
+            "sigma": 0.2823,
             "points": 3
           },
-          "line": 8.1,
+          "line": 8.0,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
@@ -1552,8 +1551,8 @@
             },
             {
               "strike": 3999.5,
-              "prob": 0.76,
-              "spread": 0.12,
+              "prob": 0.73,
+              "spread": 0.06,
               "confident": true,
               "openInterest": 2335.28
             },
@@ -1565,15 +1564,15 @@
               "openInterest": 1145.2
             }
           ],
-          "median": 4221.7,
+          "median": 4206.7,
           "fit": {
-            "median": 4156.5,
-            "sigma": 0.0958,
+            "median": 4146.5,
+            "sigma": 0.0972,
             "points": 3
           },
-          "line": 4221.7,
+          "line": 4206.7,
           "lineSource": "interpolated",
-          "expected": 4157.0,
+          "expected": 4142.0,
           "confidentRungs": 4,
           "maxOpenInterest": 2335.28
         },
@@ -1636,21 +1635,21 @@
             },
             {
               "strike": 4499.5,
-              "prob": 0.325,
-              "spread": 0.13,
+              "prob": 0.32,
+              "spread": 0.14,
               "confident": true,
               "openInterest": 594.09
             }
           ],
-          "median": 4338.9,
+          "median": 4335.9,
           "fit": {
-            "median": 4310.7,
-            "sigma": 0.1139,
+            "median": 4305.6,
+            "sigma": 0.113,
             "points": 3
           },
-          "line": 4338.9,
+          "line": 4335.9,
           "lineSource": "interpolated",
-          "expected": 4065.8,
+          "expected": 4063.3,
           "confidentRungs": 3,
           "maxOpenInterest": 1997.71
         },
@@ -1722,16 +1721,16 @@
             },
             {
               "strike": 13.5,
-              "prob": 0.325,
-              "spread": 0.13,
+              "prob": 0.32,
+              "spread": 0.14,
               "confident": true,
               "openInterest": 18.0
             }
           ],
           "median": 12.8,
           "fit": {
-            "median": 12.8,
-            "sigma": 0.1238,
+            "median": 12.7,
+            "sigma": 0.1225,
             "points": 2
           },
           "line": 12.8,
@@ -1826,7 +1825,7 @@
               "prob": 0.925,
               "spread": 0.05,
               "confident": true,
-              "openInterest": 4159.97
+              "openInterest": 4160.96
             },
             {
               "strike": 3499.5,
@@ -1866,8 +1865,8 @@
           "ladder": [
             {
               "strike": 19.5,
-              "prob": 0.75,
-              "spread": 0.12,
+              "prob": 0.745,
+              "spread": 0.13,
               "confident": true,
               "openInterest": 380.11
             },
@@ -1896,7 +1895,7 @@
           "median": 21.7,
           "fit": {
             "median": 21.8,
-            "sigma": 0.1995,
+            "sigma": 0.2008,
             "points": 4
           },
           "line": 21.7,
@@ -2063,7 +2062,7 @@
             {
               "strike": 29.5,
               "prob": 0.05,
-              "spread": 0.81,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 1.55
             }
@@ -2104,7 +2103,7 @@
             {
               "strike": 1249.5,
               "prob": 0.21,
-              "spread": 0.33,
+              "spread": 0.34,
               "confident": false,
               "openInterest": 99.0
             },
@@ -2169,8 +2168,8 @@
           "ladder": [
             {
               "strike": 5.5,
-              "prob": 0.235,
-              "spread": 0.13,
+              "prob": 0.23,
+              "spread": 0.14,
               "confident": true,
               "openInterest": 292.25
             },
@@ -2198,11 +2197,11 @@
           ],
           "median": null,
           "fit": {
-            "median": 0.1,
-            "sigma": 6.2388,
+            "median": 0.0,
+            "sigma": 9.301,
             "points": 2
           },
-          "line": 0.1,
+          "line": 0.0,
           "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 2,
@@ -2217,43 +2216,43 @@
           "ladder": [
             {
               "strike": 1499.5,
-              "prob": 0.94,
-              "spread": 0.26,
-              "confident": false,
+              "prob": 0.83,
+              "spread": 0.24,
+              "confident": true,
               "openInterest": 986.8
             }
           ],
           "median": null,
           "fit": {
-            "median": 2665.5,
+            "median": 2134.4,
             "sigma": 0.37,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 2665.5,
+          "line": 2134.4,
           "lineSource": "assumed-sigma",
           "expected": null,
-          "confidentRungs": 0,
+          "confidentRungs": 1,
           "maxOpenInterest": 986.8
         },
         "receptions": {
           "ladder": [
             {
               "strike": 119.5,
-              "prob": 0.85,
-              "spread": 0.2,
+              "prob": 0.81,
+              "spread": 0.14,
               "confident": true,
               "openInterest": 938.0
             }
           ],
           "median": null,
           "fit": {
-            "median": 194.5,
+            "median": 180.5,
             "sigma": 0.47,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 194.5,
+          "line": 180.5,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
@@ -2304,14 +2303,14 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.04,
-              "spread": 0.04,
+              "prob": 0.035,
+              "spread": 0.05,
               "confident": true,
-              "openInterest": 1970.65
+              "openInterest": 1971.13
             },
             {
               "strike": 1249.5,
-              "prob": 0.04,
+              "prob": 0.035,
               "spread": 0.21,
               "confident": true,
               "openInterest": 894.75
@@ -2326,15 +2325,15 @@
           ],
           "median": null,
           "fit": {
-            "median": 676.2,
-            "sigma": 0.2869,
+            "median": 679.2,
+            "sigma": 0.2748,
             "points": 3
           },
-          "line": 676.2,
+          "line": 679.2,
           "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 4,
-          "maxOpenInterest": 1970.65
+          "maxOpenInterest": 1971.13
         },
         "rush_tds": {
           "ladder": [
@@ -2535,8 +2534,8 @@
             },
             {
               "strike": 11.5,
-              "prob": 0.035,
-              "spread": 0.07,
+              "prob": 0.04,
+              "spread": 0.08,
               "confident": true,
               "openInterest": 150.0
             },
@@ -2550,11 +2549,11 @@
           ],
           "median": null,
           "fit": {
-            "median": 0.5,
-            "sigma": 1.7871,
+            "median": 0.4,
+            "sigma": 2.0052,
             "points": 5
           },
-          "line": 0.5,
+          "line": 0.4,
           "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 4,
@@ -2569,15 +2568,15 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.945,
-              "spread": 0.05,
+              "prob": 0.95,
+              "spread": 0.06,
               "confident": true,
               "openInterest": 505.87
             },
             {
               "strike": 999.5,
-              "prob": 0.45,
-              "spread": 0.06,
+              "prob": 0.465,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 1792.59
             },
@@ -2596,15 +2595,15 @@
               "openInterest": 96.33
             }
           ],
-          "median": 974.2,
+          "median": 981.5,
           "fit": {
-            "median": 1000.8,
-            "sigma": 0.1925,
+            "median": 1006.1,
+            "sigma": 0.1896,
             "points": 4
           },
-          "line": 974.2,
+          "line": 981.5,
           "lineSource": "interpolated",
-          "expected": 967.7,
+          "expected": 975.8,
           "confidentRungs": 3,
           "maxOpenInterest": 1792.59
         },
@@ -2672,7 +2671,7 @@
             {
               "strike": 74.5,
               "prob": 0.12,
-              "spread": 0.66,
+              "spread": 0.65,
               "confident": false,
               "openInterest": 237.36
             }
@@ -2699,20 +2698,20 @@
           "ladder": [
             {
               "strike": 74.5,
-              "prob": 0.745,
-              "spread": 0.07,
+              "prob": 0.73,
+              "spread": 0.08,
               "confident": true,
               "openInterest": 1447.38
             }
           ],
           "median": null,
           "fit": {
-            "median": 101.5,
+            "median": 99.4,
             "sigma": 0.47,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 101.5,
+          "line": 99.4,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
@@ -2816,7 +2815,7 @@
             {
               "strike": 9.5,
               "prob": 0.035,
-              "spread": 0.12,
+              "spread": 0.1,
               "confident": true,
               "openInterest": 1196.83
             },
@@ -2850,7 +2849,7 @@
             {
               "strike": 749.5,
               "prob": 0.61,
-              "spread": 0.33,
+              "spread": 0.26,
               "confident": false,
               "openInterest": 4116.42
             },
@@ -2958,33 +2957,33 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.545,
-              "spread": 0.13,
+              "prob": 0.55,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 572.19
             },
             {
               "strike": 999.5,
-              "prob": 0.03,
-              "spread": 0.04,
+              "prob": 0.04,
+              "spread": 0.02,
               "confident": true,
               "openInterest": 1960.42
             },
             {
               "strike": 1249.5,
-              "prob": 0.03,
+              "prob": 0.04,
               "spread": 0.84,
               "confident": false,
               "openInterest": 21.0
             }
           ],
-          "median": 771.3,
+          "median": 774.0,
           "fit": {
-            "median": 766.7,
-            "sigma": 0.2004,
+            "median": 769.8,
+            "sigma": 0.2129,
             "points": 3
           },
-          "line": 771.3,
+          "line": 774.0,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
@@ -2995,7 +2994,7 @@
             {
               "strike": 74.5,
               "prob": 0.07,
-              "spread": 0.81,
+              "spread": 0.82,
               "confident": false,
               "openInterest": 6.54
             },
@@ -3045,8 +3044,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.04,
-              "spread": 0.04,
+              "prob": 0.045,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 98.1
             }
@@ -3054,7 +3053,7 @@
           "median": null,
           "fit": {
             "median": 3.3,
-            "sigma": 0.5435,
+            "sigma": 0.5491,
             "points": 3
           },
           "line": 3.3,
@@ -3082,7 +3081,7 @@
               "prob": 0.925,
               "spread": 0.03,
               "confident": true,
-              "openInterest": 4347.65
+              "openInterest": 4348.65
             },
             {
               "strike": 4499.5,
@@ -3102,7 +3101,7 @@
           "lineSource": "fitted",
           "expected": 4490.8,
           "confidentRungs": 3,
-          "maxOpenInterest": 4347.65
+          "maxOpenInterest": 4348.65
         },
         "pass_tds": {
           "ladder": [
@@ -3390,7 +3389,7 @@
             {
               "strike": 9.5,
               "prob": 0.01,
-              "spread": 0.17,
+              "spread": 0.15,
               "confident": true,
               "openInterest": 548.94
             },
@@ -3567,35 +3566,35 @@
             },
             {
               "strike": 7.5,
-              "prob": 0.03,
-              "spread": 0.06,
+              "prob": 0.025,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 979.33
             },
             {
               "strike": 9.5,
-              "prob": 0.03,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 469.42
             },
             {
               "strike": 11.5,
-              "prob": 0.03,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 1383.55
             },
             {
               "strike": 13.5,
-              "prob": 0.03,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 150.0
             },
             {
               "strike": 15.5,
-              "prob": 0.03,
+              "prob": 0.025,
               "spread": 0.07,
               "confident": true,
               "openInterest": 1300.66
@@ -3604,7 +3603,7 @@
           "median": null,
           "fit": {
             "median": 0.0,
-            "sigma": 10.2444,
+            "sigma": 4.7663,
             "points": 6
           },
           "line": 0.0,
@@ -3711,8 +3710,8 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.31,
-              "spread": 0.14,
+              "prob": 0.305,
+              "spread": 0.11,
               "confident": true,
               "openInterest": 3217.26
             },
@@ -3731,13 +3730,13 @@
               "openInterest": 2007.21
             }
           ],
-          "median": 911.5,
+          "median": 910.1,
           "fit": {
-            "median": 910.6,
-            "sigma": 0.1879,
+            "median": 909.0,
+            "sigma": 0.1861,
             "points": 2
           },
-          "line": 911.5,
+          "line": 910.1,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
@@ -3979,15 +3978,15 @@
             },
             {
               "strike": 13.5,
-              "prob": 0.57,
-              "spread": 0.14,
+              "prob": 0.575,
+              "spread": 0.13,
               "confident": true,
               "openInterest": 294.85
             },
             {
               "strike": 15.5,
-              "prob": 0.235,
-              "spread": 0.13,
+              "prob": 0.24,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 377.44
             }
@@ -3995,7 +3994,7 @@
           "median": 13.9,
           "fit": {
             "median": 14.0,
-            "sigma": 0.1298,
+            "sigma": 0.1308,
             "points": 3
           },
           "line": 13.9,
@@ -4125,9 +4124,9 @@
           "ladder": [
             {
               "strike": 5.5,
-              "prob": 0.14,
-              "spread": 0.77,
-              "confident": false,
+              "prob": 0.145,
+              "spread": 0.25,
+              "confident": true,
               "openInterest": 78.03
             },
             {
@@ -4147,7 +4146,7 @@
             {
               "strike": 11.5,
               "prob": 0.02,
-              "spread": 0.84,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 20.0
             },
@@ -4161,15 +4160,15 @@
           ],
           "median": null,
           "fit": {
-            "median": 3.1,
+            "median": 3.2,
             "sigma": 0.52,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 3.1,
+          "line": 3.2,
           "lineSource": "assumed-sigma",
           "expected": null,
-          "confidentRungs": 2,
+          "confidentRungs": 3,
           "maxOpenInterest": 214.43
         }
       }
@@ -4238,21 +4237,21 @@
             },
             {
               "strike": 29.5,
-              "prob": 0.005,
-              "spread": 0.01,
+              "prob": 0.01,
+              "spread": 0.02,
               "confident": true,
               "openInterest": 449.71
             },
             {
               "strike": 34.5,
-              "prob": 0.005,
-              "spread": 0.02,
+              "prob": 0.01,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 78.18
             },
             {
               "strike": 39.5,
-              "prob": 0.005,
+              "prob": 0.01,
               "spread": 0.78,
               "confident": false,
               "openInterest": 664.6
@@ -4413,8 +4412,8 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.02,
-              "spread": 0.04,
+              "prob": 0.025,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 7748.92
             },
@@ -4435,13 +4434,12 @@
           ],
           "median": null,
           "fit": {
-            "median": 526.6,
-            "sigma": 0.37,
-            "points": 1,
-            "assumedSigma": true
+            "median": 570.4,
+            "sigma": 0.2862,
+            "points": 2
           },
-          "line": 526.6,
-          "lineSource": "assumed-sigma",
+          "line": 570.4,
+          "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 4,
           "maxOpenInterest": 7748.92
@@ -4543,7 +4541,7 @@
             {
               "strike": 3499.5,
               "prob": 0.005,
-              "spread": 0.81,
+              "spread": 0.84,
               "confident": false,
               "openInterest": 0.0
             },
@@ -4676,8 +4674,8 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.7,
-              "spread": 0.04,
+              "prob": 0.695,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 2291.5
             },
@@ -4696,15 +4694,15 @@
               "openInterest": 417.58
             }
           ],
-          "median": 1081.5,
+          "median": 1080.1,
           "fit": {
-            "median": 1073.0,
-            "sigma": 0.1583,
+            "median": 1071.1,
+            "sigma": 0.1594,
             "points": 3
           },
-          "line": 1081.5,
+          "line": 1080.1,
           "lineSource": "interpolated",
-          "expected": 1076.4,
+          "expected": 1075.1,
           "confidentRungs": 4,
           "maxOpenInterest": 2291.5
         },
@@ -4713,7 +4711,7 @@
             {
               "strike": 74.5,
               "prob": 0.69,
-              "spread": 0.51,
+              "spread": 0.52,
               "confident": false,
               "openInterest": 41.4
             },
@@ -4803,8 +4801,8 @@
           "ladder": [
             {
               "strike": 2999.5,
-              "prob": 0.96,
-              "spread": 0.02,
+              "prob": 0.965,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 5899.67
             },
@@ -4832,13 +4830,13 @@
           ],
           "median": 3742.6,
           "fit": {
-            "median": 3655.3,
-            "sigma": 0.0911,
+            "median": 3660.0,
+            "sigma": 0.0901,
             "points": 3
           },
           "line": 3742.6,
           "lineSource": "interpolated",
-          "expected": 3617.0,
+          "expected": 3633.3,
           "confidentRungs": 2,
           "maxOpenInterest": 5899.67
         },
@@ -4931,8 +4929,8 @@
           "ladder": [
             {
               "strike": 999.5,
-              "prob": 0.89,
-              "spread": 0.04,
+              "prob": 0.895,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 1247.94
             },
@@ -4953,8 +4951,8 @@
           ],
           "median": 1273.8,
           "fit": {
-            "median": 1208.5,
-            "sigma": 0.129,
+            "median": 1210.0,
+            "sigma": 0.1282,
             "points": 3
           },
           "line": 1273.8,
@@ -5011,8 +5009,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.12,
-              "spread": 0.12,
+              "prob": 0.115,
+              "spread": 0.13,
               "confident": true,
               "openInterest": 518.51
             },
@@ -5034,7 +5032,7 @@
           "median": 8.4,
           "fit": {
             "median": 8.6,
-            "sigma": 0.1984,
+            "sigma": 0.1973,
             "points": 4
           },
           "line": 8.4,
@@ -5224,7 +5222,7 @@
             {
               "strike": 999.5,
               "prob": 0.09,
-              "spread": 0.6,
+              "spread": 0.62,
               "confident": false,
               "openInterest": 2552.9
             },
@@ -5382,27 +5380,27 @@
             {
               "strike": 1249.5,
               "prob": 0.97,
-              "spread": 0.65,
+              "spread": 0.83,
               "confident": false,
               "openInterest": 728.18
             },
             {
               "strike": 1499.5,
-              "prob": 0.575,
-              "spread": 0.11,
+              "prob": 0.58,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 1184.88
             }
           ],
           "median": null,
           "fit": {
-            "median": 1530.4,
-            "sigma": 0.1078,
+            "median": 1532.8,
+            "sigma": 0.1086,
             "points": 2
           },
-          "line": 1530.4,
+          "line": 1532.8,
           "lineSource": "fitted",
-          "expected": 1477.0,
+          "expected": 1478.3,
           "confidentRungs": 1,
           "maxOpenInterest": 1184.88
         },
@@ -5418,7 +5416,7 @@
             {
               "strike": 119.5,
               "prob": 0.22,
-              "spread": 0.71,
+              "spread": 0.7,
               "confident": false,
               "openInterest": 139.99
             }
@@ -5446,8 +5444,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.53,
-              "spread": 0.37,
+              "prob": 0.915,
+              "spread": 0.38,
               "confident": false,
               "openInterest": 1080.01
             },
@@ -5466,15 +5464,15 @@
               "openInterest": 70.67
             }
           ],
-          "median": 9.7,
+          "median": 10.7,
           "fit": {
-            "median": 9.8,
-            "sigma": 0.2046,
+            "median": 10.4,
+            "sigma": 0.1578,
             "points": 4
           },
-          "line": 9.7,
+          "line": 10.7,
           "lineSource": "interpolated",
-          "expected": 9.4,
+          "expected": 10.2,
           "confidentRungs": 3,
           "maxOpenInterest": 1295.69
         }
@@ -5552,7 +5550,7 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.23,
+              "prob": 0.22,
               "spread": 0.14,
               "confident": true,
               "openInterest": 59.99
@@ -5561,7 +5559,7 @@
           "median": null,
           "fit": {
             "median": 7.4,
-            "sigma": 0.3432,
+            "sigma": 0.3274,
             "points": 2
           },
           "line": 7.4,
@@ -5616,35 +5614,35 @@
           "ladder": [
             {
               "strike": 5.5,
-              "prob": 0.03,
-              "spread": 0.06,
+              "prob": 0.035,
+              "spread": 0.07,
               "confident": true,
               "openInterest": 256.33
             },
             {
               "strike": 7.5,
-              "prob": 0.03,
+              "prob": 0.035,
               "spread": 0.98,
               "confident": false,
               "openInterest": 216.83
             },
             {
               "strike": 9.5,
-              "prob": 0.03,
+              "prob": 0.035,
               "spread": 0.07,
               "confident": true,
               "openInterest": 685.56
             },
             {
               "strike": 11.5,
-              "prob": 0.03,
+              "prob": 0.035,
               "spread": 0.07,
               "confident": true,
               "openInterest": 150.0
             },
             {
               "strike": 13.5,
-              "prob": 0.03,
+              "prob": 0.035,
               "spread": 0.07,
               "confident": true,
               "openInterest": 91.0
@@ -5652,12 +5650,12 @@
           ],
           "median": null,
           "fit": {
-            "median": 3.3,
+            "median": 3.5,
             "sigma": 0.53,
             "points": 5,
             "assumedSigma": true
           },
-          "line": 3.3,
+          "line": 3.5,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 4,
@@ -5672,20 +5670,20 @@
           "ladder": [
             {
               "strike": 1499.5,
-              "prob": 0.86,
-              "spread": 0.18,
+              "prob": 0.855,
+              "spread": 0.19,
               "confident": true,
               "openInterest": 2953.24
             }
           ],
           "median": null,
           "fit": {
-            "median": 2260.7,
+            "median": 2241.7,
             "sigma": 0.38,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 2260.7,
+          "line": 2241.7,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
@@ -5741,20 +5739,20 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.84,
-              "spread": 0.06,
+              "prob": 0.85,
+              "spread": 0.04,
               "confident": true,
               "openInterest": 2910.21
             }
           ],
           "median": null,
           "fit": {
-            "median": 1082.9,
+            "median": 1099.8,
             "sigma": 0.37,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 1082.9,
+          "line": 1099.8,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
@@ -5846,7 +5844,7 @@
             {
               "strike": 29.5,
               "prob": 0.01,
-              "spread": 0.79,
+              "spread": 0.84,
               "confident": false,
               "openInterest": 44.03
             },
@@ -6097,7 +6095,7 @@
             },
             {
               "strike": 3999.5,
-              "prob": 0.925,
+              "prob": 0.915,
               "spread": 0.07,
               "confident": true,
               "openInterest": 1909.54
@@ -6105,20 +6103,20 @@
             {
               "strike": 4499.5,
               "prob": 0.46,
-              "spread": 0.35,
+              "spread": 0.31,
               "confident": false,
               "openInterest": 2308.1
             }
           ],
-          "median": 4456.5,
+          "median": 4455.5,
           "fit": {
-            "median": 4482.0,
-            "sigma": 0.1178,
+            "median": 4486.6,
+            "sigma": 0.1215,
             "points": 3
           },
-          "line": 4456.5,
+          "line": 4455.5,
           "lineSource": "interpolated",
-          "expected": 4273.3,
+          "expected": 4268.3,
           "confidentRungs": 2,
           "maxOpenInterest": 2308.1
         },
@@ -6133,8 +6131,8 @@
             },
             {
               "strike": 29.5,
-              "prob": 0.575,
-              "spread": 0.05,
+              "prob": 0.57,
+              "spread": 0.06,
               "confident": true,
               "openInterest": 128.19
             },
@@ -6153,13 +6151,13 @@
               "openInterest": 406.77
             }
           ],
-          "median": 30.4,
+          "median": 30.3,
           "fit": {
             "median": 30.5,
-            "sigma": 0.1424,
+            "sigma": 0.1425,
             "points": 4
           },
-          "line": 30.4,
+          "line": 30.3,
           "lineSource": "interpolated",
           "expected": 29.3,
           "confidentRungs": 4,
@@ -6174,8 +6172,8 @@
           "ladder": [
             {
               "strike": 999.5,
-              "prob": 0.835,
-              "spread": 0.07,
+              "prob": 0.845,
+              "spread": 0.09,
               "confident": true,
               "openInterest": 3452.84
             },
@@ -6194,13 +6192,13 @@
               "openInterest": 119.0
             }
           ],
-          "median": 1123.6,
+          "median": 1125.4,
           "fit": {
-            "median": 1131.8,
-            "sigma": 0.1397,
+            "median": 1135.5,
+            "sigma": 0.1374,
             "points": 3
           },
-          "line": 1123.6,
+          "line": 1125.4,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
@@ -6245,7 +6243,7 @@
             {
               "strike": 1499.5,
               "prob": 0.94,
-              "spread": 0.87,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 1297.28
             }
@@ -6297,14 +6295,14 @@
             {
               "strike": 11.5,
               "prob": 0.93,
-              "spread": 0.69,
+              "spread": 0.71,
               "confident": false,
               "openInterest": 604.28
             },
             {
               "strike": 13.5,
               "prob": 0.79,
-              "spread": 0.27,
+              "spread": 0.26,
               "confident": false,
               "openInterest": 94.14
             }
@@ -6384,7 +6382,7 @@
             {
               "strike": 29.5,
               "prob": 0.05,
-              "spread": 0.79,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 0.0
             }
@@ -6507,7 +6505,7 @@
             {
               "strike": 29.5,
               "prob": 0.055,
-              "spread": 0.82,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 24.27
             },
@@ -7013,7 +7011,7 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.52,
+              "prob": 0.51,
               "spread": 0.14,
               "confident": true,
               "openInterest": 5.0
@@ -7021,11 +7019,11 @@
           ],
           "median": null,
           "fit": {
-            "median": 9.6,
-            "sigma": 0.2009,
+            "median": 9.5,
+            "sigma": 0.1968,
             "points": 2
           },
-          "line": 9.6,
+          "line": 9.5,
           "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 2,
@@ -7084,7 +7082,7 @@
             {
               "strike": 13.5,
               "prob": 0.51,
-              "spread": 0.82,
+              "spread": 0.77,
               "confident": false,
               "openInterest": 201.0
             },
@@ -7266,29 +7264,29 @@
             },
             {
               "strike": 29.5,
-              "prob": 0.695,
-              "spread": 0.23,
+              "prob": 0.69,
+              "spread": 0.24,
               "confident": true,
               "openInterest": 842.74
             },
             {
               "strike": 34.5,
-              "prob": 0.235,
-              "spread": 0.19,
-              "confident": true,
+              "prob": 0.17,
+              "spread": 0.41,
+              "confident": false,
               "openInterest": 211.79
             }
           ],
-          "median": 31.6,
+          "median": 31.3,
           "fit": {
-            "median": 31.4,
-            "sigma": 0.1316,
+            "median": 30.9,
+            "sigma": 0.1206,
             "points": 3
           },
-          "line": 31.6,
+          "line": 31.3,
           "lineSource": "interpolated",
-          "expected": 30.8,
-          "confidentRungs": 3,
+          "expected": 30.5,
+          "confidentRungs": 2,
           "maxOpenInterest": 842.74
         }
       }
@@ -7425,9 +7423,9 @@
             },
             {
               "strike": 3999.5,
-              "prob": 0.61,
-              "spread": 0.2,
-              "confident": true,
+              "prob": 0.54,
+              "spread": 0.39,
+              "confident": false,
               "openInterest": 3318.36
             },
             {
@@ -7438,16 +7436,16 @@
               "openInterest": 1070.46
             }
           ],
-          "median": 4096.8,
+          "median": 4039.9,
           "fit": {
-            "median": 3860.7,
-            "sigma": 0.1096,
+            "median": 3843.1,
+            "sigma": 0.1106,
             "points": 4
           },
-          "line": 4096.8,
+          "line": 4039.9,
           "lineSource": "interpolated",
-          "expected": 3902.0,
-          "confidentRungs": 4,
+          "expected": 3867.0,
+          "confidentRungs": 3,
           "maxOpenInterest": 3318.36
         },
         "pass_tds": {
@@ -7461,8 +7459,8 @@
             },
             {
               "strike": 24.5,
-              "prob": 0.27,
-              "spread": 0.14,
+              "prob": 0.275,
+              "spread": 0.15,
               "confident": true,
               "openInterest": 223.93
             },
@@ -7488,13 +7486,13 @@
               "openInterest": 123.95
             }
           ],
-          "median": 22.8,
+          "median": 22.9,
           "fit": {
             "median": 25.3,
-            "sigma": 0.175,
+            "sigma": 0.1752,
             "points": 5
           },
-          "line": 22.8,
+          "line": 22.9,
           "lineSource": "interpolated",
           "expected": 23.4,
           "confidentRungs": 3,
@@ -7806,8 +7804,8 @@
           "ladder": [
             {
               "strike": 999.5,
-              "prob": 0.95,
-              "spread": 0.04,
+              "prob": 0.955,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 7154.75
             },
@@ -7826,15 +7824,15 @@
               "openInterest": 5125.28
             }
           ],
-          "median": 1145.6,
+          "median": 1146.3,
           "fit": {
-            "median": 1208.3,
-            "sigma": 0.1204,
+            "median": 1211.1,
+            "sigma": 0.1181,
             "points": 3
           },
-          "line": 1145.6,
+          "line": 1146.3,
           "lineSource": "interpolated",
-          "expected": 1140.8,
+          "expected": 1146.4,
           "confidentRungs": 1,
           "maxOpenInterest": 8480.8
         },
@@ -7843,7 +7841,7 @@
             {
               "strike": 99.5,
               "prob": 0.85,
-              "spread": 0.34,
+              "spread": 0.28,
               "confident": false,
               "openInterest": 562.99
             },
@@ -7879,14 +7877,14 @@
             {
               "strike": 7.5,
               "prob": 0.27,
-              "spread": 0.51,
+              "spread": 0.52,
               "confident": false,
               "openInterest": 857.17
             },
             {
               "strike": 9.5,
               "prob": 0.14,
-              "spread": 0.26,
+              "spread": 0.29,
               "confident": false,
               "openInterest": 1246.55
             },
@@ -8152,8 +8150,8 @@
           "ladder": [
             {
               "strike": 999.5,
-              "prob": 0.92,
-              "spread": 0.1,
+              "prob": 0.91,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 5289.1
             },
@@ -8174,13 +8172,13 @@
           ],
           "median": 1323.0,
           "fit": {
-            "median": 1280.3,
-            "sigma": 0.1605,
+            "median": 1276.9,
+            "sigma": 0.1639,
             "points": 3
           },
           "line": 1323.0,
           "lineSource": "interpolated",
-          "expected": 1232.0,
+          "expected": 1220.8,
           "confidentRungs": 2,
           "maxOpenInterest": 5289.1
         },
@@ -8189,14 +8187,14 @@
             {
               "strike": 9.5,
               "prob": 0.95,
-              "spread": 0.47,
+              "spread": 0.46,
               "confident": false,
               "openInterest": 894.5
             },
             {
               "strike": 11.5,
               "prob": 0.34,
-              "spread": 0.88,
+              "spread": 0.82,
               "confident": false,
               "openInterest": 585.46
             },
@@ -8438,20 +8436,20 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.11,
-              "spread": 0.16,
+              "prob": 0.115,
+              "spread": 0.17,
               "confident": true,
               "openInterest": 1997.73
             }
           ],
           "median": null,
           "fit": {
-            "median": 470.3,
+            "median": 475.0,
             "sigma": 0.38,
             "points": 1,
             "assumedSigma": true
           },
-          "line": 470.3,
+          "line": 475.0,
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 1,
@@ -8475,21 +8473,21 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.26,
-              "spread": 0.52,
+              "prob": 0.46,
+              "spread": 0.98,
               "confident": false,
               "openInterest": 0.0
             }
           ],
           "median": 7.3,
           "fit": {
-            "median": 7.7,
-            "sigma": 0.2631,
+            "median": 8.2,
+            "sigma": 0.2972,
             "points": 3
           },
           "line": 7.3,
           "lineSource": "interpolated",
-          "expected": 7.4,
+          "expected": 7.8,
           "confidentRungs": 0,
           "maxOpenInterest": 367.31
         }
@@ -8739,37 +8737,37 @@
           "ladder": [
             {
               "strike": 7.5,
-              "prob": 0.82,
-              "spread": 0.06,
+              "prob": 0.825,
+              "spread": 0.07,
               "confident": true,
-              "openInterest": 147.0
+              "openInterest": 146.38
             },
             {
               "strike": 9.5,
               "prob": 0.34,
-              "spread": 0.47,
+              "spread": 0.7,
               "confident": false,
               "openInterest": 341.47
             },
             {
               "strike": 11.5,
               "prob": 0.34,
-              "spread": 0.89,
+              "spread": 0.91,
               "confident": false,
               "openInterest": 36.25
             },
             {
               "strike": 13.5,
-              "prob": 0.035,
-              "spread": 0.07,
+              "prob": 0.04,
+              "spread": 0.08,
               "confident": true,
               "openInterest": 15.88
             }
           ],
           "median": 8.8,
           "fit": {
-            "median": 9.3,
-            "sigma": 0.2151,
+            "median": 9.4,
+            "sigma": 0.2189,
             "points": 4
           },
           "line": 8.8,
@@ -8835,8 +8833,8 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.05,
-              "spread": 0.08,
+              "prob": 0.03,
+              "spread": 0.04,
               "confident": true,
               "openInterest": 8071.13
             },
@@ -8855,13 +8853,13 @@
               "openInterest": 2177.21
             }
           ],
-          "median": 789.2,
+          "median": 787.8,
           "fit": {
-            "median": 774.8,
-            "sigma": 0.1548,
+            "median": 771.9,
+            "sigma": 0.1374,
             "points": 2
           },
-          "line": 789.2,
+          "line": 787.8,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 3,
@@ -9112,8 +9110,8 @@
           "ladder": [
             {
               "strike": 749.5,
-              "prob": 0.94,
-              "spread": 0.08,
+              "prob": 0.935,
+              "spread": 0.09,
               "confident": true,
               "openInterest": 1942.45
             },
@@ -9132,15 +9130,15 @@
               "openInterest": 1495.61
             }
           ],
-          "median": 976.3,
+          "median": 976.1,
           "fit": {
-            "median": 965.3,
-            "sigma": 0.1574,
+            "median": 963.0,
+            "sigma": 0.1593,
             "points": 3
           },
-          "line": 976.3,
+          "line": 976.1,
           "lineSource": "interpolated",
-          "expected": 947.0,
+          "expected": 942.7,
           "confidentRungs": 3,
           "maxOpenInterest": 4798.59
         },
@@ -9603,14 +9601,14 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.01,
-              "spread": 0.02,
+              "prob": 0.015,
+              "spread": 0.01,
               "confident": true,
-              "openInterest": 1851.29
+              "openInterest": 1848.29
             },
             {
               "strike": 1249.5,
-              "prob": 0.01,
+              "prob": 0.015,
               "spread": 0.25,
               "confident": true,
               "openInterest": 331.56
@@ -9627,7 +9625,7 @@
           "lineSource": "assumed-sigma",
           "expected": null,
           "confidentRungs": 3,
-          "maxOpenInterest": 1851.29
+          "maxOpenInterest": 1848.29
         },
         "receptions": {
           "ladder": [
@@ -9683,23 +9681,23 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.07,
-              "spread": 0.15,
-              "confident": true,
+              "prob": 0.01,
+              "spread": 0.36,
+              "confident": false,
               "openInterest": 1689.82
             }
           ],
           "median": null,
           "fit": {
-            "median": 3.4,
+            "median": 3.0,
             "sigma": 0.52,
-            "points": 3,
+            "points": 2,
             "assumedSigma": true
           },
-          "line": 3.4,
+          "line": 3.0,
           "lineSource": "assumed-sigma",
           "expected": null,
-          "confidentRungs": 1,
+          "confidentRungs": 0,
           "maxOpenInterest": 1689.82
         }
       }
@@ -9748,8 +9746,8 @@
             },
             {
               "strike": 3999.5,
-              "prob": 0.435,
-              "spread": 0.03,
+              "prob": 0.45,
+              "spread": 0.06,
               "confident": true,
               "openInterest": 5157.48
             },
@@ -9761,15 +9759,15 @@
               "openInterest": 972.41
             }
           ],
-          "median": 3928.1,
+          "median": 3942.7,
           "fit": {
-            "median": 3834.8,
-            "sigma": 0.11,
+            "median": 3839.0,
+            "sigma": 0.1101,
             "points": 4
           },
-          "line": 3928.1,
+          "line": 3942.7,
           "lineSource": "interpolated",
-          "expected": 3823.3,
+          "expected": 3830.8,
           "confidentRungs": 4,
           "maxOpenInterest": 5157.48
         },
@@ -10206,8 +10204,8 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.465,
-              "spread": 0.01,
+              "prob": 0.475,
+              "spread": 0.03,
               "confident": true,
               "openInterest": 1658.6
             },
@@ -10220,21 +10218,21 @@
             },
             {
               "strike": 1499.5,
-              "prob": 0.03,
-              "spread": 0.06,
+              "prob": 0.035,
+              "spread": 0.07,
               "confident": true,
               "openInterest": 1978.65
             }
           ],
-          "median": 980.9,
+          "median": 985.9,
           "fit": {
-            "median": 984.4,
-            "sigma": 0.1823,
+            "median": 988.0,
+            "sigma": 0.1835,
             "points": 4
           },
-          "line": 980.9,
+          "line": 985.9,
           "lineSource": "interpolated",
-          "expected": 951.4,
+          "expected": 955.2,
           "confidentRungs": 4,
           "maxOpenInterest": 1978.65
         },
@@ -10427,8 +10425,8 @@
             },
             {
               "strike": 7.5,
-              "prob": 0.265,
-              "spread": 0.05,
+              "prob": 0.27,
+              "spread": 0.04,
               "confident": true,
               "openInterest": 1918.16
             },
@@ -10441,14 +10439,14 @@
             },
             {
               "strike": 11.5,
-              "prob": 0.05,
-              "spread": 0.1,
+              "prob": 0.11,
+              "spread": 0.24,
               "confident": true,
               "openInterest": 1814.73
             },
             {
               "strike": 13.5,
-              "prob": 0.05,
+              "prob": 0.11,
               "spread": 0.5,
               "confident": false,
               "openInterest": 1288.0
@@ -10461,13 +10459,13 @@
               "openInterest": 1573.92
             }
           ],
-          "median": 6.4,
+          "median": 6.5,
           "fit": {
-            "median": 6.4,
-            "sigma": 0.4122,
+            "median": 6.6,
+            "sigma": 0.4486,
             "points": 6
           },
-          "line": 6.4,
+          "line": 6.5,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 3,
@@ -10570,7 +10568,7 @@
             {
               "strike": 74.5,
               "prob": 0.09,
-              "spread": 0.33,
+              "spread": 0.31,
               "confident": false,
               "openInterest": 2697.85
             },
@@ -10735,8 +10733,8 @@
             },
             {
               "strike": 29.5,
-              "prob": 0.545,
-              "spread": 0.07,
+              "prob": 0.55,
+              "spread": 0.08,
               "confident": true,
               "openInterest": 184.88
             },
@@ -10758,7 +10756,7 @@
           "median": 30.1,
           "fit": {
             "median": 30.7,
-            "sigma": 0.1423,
+            "sigma": 0.1422,
             "points": 4
           },
           "line": 30.1,
@@ -10776,21 +10774,21 @@
           "ladder": [
             {
               "strike": 999.5,
-              "prob": 0.01,
-              "spread": 0.02,
+              "prob": 0.005,
+              "spread": 0.01,
               "confident": true,
               "openInterest": 8372.86
             },
             {
               "strike": 1249.5,
-              "prob": 0.01,
+              "prob": 0.005,
               "spread": 0.01,
               "confident": true,
               "openInterest": 631.22
             },
             {
               "strike": 1499.5,
-              "prob": 0.01,
+              "prob": 0.005,
               "spread": 0.02,
               "confident": true,
               "openInterest": 634.72
@@ -11216,7 +11214,7 @@
             {
               "strike": 749.5,
               "prob": 0.85,
-              "spread": 0.27,
+              "spread": 0.26,
               "confident": false,
               "openInterest": 1404.67
             }
@@ -11410,8 +11408,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.06,
-              "spread": 0.12,
+              "prob": 0.05,
+              "spread": 0.1,
               "confident": true,
               "openInterest": 41.46
             }
@@ -11419,7 +11417,7 @@
           "median": 6.6,
           "fit": {
             "median": 6.5,
-            "sigma": 0.2377,
+            "sigma": 0.2293,
             "points": 3
           },
           "line": 6.6,
@@ -11485,8 +11483,8 @@
             },
             {
               "strike": 3499.5,
-              "prob": 0.08,
-              "spread": 0.16,
+              "prob": 0.075,
+              "spread": 0.15,
               "confident": true,
               "openInterest": 234.4
             },
@@ -11507,11 +11505,11 @@
           ],
           "median": null,
           "fit": {
-            "median": 2601.6,
-            "sigma": 0.211,
+            "median": 2618.3,
+            "sigma": 0.2015,
             "points": 2
           },
-          "line": 2601.6,
+          "line": 2618.3,
           "lineSource": "fitted",
           "expected": null,
           "confidentRungs": 2,
@@ -11535,22 +11533,22 @@
             },
             {
               "strike": 29.5,
-              "prob": 0.1,
-              "spread": 0.51,
-              "confident": false,
+              "prob": 0.07,
+              "spread": 0.14,
+              "confident": true,
               "openInterest": 42.9
             }
           ],
           "median": null,
           "fit": {
-            "median": 18.1,
-            "sigma": 0.3767,
+            "median": 18.5,
+            "sigma": 0.3219,
             "points": 3
           },
-          "line": 18.1,
+          "line": 18.5,
           "lineSource": "fitted",
           "expected": null,
-          "confidentRungs": 0,
+          "confidentRungs": 1,
           "maxOpenInterest": 50.98
         }
       }
@@ -11682,14 +11680,14 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.055,
-              "spread": 0.09,
+              "prob": 0.06,
+              "spread": 0.1,
               "confident": true,
               "openInterest": 4882.13
             },
             {
               "strike": 1249.5,
-              "prob": 0.055,
+              "prob": 0.06,
               "spread": 0.24,
               "confident": true,
               "openInterest": 1495.18
@@ -11702,13 +11700,13 @@
               "openInterest": 1273.48
             }
           ],
-          "median": 765.3,
+          "median": 765.5,
           "fit": {
-            "median": 763.1,
-            "sigma": 0.2387,
+            "median": 763.5,
+            "sigma": 0.2451,
             "points": 3
           },
-          "line": 765.3,
+          "line": 765.5,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 3,
@@ -11726,14 +11724,14 @@
             {
               "strike": 9.5,
               "prob": 0.31,
-              "spread": 0.12,
+              "spread": 0.13,
               "confident": true,
               "openInterest": 918.36
             },
             {
               "strike": 11.5,
-              "prob": 0.125,
-              "spread": 0.13,
+              "prob": 0.13,
+              "spread": 0.12,
               "confident": true,
               "openInterest": 194.0
             },
@@ -12179,14 +12177,14 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.055,
-              "spread": 0.11,
+              "prob": 0.075,
+              "spread": 0.07,
               "confident": true,
               "openInterest": 387.07
             },
             {
               "strike": 11.5,
-              "prob": 0.055,
+              "prob": 0.075,
               "spread": 0.85,
               "confident": false,
               "openInterest": 84.51
@@ -12202,7 +12200,7 @@
           "median": 6.0,
           "fit": {
             "median": 5.9,
-            "sigma": 0.3953,
+            "sigma": 0.4219,
             "points": 5
           },
           "line": 6.0,
@@ -12268,14 +12266,14 @@
             },
             {
               "strike": 999.5,
-              "prob": 0.01,
-              "spread": 0.28,
-              "confident": false,
+              "prob": 0.045,
+              "spread": 0.07,
+              "confident": true,
               "openInterest": 1770.52
             },
             {
               "strike": 1249.5,
-              "prob": 0.01,
+              "prob": 0.02,
               "spread": 0.84,
               "confident": false,
               "openInterest": 328.75
@@ -12283,15 +12281,14 @@
           ],
           "median": null,
           "fit": {
-            "median": 484.1,
-            "sigma": 0.38,
-            "points": 1,
-            "assumedSigma": true
+            "median": 408.3,
+            "sigma": 0.5281,
+            "points": 2
           },
-          "line": 484.1,
-          "lineSource": "assumed-sigma",
+          "line": 408.3,
+          "lineSource": "fitted",
           "expected": null,
-          "confidentRungs": 1,
+          "confidentRungs": 2,
           "maxOpenInterest": 1770.52
         },
         "rush_tds": {
@@ -12599,14 +12596,14 @@
             {
               "strike": 3499.5,
               "prob": 0.9,
-              "spread": 0.57,
+              "spread": 0.87,
               "confident": false,
               "openInterest": 1253.95
             },
             {
               "strike": 3999.5,
-              "prob": 0.76,
-              "spread": 0.1,
+              "prob": 0.775,
+              "spread": 0.07,
               "confident": true,
               "openInterest": 3477.4
             },
@@ -12618,15 +12615,15 @@
               "openInterest": 1474.58
             }
           ],
-          "median": 4219.8,
+          "median": 4226.8,
           "fit": {
-            "median": 4122.5,
-            "sigma": 0.1032,
+            "median": 4127.3,
+            "sigma": 0.1017,
             "points": 3
           },
-          "line": 4219.8,
+          "line": 4226.8,
           "lineSource": "interpolated",
-          "expected": 4132.0,
+          "expected": 4139.5,
           "confidentRungs": 3,
           "maxOpenInterest": 3477.4
         },
@@ -12634,8 +12631,8 @@
           "ladder": [
             {
               "strike": 24.5,
-              "prob": 0.95,
-              "spread": 0.04,
+              "prob": 0.945,
+              "spread": 0.05,
               "confident": true,
               "openInterest": 607.41
             },
@@ -12650,12 +12647,12 @@
           "median": null,
           "fit": {
             "median": 29.9,
-            "sigma": 0.1203,
+            "sigma": 0.124,
             "points": 2
           },
           "line": 29.9,
           "lineSource": "fitted",
-          "expected": 28.4,
+          "expected": 28.2,
           "confidentRungs": 2,
           "maxOpenInterest": 607.41
         }
@@ -12676,7 +12673,7 @@
             {
               "strike": 1249.5,
               "prob": 0.09,
-              "spread": 0.43,
+              "spread": 0.42,
               "confident": false,
               "openInterest": 203.68
             },
@@ -12740,8 +12737,8 @@
             },
             {
               "strike": 9.5,
-              "prob": 0.28,
-              "spread": 0.24,
+              "prob": 0.295,
+              "spread": 0.23,
               "confident": true,
               "openInterest": 1215.21
             },
@@ -12753,13 +12750,13 @@
               "openInterest": 811.0
             }
           ],
-          "median": 8.7,
+          "median": 8.8,
           "fit": {
             "median": 8.9,
-            "sigma": 0.1745,
+            "sigma": 0.1757,
             "points": 3
           },
-          "line": 8.7,
+          "line": 8.8,
           "lineSource": "interpolated",
           "expected": null,
           "confidentRungs": 2,
@@ -12789,7 +12786,7 @@
             {
               "strike": 29.5,
               "prob": 0.05,
-              "spread": 0.81,
+              "spread": 0.85,
               "confident": false,
               "openInterest": 0.0
             }
@@ -12944,14 +12941,14 @@
             },
             {
               "strike": 3999.5,
-              "prob": 0.01,
-              "spread": 0.02,
+              "prob": 0.015,
+              "spread": 0.01,
               "confident": true,
               "openInterest": 5641.96
             },
             {
               "strike": 4499.5,
-              "prob": 0.01,
+              "prob": 0.015,
               "spread": 0.01,
               "confident": true,
               "openInterest": 2973.23
@@ -13015,7 +13012,7 @@
             {
               "strike": 999.5,
               "prob": 0.07,
-              "spread": 0.54,
+              "spread": 0.55,
               "confident": false,
               "openInterest": 563.8
             },
