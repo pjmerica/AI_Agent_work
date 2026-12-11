@@ -681,6 +681,7 @@
   function showTableView() {
     hideAllViews();
     if ($tableView) $tableView.classList.remove("hidden");
+    render();   // also puts back the footer another tab may have rewritten
   }
 
   function showVizView() {
@@ -856,6 +857,15 @@
       // Weeks 15-17 carries its own scorings (half-PPR, PPR, DraftKings), so
       // the page-wide PPR / Half-PPR / Standard switch would do nothing there.
       if ($fmtGroup) $fmtGroup.classList.toggle("hidden", currentView === "playoffs");
+      // The All/QB/RB/WR/TE chips here filter only the Rankings table (the
+      // other tabs that list players carry their own position chips), so they
+      // show only there instead of sitting dead on every other tab.
+      if ($posChips) $posChips.classList.toggle("hidden", currentView !== "rankings");
+      // The footer ("N players · Source · Updated") is written by Rankings,
+      // Vegas Lines and Weeks 15-17 only; on any other tab it would describe
+      // whichever of those ran last (after Vegas: "89 days old" everywhere).
+      const $footer = document.querySelector("footer");
+      if ($footer) $footer.classList.toggle("hidden", !["rankings", "vegas", "playoffs"].includes(currentView));
 
       if (currentView === "rankings") showTableView();
       else if (currentView === "vegas") showVegasView();
@@ -3701,6 +3711,8 @@
   let playoffsPos = "ALL";
   let playoffsScoring = "ud";
   let playoffsShowOut = false;
+  let playoffsSort = { key: "total", desc: true };
+  let playoffsTeamSort = { key: "avg", desc: true };
   const PLAYOFF_SCORING_NAME = { ud: "half-PPR", ppr: "PPR", dk: "DraftKings" };
   const PLAYOFF_FLEX = new Set(["RB", "WR", "TE"]);
 
@@ -3708,10 +3720,54 @@
     return v === null || v === undefined || !Number.isFinite(+v) ? "" : (+v).toFixed(1);
   }
 
+  // Search ignores case, accents, spaces and punctuation, so "st brown" finds
+  // "Amon-Ra St. Brown" and "jamarr" finds "Ja'Marr Chase".
+  function playoffsKey(v) {
+    return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  // The value a column sorts on. Missing values sort last either way.
+  function playoffsSortValue(p, key, s) {
+    if (key === "total") return (p.total || {})[s];
+    if (key === "ppg") return (p.ppg || {})[s];
+    return ((p.pts || {})[s] || [])[+key.slice(1)];
+  }
+
+  function playoffsCompare(va, vb, desc) {
+    const a = Number.isFinite(+va) && va !== null ? +va : null;
+    const b = Number.isFinite(+vb) && vb !== null ? +vb : null;
+    if (a === null && b === null) return 0;
+    if (a === null) return 1;
+    if (b === null) return -1;
+    return desc ? b - a : a - b;
+  }
+
+  function playoffsMarkSort(attr, state) {
+    document.querySelectorAll(`#playoffs-view th[${attr}]`).forEach((th) => {
+      const on = th.getAttribute(attr) === state.key;
+      th.classList.toggle("sort-active", on);
+      th.setAttribute("aria-sort", on ? (state.desc ? "descending" : "ascending") : "none");
+      const c = th.querySelector(".caret");
+      if (c) c.textContent = on ? (state.desc ? "\u25BE" : "\u25B4") : "";
+    });
+  }
+
   function playoffsWeekCell(pts, opp, src) {
     const est = src === "rating" ? " playoffs-est" : "";
     return `<td class="num"><span class="market-pts">${playoffsNum(pts)}</span>` +
       `<span class="playoffs-opp${est}">${escapeHtml(opp || "")}</span></td>`;
+  }
+
+  // The page-wide footer ("N players · Source · Updated") describes whichever
+  // tab wrote it last, so this tab writes its own.
+  function playoffsFooter(d, n) {
+    const $pc = document.getElementById("player-count");
+    const $ec = document.getElementById("event-count");
+    const $lu = document.getElementById("last-updated");
+    if ($pc) $pc.textContent = String(n);
+    if ($ec) $ec.textContent = "The Odds API props + nflverse";
+    if ($lu) $lu.textContent = d && d.linesAsOf ? new Date(d.linesAsOf).toLocaleString() : "—";
   }
 
   function renderPlayoffs() {
@@ -3732,6 +3788,7 @@
         $empty.classList.remove("hidden");
       }
       if ($meta) $meta.textContent = "";
+      playoffsFooter(null, 0);
       return;
     }
     const s = playoffsScoring;
@@ -3743,33 +3800,39 @@
       const say = (ws) => (ws.length > 1 ? "Weeks " : "Week ") + ws.join(" and ");
       $posted.textContent =
         (posted.length ? say(posted) + (posted.length > 1 ? " have" : " has") + " posted lines; " : "") +
-        (rated.length ? say(rated) + (rated.length > 1 ? " come" : " comes") + " from the ratings until books post them." : "");
+        (rated.length ? say(rated) + (rated.length > 1 ? " come" : " comes") + " from the team ratings until books post them." : "");
     }
     if ($check) {
-      const bt = (d.backtest || []).find((r) => r.position === "All" && r.scoring === (s === "dk" ? "dk" : "ud"));
+      // The backtest was scored in half-PPR and DraftKings; PPR shows the half-PPR result.
+      const bs = s === "dk" ? "dk" : "ud";
+      const bt = (d.backtest || []).find((r) => r.position === "All" && r.scoring === bs);
       $check.textContent = bt
-        ? `Checked on this season: projecting three weeks ahead from weeks 6-9 the same way, it ranked ` +
-          `each position's players better than points per game to date (Spearman ${(+bt.lookahead_rho).toFixed(2)} ` +
-          `against ${(+bt.ppg_rho).toFixed(2)}; ${bt.lookahead_hits} against ${bt.ppg_hits} of ${bt.possible_hits} ` +
-          `top finishers picked).`
+        ? `How well it did (${PLAYOFF_SCORING_NAME[bs]}): projecting three weeks ahead from weeks 6-9 of this ` +
+          `season the same way, it ranked each position's players better than points per game to date ` +
+          `(Spearman ${(+bt.lookahead_rho).toFixed(2)} against ${(+bt.ppg_rho).toFixed(2)}; ` +
+          `${bt.lookahead_hits} against ${bt.ppg_hits} of ${bt.possible_hits} top finishers picked).`
         : "";
     }
 
-    const q = search ? search.toLowerCase() : "";
+    const q = playoffsKey(search);
     const players = d.players
       .filter((p) => {
         if (playoffsPos === "FLEX") { if (!PLAYOFF_FLEX.has(p.pos)) return false; }
         else if (playoffsPos !== "ALL" && p.pos !== playoffsPos) return false;
         if (!playoffsShowOut && !p.available) return false;
-        if (q && !String(p.name).toLowerCase().includes(q) && !String(p.team).toLowerCase().includes(q)) return false;
+        if (q && !playoffsKey(p.name).includes(q) && !playoffsKey(p.team).includes(q)) return false;
         return true;
       })
-      .sort((a, b) => (b.available - a.available) || ((b.total || {})[s] || 0) - ((a.total || {})[s] || 0));
+      .sort((a, b) => (b.available - a.available) ||
+        playoffsCompare(playoffsSortValue(a, playoffsSort.key, s), playoffsSortValue(b, playoffsSort.key, s), playoffsSort.desc));
+    playoffsMarkSort("data-psort", playoffsSort);
+    playoffsMarkSort("data-tsort", playoffsTeamSort);
 
     if ($meta) {
       $meta.innerHTML = escapeHtml(`${players.length} players · ${PLAYOFF_SCORING_NAME[s]} · lines as of ` +
         String(d.linesAsOf || "").slice(0, 10)) + ageNote(d.linesAsOf);
     }
+    playoffsFooter(d, players.length);
 
     if (!players.length) {
       $rows.innerHTML = "";
@@ -3783,8 +3846,8 @@
           <td class="rank-num">${i + 1}</td>
           <td class="player-name">${escapeHtml(p.name)} <span class="playoffs-team">${escapeHtml(p.team || "")}</span></td>
           <td><span class="pos-badge pos-${pos}">${pos}</span></td>
+          <td class="num"><span class="market-pts playoffs-total">${playoffsNum((p.total || {})[s])}</span></td>
           ${weeks.map((w, j) => playoffsWeekCell(pts[j], (p.opp || [])[j], (p.src || [])[j])).join("")}
-          <td class="num"><span class="market-pts">${playoffsNum((p.total || {})[s])}</span></td>
           <td class="num weekly-game">${playoffsNum((p.ppg || {})[s])}</td>
           <td class="playoffs-note">${escapeHtml(p.note || "")}</td>
         </tr>`;
@@ -3792,11 +3855,15 @@
     }
 
     if ($teams) {
-      $teams.innerHTML = (d.teams || []).map((t, i) => `<tr>
+      const tkey = playoffsTeamSort.key;
+      const tval = (t) => (tkey === "avg" ? t.avg : (t.tt || [])[+tkey.slice(1)]);
+      const teams = (d.teams || []).slice()
+        .sort((a, b) => playoffsCompare(tval(a), tval(b), playoffsTeamSort.desc));
+      $teams.innerHTML = teams.map((t, i) => `<tr>
           <td class="rank-num">${i + 1}</td>
           <td class="player-name">${escapeHtml(t.team)}</td>
+          <td class="num"><span class="market-pts playoffs-total">${playoffsNum(t.avg)}</span></td>
           ${weeks.map((w, j) => playoffsWeekCell((t.tt || [])[j], (t.opp || [])[j], (t.src || [])[j])).join("")}
-          <td class="num"><span class="market-pts">${playoffsNum(t.avg)}</span></td>
         </tr>`).join("");
     }
   }
@@ -3826,6 +3893,17 @@
   document.getElementById("playoffs-show-out")?.addEventListener("change", (e) => {
     playoffsShowOut = e.target.checked;
     renderPlayoffs();
+  });
+  // Column sorting: a new column sorts high to low; clicking it again flips it.
+  document.querySelectorAll("#playoffs-view th[data-psort], #playoffs-view th[data-tsort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const team = th.hasAttribute("data-tsort");
+      const state = team ? playoffsTeamSort : playoffsSort;
+      const key = th.getAttribute(team ? "data-tsort" : "data-psort");
+      if (state.key === key) state.desc = !state.desc;
+      else { state.key = key; state.desc = true; }
+      renderPlayoffs();
+    });
   });
 
   // ── Week N view ────────────────────────────────────────────────────────────
