@@ -13,624 +13,625 @@
   10,
   11,
   12,
-  13
+  13,
+  14
  ],
  "stats": {
   "pass_yds": {
    "sources": [
     {
      "source": "bovada",
-     "n": 357,
-     "mae": 56.9,
-     "vsConsensus": -0.49,
-     "bias": 5.049,
+     "n": 387,
+     "mae": 56.43,
+     "vsConsensus": -0.6,
+     "bias": 4.112,
      "ranked": true
     },
     {
      "source": "draftkings",
-     "n": 384,
-     "mae": 57.93,
-     "vsConsensus": -0.04,
-     "bias": -2.396,
-     "ranked": true
-    },
-    {
-     "source": "fanatics",
-     "n": 176,
-     "mae": 57.39,
-     "vsConsensus": -0.02,
-     "bias": -0.119,
+     "n": 414,
+     "mae": 57.53,
+     "vsConsensus": -0.06,
+     "bias": -3.459,
      "ranked": true
     },
     {
      "source": "consensus",
-     "n": 384,
-     "mae": 57.97,
+     "n": 414,
+     "mae": 57.59,
      "vsConsensus": 0.0,
-     "bias": -2.712,
-     "ranked": true
-    },
-    {
-     "source": "betmgm",
-     "n": 357,
-     "mae": 57.84,
-     "vsConsensus": 0.04,
-     "bias": -2.786,
-     "ranked": true
-    },
-    {
-     "source": "betonlineag",
-     "n": 381,
-     "mae": 57.52,
-     "vsConsensus": 0.05,
-     "bias": -2.951,
-     "ranked": true
-    },
-    {
-     "source": "fanduel",
-     "n": 383,
-     "mae": 58.01,
-     "vsConsensus": 0.06,
-     "bias": -2.738,
-     "ranked": true
-    },
-    {
-     "source": "kalshi",
-     "n": 376,
-     "mae": 58.03,
-     "vsConsensus": 0.07,
-     "bias": -3.512,
-     "ranked": true
-    },
-    {
-     "source": "circasports",
-     "n": 85,
-     "mae": 55.51,
-     "vsConsensus": 0.11,
-     "bias": -6.571,
-     "ranked": true
-    },
-    {
-     "source": "betrivers",
-     "n": 381,
-     "mae": 57.53,
-     "vsConsensus": 0.15,
-     "bias": -4.878,
+     "bias": -3.711,
      "ranked": true
     },
     {
      "source": "williamhill_us",
-     "n": 28,
-     "mae": 72.07,
-     "vsConsensus": -0.05,
-     "bias": -8.0,
-     "ranked": false
+     "n": 58,
+     "mae": 62.12,
+     "vsConsensus": 0.03,
+     "bias": -12.414,
+     "ranked": true
+    },
+    {
+     "source": "fanatics",
+     "n": 191,
+     "mae": 56.34,
+     "vsConsensus": 0.04,
+     "bias": -1.034,
+     "ranked": true
+    },
+    {
+     "source": "betonlineag",
+     "n": 411,
+     "mae": 57.17,
+     "vsConsensus": 0.05,
+     "bias": -3.945,
+     "ranked": true
+    },
+    {
+     "source": "kalshi",
+     "n": 406,
+     "mae": 57.65,
+     "vsConsensus": 0.07,
+     "bias": -4.492,
+     "ranked": true
+    },
+    {
+     "source": "circasports",
+     "n": 115,
+     "mae": 54.81,
+     "vsConsensus": 0.1,
+     "bias": -9.117,
+     "ranked": true
+    },
+    {
+     "source": "betmgm",
+     "n": 387,
+     "mae": 57.52,
+     "vsConsensus": 0.11,
+     "bias": -3.929,
+     "ranked": true
+    },
+    {
+     "source": "fanduel",
+     "n": 413,
+     "mae": 57.69,
+     "vsConsensus": 0.12,
+     "bias": -3.72,
+     "ranked": true
+    },
+    {
+     "source": "betrivers",
+     "n": 411,
+     "mae": 57.18,
+     "vsConsensus": 0.13,
+     "bias": -5.777,
+     "ranked": true
     }
    ],
-   "overRate": 0.544,
-   "overN": 384,
+   "overRate": 0.551,
+   "overN": 414,
    "openVsClose": {
-    "n": 384,
-    "open": 58.0495,
-    "close": 57.9701
+    "n": 414,
+    "open": 57.7959,
+    "close": 57.5906
    }
   },
   "pass_tds": {
    "sources": [
     {
      "source": "draftkings",
-     "n": 384,
-     "mae": 0.88,
+     "n": 414,
+     "mae": 0.9,
      "vsConsensus": 0.0,
-     "bias": -0.057,
+     "bias": -0.081,
      "ranked": true
     },
     {
      "source": "fanduel",
-     "n": 383,
-     "mae": 0.88,
+     "n": 413,
+     "mae": 0.9,
      "vsConsensus": 0.0,
-     "bias": -0.065,
+     "bias": -0.089,
      "ranked": true
     },
     {
      "source": "betonlineag",
-     "n": 383,
-     "mae": 0.88,
+     "n": 413,
+     "mae": 0.9,
      "vsConsensus": 0.0,
-     "bias": -0.057,
+     "bias": -0.081,
      "ranked": true
     },
     {
      "source": "betrivers",
-     "n": 381,
-     "mae": 0.89,
+     "n": 411,
+     "mae": 0.9,
      "vsConsensus": 0.0,
-     "bias": -0.072,
+     "bias": -0.094,
      "ranked": true
     },
     {
      "source": "bovada",
-     "n": 353,
-     "mae": 0.9,
+     "n": 383,
+     "mae": 0.91,
      "vsConsensus": 0.0,
-     "bias": -0.078,
+     "bias": -0.101,
      "ranked": true
     },
     {
      "source": "consensus",
-     "n": 384,
-     "mae": 0.88,
+     "n": 414,
+     "mae": 0.9,
      "vsConsensus": 0.0,
-     "bias": -0.056,
-     "ranked": true
-    },
-    {
-     "source": "kalshi",
-     "n": 377,
-     "mae": 0.89,
-     "vsConsensus": 0.0,
-     "bias": -0.095,
+     "bias": -0.08,
      "ranked": true
     },
     {
      "source": "betmgm",
-     "n": 356,
-     "mae": 0.89,
+     "n": 386,
+     "mae": 0.91,
      "vsConsensus": 0.0,
-     "bias": -0.074,
+     "bias": -0.098,
      "ranked": true
     },
     {
      "source": "fanatics",
-     "n": 165,
-     "mae": 0.93,
+     "n": 180,
+     "mae": 0.92,
      "vsConsensus": 0.0,
-     "bias": -0.057,
-     "ranked": true
-    },
-    {
-     "source": "circasports",
-     "n": 85,
-     "mae": 0.83,
-     "vsConsensus": 0.01,
-     "bias": 0.002,
+     "bias": -0.051,
      "ranked": true
     },
     {
      "source": "williamhill_us",
-     "n": 28,
-     "mae": 1.03,
-     "vsConsensus": -0.01,
-     "bias": -0.193,
-     "ranked": false
+     "n": 58,
+     "mae": 1.07,
+     "vsConsensus": -0.0,
+     "bias": -0.296,
+     "ranked": true
+    },
+    {
+     "source": "kalshi",
+     "n": 407,
+     "mae": 0.91,
+     "vsConsensus": 0.01,
+     "bias": -0.119,
+     "ranked": true
+    },
+    {
+     "source": "circasports",
+     "n": 115,
+     "mae": 0.9,
+     "vsConsensus": 0.01,
+     "bias": -0.112,
+     "ranked": true
     }
    ],
-   "overRate": 0.441,
-   "overN": 383,
+   "overRate": 0.448,
+   "overN": 413,
    "openVsClose": {
-    "n": 384,
-    "open": 0.8901,
-    "close": 0.8841
+    "n": 414,
+    "open": 0.9055,
+    "close": 0.8995
    }
   },
   "rush_yds": {
    "sources": [
     {
      "source": "fanatics",
-     "n": 177,
-     "mae": 20.25,
-     "vsConsensus": -0.14,
-     "bias": -4.766,
+     "n": 192,
+     "mae": 20.15,
+     "vsConsensus": -0.1,
+     "bias": -4.474,
      "ranked": true
     },
     {
      "source": "circasports",
-     "n": 186,
-     "mae": 20.78,
-     "vsConsensus": -0.03,
-     "bias": -3.739,
+     "n": 247,
+     "mae": 19.77,
+     "vsConsensus": -0.06,
+     "bias": -3.603,
      "ranked": true
     },
     {
      "source": "betmgm",
-     "n": 868,
-     "mae": 19.31,
+     "n": 939,
+     "mae": 19.38,
      "vsConsensus": -0.01,
-     "bias": -3.05,
-     "ranked": true
-    },
-    {
-     "source": "williamhill_us",
-     "n": 83,
-     "mae": 19.8,
-     "vsConsensus": -0.01,
-     "bias": -2.259,
+     "bias": -3.202,
      "ranked": true
     },
     {
      "source": "fanduel",
-     "n": 1125,
-     "mae": 17.74,
-     "vsConsensus": -0.0,
-     "bias": -3.119,
+     "n": 1215,
+     "mae": 17.75,
+     "vsConsensus": 0.0,
+     "bias": -3.24,
      "ranked": true
     },
     {
      "source": "consensus",
-     "n": 1138,
-     "mae": 17.71,
+     "n": 1228,
+     "mae": 17.72,
      "vsConsensus": 0.0,
-     "bias": -2.978,
+     "bias": -3.09,
      "ranked": true
     },
     {
-     "source": "betrivers",
-     "n": 933,
-     "mae": 19.12,
-     "vsConsensus": 0.02,
-     "bias": -2.721,
-     "ranked": true
-    },
-    {
-     "source": "kalshi",
-     "n": 1078,
-     "mae": 18.0,
-     "vsConsensus": 0.02,
-     "bias": -3.318,
+     "source": "williamhill_us",
+     "n": 172,
+     "mae": 18.85,
+     "vsConsensus": 0.0,
+     "bias": -3.471,
      "ranked": true
     },
     {
      "source": "betonlineag",
-     "n": 1032,
-     "mae": 18.77,
+     "n": 1112,
+     "mae": 18.82,
      "vsConsensus": 0.03,
-     "bias": -2.89,
+     "bias": -3.029,
+     "ranked": true
+    },
+    {
+     "source": "betrivers",
+     "n": 1002,
+     "mae": 19.18,
+     "vsConsensus": 0.03,
+     "bias": -2.825,
      "ranked": true
     },
     {
      "source": "draftkings",
-     "n": 1124,
+     "n": 1214,
      "mae": 17.84,
      "vsConsensus": 0.04,
-     "bias": -2.808,
+     "bias": -2.923,
+     "ranked": true
+    },
+    {
+     "source": "kalshi",
+     "n": 1164,
+     "mae": 18.01,
+     "vsConsensus": 0.04,
+     "bias": -3.439,
      "ranked": true
     },
     {
      "source": "bovada",
-     "n": 1007,
-     "mae": 18.31,
-     "vsConsensus": 0.12,
-     "bias": -2.585,
+     "n": 1097,
+     "mae": 18.28,
+     "vsConsensus": 0.13,
+     "bias": -2.694,
      "ranked": true
     }
    ],
-   "overRate": 0.455,
-   "overN": 1134,
+   "overRate": 0.457,
+   "overN": 1224,
    "openVsClose": {
-    "n": 1138,
-    "open": 18.0141,
-    "close": 17.7127
+    "n": 1228,
+    "open": 18.0391,
+    "close": 17.7191
    }
   },
   "rec_yds": {
    "sources": [
     {
      "source": "circasports",
-     "n": 244,
-     "mae": 23.51,
-     "vsConsensus": -0.03,
-     "bias": -4.643,
+     "n": 327,
+     "mae": 22.9,
+     "vsConsensus": -0.07,
+     "bias": -5.372,
      "ranked": true
     },
     {
      "source": "betmgm",
-     "n": 2028,
-     "mae": 20.44,
-     "vsConsensus": -0.02,
-     "bias": -4.663,
-     "ranked": true
-    },
-    {
-     "source": "williamhill_us",
-     "n": 179,
-     "mae": 20.53,
-     "vsConsensus": -0.02,
-     "bias": -7.517,
-     "ranked": true
-    },
-    {
-     "source": "draftkings",
-     "n": 2315,
-     "mae": 20.31,
-     "vsConsensus": 0.0,
-     "bias": -4.693,
-     "ranked": true
-    },
-    {
-     "source": "consensus",
-     "n": 2340,
-     "mae": 20.24,
-     "vsConsensus": 0.0,
-     "bias": -4.759,
+     "n": 2213,
+     "mae": 20.25,
+     "vsConsensus": -0.01,
+     "bias": -4.792,
      "ranked": true
     },
     {
      "source": "betonlineag",
-     "n": 2224,
-     "mae": 20.57,
+     "n": 2413,
+     "mae": 20.36,
+     "vsConsensus": 0.0,
+     "bias": -4.968,
+     "ranked": true
+    },
+    {
+     "source": "consensus",
+     "n": 2535,
+     "mae": 20.05,
+     "vsConsensus": 0.0,
+     "bias": -4.884,
+     "ranked": true
+    },
+    {
+     "source": "williamhill_us",
+     "n": 370,
+     "mae": 18.99,
+     "vsConsensus": -0.0,
+     "bias": -7.046,
+     "ranked": true
+    },
+    {
+     "source": "draftkings",
+     "n": 2509,
+     "mae": 20.12,
      "vsConsensus": 0.01,
-     "bias": -4.868,
+     "bias": -4.82,
      "ranked": true
     },
     {
      "source": "fanduel",
-     "n": 2314,
-     "mae": 20.29,
+     "n": 2508,
+     "mae": 20.1,
      "vsConsensus": 0.02,
-     "bias": -4.962,
-     "ranked": true
-    },
-    {
-     "source": "fanatics",
-     "n": 175,
-     "mae": 23.57,
-     "vsConsensus": 0.02,
-     "bias": -4.643,
-     "ranked": true
-    },
-    {
-     "source": "betrivers",
-     "n": 2003,
-     "mae": 21.32,
-     "vsConsensus": 0.04,
-     "bias": -4.768,
-     "ranked": true
-    },
-    {
-     "source": "kalshi",
-     "n": 2234,
-     "mae": 20.5,
-     "vsConsensus": 0.07,
      "bias": -5.091,
      "ranked": true
     },
     {
+     "source": "betrivers",
+     "n": 2168,
+     "mae": 21.15,
+     "vsConsensus": 0.04,
+     "bias": -4.959,
+     "ranked": true
+    },
+    {
+     "source": "kalshi",
+     "n": 2424,
+     "mae": 20.29,
+     "vsConsensus": 0.05,
+     "bias": -5.209,
+     "ranked": true
+    },
+    {
+     "source": "fanatics",
+     "n": 190,
+     "mae": 23.1,
+     "vsConsensus": 0.06,
+     "bias": -4.574,
+     "ranked": true
+    },
+    {
      "source": "bovada",
-     "n": 2139,
-     "mae": 20.59,
-     "vsConsensus": 0.1,
-     "bias": -3.95,
+     "n": 2332,
+     "mae": 20.38,
+     "vsConsensus": 0.11,
+     "bias": -4.075,
      "ranked": true
     }
    ],
-   "overRate": 0.483,
-   "overN": 2333,
+   "overRate": 0.487,
+   "overN": 2528,
    "openVsClose": {
-    "n": 2340,
-    "open": 20.3216,
-    "close": 20.2432
+    "n": 2535,
+    "open": 20.14,
+    "close": 20.0509
    }
   },
   "receptions": {
    "sources": [
     {
      "source": "circasports",
-     "n": 30,
-     "mae": 1.67,
-     "vsConsensus": -0.03,
-     "bias": 0.721,
+     "n": 38,
+     "mae": 1.55,
+     "vsConsensus": -0.02,
+     "bias": 0.456,
      "ranked": true
     },
     {
      "source": "draftkings",
-     "n": 2297,
-     "mae": 1.5,
+     "n": 2491,
+     "mae": 1.49,
      "vsConsensus": 0.0,
-     "bias": -0.066,
+     "bias": -0.085,
      "ranked": true
     },
     {
      "source": "fanduel",
-     "n": 2287,
-     "mae": 1.5,
+     "n": 2479,
+     "mae": 1.49,
      "vsConsensus": -0.0,
-     "bias": -0.066,
+     "bias": -0.085,
      "ranked": true
     },
     {
      "source": "betonlineag",
-     "n": 2217,
-     "mae": 1.51,
+     "n": 2405,
+     "mae": 1.49,
      "vsConsensus": 0.0,
-     "bias": -0.075,
-     "ranked": true
-    },
-    {
-     "source": "bovada",
-     "n": 2116,
-     "mae": 1.5,
-     "vsConsensus": 0.0,
-     "bias": -0.041,
-     "ranked": true
-    },
-    {
-     "source": "consensus",
-     "n": 2328,
-     "mae": 1.5,
-     "vsConsensus": 0.0,
-     "bias": -0.06,
-     "ranked": true
-    },
-    {
-     "source": "kalshi",
-     "n": 2084,
-     "mae": 1.47,
-     "vsConsensus": -0.0,
-     "bias": -0.115,
-     "ranked": true
-    },
-    {
-     "source": "betmgm",
-     "n": 1918,
-     "mae": 1.5,
-     "vsConsensus": -0.0,
-     "bias": -0.036,
-     "ranked": true
-    },
-    {
-     "source": "fanatics",
-     "n": 164,
-     "mae": 1.6,
-     "vsConsensus": -0.0,
      "bias": -0.094,
      "ranked": true
     },
     {
-     "source": "williamhill_us",
-     "n": 178,
-     "mae": 1.32,
+     "source": "bovada",
+     "n": 2309,
+     "mae": 1.49,
+     "vsConsensus": 0.0,
+     "bias": -0.062,
+     "ranked": true
+    },
+    {
+     "source": "consensus",
+     "n": 2523,
+     "mae": 1.48,
+     "vsConsensus": 0.0,
+     "bias": -0.079,
+     "ranked": true
+    },
+    {
+     "source": "kalshi",
+     "n": 2273,
+     "mae": 1.45,
      "vsConsensus": -0.0,
-     "bias": -0.039,
+     "bias": -0.136,
+     "ranked": true
+    },
+    {
+     "source": "betmgm",
+     "n": 2093,
+     "mae": 1.48,
+     "vsConsensus": -0.0,
+     "bias": -0.056,
+     "ranked": true
+    },
+    {
+     "source": "fanatics",
+     "n": 179,
+     "mae": 1.62,
+     "vsConsensus": -0.0,
+     "bias": -0.112,
+     "ranked": true
+    },
+    {
+     "source": "williamhill_us",
+     "n": 371,
+     "mae": 1.3,
+     "vsConsensus": 0.0,
+     "bias": -0.197,
      "ranked": true
     },
     {
      "source": "betrivers",
-     "n": 1957,
-     "mae": 1.56,
+     "n": 2118,
+     "mae": 1.55,
      "vsConsensus": 0.01,
-     "bias": -0.016,
+     "bias": -0.039,
      "ranked": true
     }
    ],
-   "overRate": 0.458,
-   "overN": 2327,
+   "overRate": 0.463,
+   "overN": 2521,
    "openVsClose": {
-    "n": 2328,
-    "open": 1.5049,
-    "close": 1.4956
+    "n": 2523,
+    "open": 1.4912,
+    "close": 1.48
    }
   },
   "any_tds": {
    "sources": [
     {
      "source": "circasports",
-     "n": 345,
-     "brier": 0.1785,
-     "vsConsensus": -0.0006,
-     "bias": 0.028,
+     "n": 460,
+     "brier": 0.1851,
+     "vsConsensus": -0.0004,
+     "bias": 0.012,
      "ranked": true
     },
     {
      "source": "draftkings",
-     "n": 3245,
-     "brier": 0.1142,
-     "vsConsensus": -0.0002,
-     "bias": 0.02,
+     "n": 3626,
+     "brier": 0.1145,
+     "vsConsensus": -0.0003,
+     "bias": 0.018,
      "ranked": true
     },
     {
      "source": "fanduel",
-     "n": 3489,
-     "brier": 0.1114,
+     "n": 3898,
+     "brier": 0.1119,
      "vsConsensus": -0.0001,
-     "bias": 0.022,
+     "bias": 0.02,
      "ranked": true
     },
     {
      "source": "bovada",
-     "n": 3196,
-     "brier": 0.1131,
+     "n": 3604,
+     "brier": 0.1134,
      "vsConsensus": -0.0001,
-     "bias": 0.023,
+     "bias": 0.021,
      "ranked": true
     },
     {
      "source": "williamhill_us",
-     "n": 3235,
-     "brier": 0.1142,
+     "n": 3612,
+     "brier": 0.1147,
      "vsConsensus": 0.0,
-     "bias": 0.027,
+     "bias": 0.024,
      "ranked": true
     },
     {
      "source": "consensus",
-     "n": 3523,
-     "brier": 0.1112,
+     "n": 3935,
+     "brier": 0.1116,
      "vsConsensus": 0.0,
+     "bias": 0.024,
+     "ranked": true
+    },
+    {
+     "source": "betmgm",
+     "n": 3347,
+     "brier": 0.121,
+     "vsConsensus": 0.0003,
      "bias": 0.027,
      "ranked": true
     },
     {
      "source": "fanatics",
-     "n": 3223,
-     "brier": 0.1147,
-     "vsConsensus": 0.0002,
-     "bias": 0.025,
-     "ranked": true
-    },
-    {
-     "source": "betmgm",
-     "n": 2995,
-     "brier": 0.1203,
-     "vsConsensus": 0.0004,
-     "bias": 0.03,
+     "n": 3604,
+     "brier": 0.115,
+     "vsConsensus": 0.0003,
+     "bias": 0.022,
      "ranked": true
     },
     {
      "source": "betonlineag",
-     "n": 3137,
-     "brier": 0.118,
+     "n": 3509,
+     "brier": 0.1182,
      "vsConsensus": 0.0004,
-     "bias": 0.035,
+     "bias": 0.033,
      "ranked": true
     },
     {
      "source": "betrivers",
-     "n": 3138,
-     "brier": 0.1183,
-     "vsConsensus": 0.0015,
-     "bias": 0.038,
+     "n": 3502,
+     "brier": 0.1189,
+     "vsConsensus": 0.0016,
+     "bias": 0.037,
      "ranked": true
     },
     {
      "source": "kalshi",
-     "n": 2861,
-     "brier": 0.1344,
-     "vsConsensus": 0.0034,
-     "bias": 0.037,
+     "n": 3185,
+     "brier": 0.1353,
+     "vsConsensus": 0.0033,
+     "bias": 0.035,
      "ranked": true
     }
    ],
    "openVsClose": {
-    "n": 3523,
-    "open": 0.1135,
-    "close": 0.1112
+    "n": 3935,
+    "open": 0.1139,
+    "close": 0.1116
    },
    "calibration": {
     "consensus": {
-     "n": 3523,
-     "avgProb": 0.182,
-     "scoredRate": 0.155
+     "n": 3935,
+     "avgProb": 0.181,
+     "scoredRate": 0.156
     },
     "kalshi": {
-     "n": 2861,
+     "n": 3185,
      "avgProb": 0.221,
-     "scoredRate": 0.184
+     "scoredRate": 0.186
     }
    }
   }
  },
  "games": {
   "total": {
-   "n": 161,
-   "mae": 10.4,
-   "overRate": 0.541
+   "n": 176,
+   "mae": 10.54,
+   "overRate": 0.552
   },
   "spread": {
-   "n": 161,
-   "mae": 8.9,
-   "homeCoverRate": 0.462
+   "n": 176,
+   "mae": 9.04,
+   "homeCoverRate": 0.48
   }
  },
  "note": "Written by scripts/score_lines_archive.py from the week files. mae/brier: error of each source's closing number; vsConsensus: that minus the books' consensus error on the same player-games (negative = closer). bias: average of number minus actual. Sources under 30 paired player-games are not ranked."
