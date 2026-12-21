@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T23:16:00+00:00",
+  "lastUpdated": "2026-12-21T23:16:50+00:00",
   "season": "2026",
   "source": "The Odds API (per-game, multi-book)",
   "note": "Per-game player props aggregated across US sportsbooks. `line` is the median across books; min/max show the spread and `quotes` keeps each book's own number.",
@@ -23,10 +23,10 @@
     "betmgm": 163,
     "fanatics": 491,
     "circasports": 31,
-    "bovada": 283
+    "bovada": 284
   },
-  "quotaRemaining": "15276",
-  "quotaUsed": "4724",
+  "quotaRemaining": "15217",
+  "quotaUsed": "4783",
   "players": [
     {
       "name": "Andrew Armstrong",
@@ -73,13 +73,13 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             },
             {
               "book": "bovada",
-              "line": 0.0414,
-              "odds": 2200
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -150,7 +150,7 @@
       "matchupLong": "New England Patriots @ Kansas City Chiefs",
       "stats": {
         "any_tds": {
-          "line": 0.0804,
+          "line": 0.07725,
           "books": 8,
           "min": 0.0687,
           "max": 0.1223,
@@ -192,14 +192,14 @@
             },
             {
               "book": "bovada",
-              "line": 0.0804,
-              "odds": 1100
+              "line": 0.0687,
+              "odds": 1300
             }
           ]
         },
         "rush_yds": {
           "line": 17.5,
-          "books": 4,
+          "books": 5,
           "min": 17.5,
           "max": 18.5,
           "quotes": [
@@ -222,6 +222,11 @@
               "book": "betonlineag",
               "line": 17.5,
               "odds": -114
+            },
+            {
+              "book": "bovada",
+              "line": 18.5,
+              "odds": -110
             }
           ]
         }
@@ -535,7 +540,7 @@
       "matchupLong": "New England Patriots @ Kansas City Chiefs",
       "stats": {
         "any_tds": {
-          "line": 0.0359,
+          "line": 0.0366,
           "books": 8,
           "min": 0.0306,
           "max": 0.0414,
@@ -577,8 +582,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.0328,
-              "odds": 2800
+              "line": 0.0366,
+              "odds": 2500
             }
           ]
         }
@@ -779,8 +784,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1521,
-              "odds": 550
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "bovada",
@@ -1106,7 +1111,7 @@
       "matchupLong": "New England Patriots @ Kansas City Chiefs",
       "stats": {
         "any_tds": {
-          "line": 0.0547,
+          "line": 0.0531,
           "books": 8,
           "min": 0.0477,
           "max": 0.064,
@@ -1148,8 +1153,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.0563,
-              "odds": 1600
+              "line": 0.0531,
+              "odds": 1700
             }
           ]
         }
@@ -1165,7 +1170,7 @@
         "any_tds": {
           "line": 0.0231,
           "books": 7,
-          "min": 0.0155,
+          "min": 0.0133,
           "max": 0.0317,
           "quotes": [
             {
@@ -1195,8 +1200,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0155,
-              "odds": 6000
+              "line": 0.0133,
+              "odds": 7000
             },
             {
               "book": "bovada",
@@ -1505,7 +1510,7 @@
         },
         "rec_yds": {
           "line": 16.5,
-          "books": 9,
+          "books": 8,
           "min": 15.5,
           "max": 17.5,
           "quotes": [
@@ -1540,11 +1545,6 @@
               "odds": -120
             },
             {
-              "book": "fanatics",
-              "line": 15.5,
-              "odds": -140
-            },
-            {
               "book": "circasports",
               "line": 16.5,
               "odds": -110
@@ -1557,7 +1557,7 @@
           ]
         },
         "receptions": {
-          "line": 2.903,
+          "line": 2.895,
           "books": 8,
           "min": 2.725,
           "max": 3.003,
@@ -1600,8 +1600,8 @@
             },
             {
               "book": "fanatics",
-              "line": 2.93,
-              "odds": -140,
+              "line": 2.891,
+              "odds": -135,
               "posted": 2.5
             },
             {
@@ -1672,7 +1672,7 @@
         "any_tds": {
           "line": 0.0317,
           "books": 7,
-          "min": 0.0263,
+          "min": 0.0231,
           "max": 0.0381,
           "quotes": [
             {
@@ -1702,8 +1702,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.0263,
-              "odds": 3500
+              "line": 0.0231,
+              "odds": 4000
             },
             {
               "book": "bovada",
@@ -1724,13 +1724,13 @@
         "any_tds": {
           "line": 0.0503,
           "books": 7,
-          "min": 0.0477,
+          "min": 0.0454,
           "max": 0.0804,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.0503,
-              "odds": 1800
+              "line": 0.0454,
+              "odds": 2000
             },
             {
               "book": "williamhill_us",
@@ -1811,8 +1811,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1585,
+              "odds": 525
             },
             {
               "book": "circasports",
@@ -1996,7 +1996,7 @@
           "line": 0.1308,
           "books": 8,
           "min": 0.1148,
-          "max": 0.1461,
+          "max": 0.1407,
           "quotes": [
             {
               "book": "draftkings",
@@ -2030,8 +2030,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.1461,
-              "odds": 575
+              "line": 0.1308,
+              "odds": 650
             },
             {
               "book": "bovada",
@@ -2150,8 +2150,8 @@
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.1223,
-              "odds": 700
+              "line": 0.1148,
+              "odds": 750
             },
             {
               "book": "williamhill_us",
@@ -2255,7 +2255,7 @@
           "line": 228.5,
           "books": 9,
           "min": 222.5,
-          "max": 240.5,
+          "max": 241.5,
           "quotes": [
             {
               "book": "draftkings",
@@ -2299,7 +2299,7 @@
             },
             {
               "book": "bovada",
-              "line": 240.5,
+              "line": 241.5,
               "odds": 100
             }
           ]
@@ -2357,7 +2357,7 @@
       "matchupLong": "New England Patriots @ Kansas City Chiefs",
       "stats": {
         "any_tds": {
-          "line": 0.2752,
+          "line": 0.2793,
           "books": 9,
           "min": 0.2635,
           "max": 0.2972,
@@ -2394,8 +2394,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.2673,
-              "odds": 285
+              "line": 0.2793,
+              "odds": 270
             },
             {
               "book": "circasports",
@@ -2582,13 +2582,13 @@
         "any_tds": {
           "line": 0.3835,
           "books": 9,
-          "min": 0.354,
+          "min": 0.3609,
           "max": 0.4282,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.354,
-              "odds": 200
+              "line": 0.3609,
+              "odds": 195
             },
             {
               "book": "williamhill_us",
@@ -2627,8 +2627,8 @@
             },
             {
               "book": "bovada",
-              "line": 0.3835,
-              "odds": 180
+              "line": 0.3609,
+              "odds": 195
             }
           ]
         },
@@ -3182,12 +3182,12 @@
           "line": 0.3348,
           "books": 9,
           "min": 0.3288,
-          "max": 0.354,
+          "max": 0.3409,
           "quotes": [
             {
               "book": "draftkings",
-              "line": 0.3348,
-              "odds": 215
+              "line": 0.3409,
+              "odds": 210
             },
             {
               "book": "williamhill_us",
@@ -3216,8 +3216,8 @@
             },
             {
               "book": "fanatics",
-              "line": 0.354,
-              "odds": 200
+              "line": 0.3409,
+              "odds": 210
             },
             {
               "book": "circasports",
@@ -3232,8 +3232,8 @@
           ]
         },
         "rec_yds": {
-          "line": 42.0,
-          "books": 8,
+          "line": 42.5,
+          "books": 9,
           "min": 41.5,
           "max": 48.5,
           "quotes": [
@@ -3266,6 +3266,11 @@
               "book": "betmgm",
               "line": 41.5,
               "odds": -115
+            },
+            {
+              "book": "fanatics",
+              "line": 45.5,
+              "odds": -105
             },
             {
               "book": "circasports",
@@ -4152,7 +4157,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.528,
+          "line": 1.535,
           "books": 6,
           "min": 1.47,
           "max": 1.542,
@@ -4177,8 +4182,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.501,
-              "odds": 115,
+              "line": 1.535,
+              "odds": 110,
               "posted": 1.5
             },
             {
@@ -4213,7 +4218,7 @@
             },
             {
               "book": "williamhill_us",
-              "line": 229.5,
+              "line": 228.5,
               "odds": -115
             },
             {
@@ -4257,7 +4262,7 @@
             {
               "book": "betonlineag",
               "line": 12.5,
-              "odds": -116
+              "odds": -115
             },
             {
               "book": "betrivers",
@@ -9248,7 +9253,7 @@
       "matchupLong": "Houston Texans @ Philadelphia Eagles",
       "stats": {
         "any_tds": {
-          "line": 0.09465,
+          "line": 0.0923,
           "books": 8,
           "min": 0.0879,
           "max": 0.1148,
@@ -9270,8 +9275,8 @@
             },
             {
               "book": "williamhill_us",
-              "line": 0.097,
-              "odds": 900
+              "line": 0.0923,
+              "odds": 950
             },
             {
               "book": "betonlineag",
@@ -9747,7 +9752,7 @@
         "rec_yds": {
           "line": 55.5,
           "books": 6,
-          "min": 53.5,
+          "min": 54.5,
           "max": 58.5,
           "quotes": [
             {
@@ -9767,7 +9772,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 53.5,
+              "line": 54.5,
               "odds": -114
             },
             {
@@ -9783,7 +9788,7 @@
           ]
         },
         "receptions": {
-          "line": 5.0365,
+          "line": 5.056,
           "books": 6,
           "min": 4.978,
           "max": 5.176,
@@ -9808,8 +9813,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 5.017,
-              "odds": -141,
+              "line": 5.056,
+              "odds": -145,
               "posted": 4.5
             },
             {
@@ -11213,7 +11218,7 @@
           ]
         },
         "pass_tds": {
-          "line": 1.0225,
+          "line": 1.0110000000000001,
           "books": 6,
           "min": 0.945,
           "max": 1.079,
@@ -11238,8 +11243,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 1.021,
-              "odds": -196,
+              "line": 0.998,
+              "odds": -189,
               "posted": 0.5
             },
             {
@@ -11257,9 +11262,9 @@
           ]
         },
         "pass_yds": {
-          "line": 189.5,
+          "line": 188.0,
           "books": 6,
-          "min": 185.5,
+          "min": 186.5,
           "max": 192.5,
           "quotes": [
             {
@@ -11279,7 +11284,7 @@
             },
             {
               "book": "betonlineag",
-              "line": 191.5,
+              "line": 186.5,
               "odds": -114
             },
             {
@@ -11289,7 +11294,7 @@
             },
             {
               "book": "bovada",
-              "line": 185.5,
+              "line": 186.5,
               "odds": -115
             }
           ]
@@ -11797,7 +11802,7 @@
             {
               "book": "betonlineag",
               "line": 15.5,
-              "odds": -114
+              "odds": -111
             },
             {
               "book": "betrivers",
@@ -11974,7 +11979,7 @@
             {
               "book": "betonlineag",
               "line": 28.5,
-              "odds": -114
+              "odds": -119
             },
             {
               "book": "betrivers",
@@ -12014,8 +12019,8 @@
             },
             {
               "book": "betonlineag",
-              "line": 3.267,
-              "odds": 130,
+              "line": 3.284,
+              "odds": 128,
               "posted": 3.5
             },
             {
