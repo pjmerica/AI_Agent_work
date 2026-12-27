@@ -58,6 +58,7 @@ const H = eval("(function(){" + [
   grab(/const INJURY_SIDELINED = new Set\([\s\S]*?\);/),
   grab(/const INJURY_NONE = new Set\([\s\S]*?\);/),
   grab(/function injuryFor\(pid\)[\s\S]*?\n  \}/),
+  grab(/const STATUS_WORDS = [\s\S]*?\n  const statusWord = [^\n]*/),
   grab(/function injuryLabel\(inj\)[\s\S]*?\n  \}/),
   // LOOKUP has to be bound here or injuryFor() throws the moment anything calls
   // it. Nothing did until the "renders no injury tag" check below, so this was a
@@ -81,6 +82,9 @@ check("label omits an empty body part",
   H.injuryLabel({ status: "Out", bodyPart: null }) === "Out",
   H.injuryLabel({ status: "Out", bodyPart: null }));
 check("no injury means no label", H.injuryLabel(null) === "");
+// Sleeper's rarer codes are spelled out: "NA" read as "no data" (2026-12-27).
+check("NA reads as Not active", H.injuryLabel({ status: "NA" }) === "Not active", H.injuryLabel({ status: "NA" }));
+check("Sus reads as Suspended", H.injuryLabel({ status: "Sus" }) === "Suspended", H.injuryLabel({ status: "Sus" }));
 
 // Every status present in the data must be classified one way or the other,
 // otherwise a new Sleeper code silently reads as "playable".

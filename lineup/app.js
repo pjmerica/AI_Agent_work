@@ -3155,9 +3155,15 @@
   }
 
   // One phrase for a row or a list: "IR (Hamstring)" or "Questionable (Thigh)".
+  // Sleeper's rarer codes, spelled out on the page (2026-12-27): "NA" read as
+  // "no data". Out, IR, Doubtful and Questionable are left as they are.
+  const STATUS_WORDS = { NA: "Not active", Sus: "Suspended", DNR: "Did not report",
+                         COV: "COVID list", PUP: "PUP list" };
+  const statusWord = (s) => STATUS_WORDS[s] || s;
+
   function injuryLabel(inj) {
     if (!inj) return "";
-    const base = inj.status + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
+    const base = statusWord(inj.status) + (inj.bodyPart ? " (" + inj.bodyPart + ")" : "");
     // Visible text, not just a tooltip: phones have no hover.
     return inj.overruled ? base + "? " + inj.overruled + " books priced him" : base;
   }
@@ -3165,7 +3171,7 @@
   function injuryTitle(inj) {
     // Every tag says where its status came from and when (2026-12-09).
     if (!inj || !inj.overruled) return "Sleeper injury status. " + injurySourceLong();
-    return "Sleeper lists him as " + inj.status + ", but " + inj.overruled +
+    return "Sleeper lists him as " + statusWord(inj.status) + ", but " + inj.overruled +
       " sportsbooks have posted his props for this game, which they do not do " +
       "for a player who is ruled out. The status is probably left over from an " +
       "earlier report, or he is about to be activated. Check before kickoff. " +
@@ -3951,6 +3957,11 @@
         team: (s && s[2]) || "",
         lines, src,
         tdOnly: priced.length === 1 && priced[0] === "any_tds",
+        // Sleeper's status beside the lines (2026-12-27): a book can leave a
+        // stale line up for a player ruled out, and this table showed him with
+        // no warning (Michael Mayer, Out, at 6.2 points on one book's line).
+        // The points stay the lines'; only the tag is added.
+        injury: marketInjury(injuryByName(pp.name, position), pp.name),
         started: playerHasKickedOff(pp),
         pts: { ppr: pointsFromLines(lines, "ppr"), half: pointsFromLines(lines, "half"),
                std: pointsFromLines(lines, "std") },
@@ -4136,6 +4147,8 @@
     for (const r of shown) {
       const game = gameLabel(r.matchup) || "-";
       const tags = (r.tdOnly ? ' <span class="proj-tag">Only TD priced</span>' : "") +
+        (r.injury ? ' <span class="injury-tag" title="' + escapeHtml(injuryTitle(r.injury)) + '">' +
+          escapeHtml(injuryLabel(r.injury)) + "</span>" : "") +
         (r.started ? ' <span class="injury-tag c-dim">Kicked off</span>' : "");
       html += "<tr" + (r.started ? ' class="locked-row"' : "") + ">" +
         '<td class="player-name"><span class="pname">' + escapeHtml(r.name) + "</span>" +

@@ -207,6 +207,18 @@ function hand(lines, fmt) {
     started.length + " rows from " + startedGame);
   check("rows grew", rows().length >= before);
 
+  // Sleeper's status beside the lines (2026-12-27): a player the map lists as
+  // hurt carries its tag, as in Start/Sit (Michael Mayer, Out, showed none).
+  const pmap = read("sleeper_players.json").players;
+  const nk = (n) => String(n).toLowerCase().replace(/[.']/g, "").replace(/\s+(jr|sr|ii|iii|iv|v)$/, "").trim();
+  const hurt = new Map(Object.values(pmap).filter((e) => e && e[3] && !["Active", "NULL", "null", ""].includes(e[3]))
+    .map((e) => [nk(e[0]) + "|" + e[1], e[3]]));
+  const hurtRows = rows().filter((tr) => hurt.has(nk(nameOf(tr)) + "|" + cellText(tr, 1)));
+  const tagged = (tr) => [...tr.querySelectorAll(".injury-tag")].some((t) => !/Kicked off/.test(t.textContent));
+  check("players Sleeper lists as hurt carry an injury tag", hurtRows.length > 0 && hurtRows.every(tagged),
+    hurtRows.length + " hurt rows; untagged: " + hurtRows.filter((tr) => !tagged(tr)).map(nameOf).slice(0, 4).join(", "));
+  check("healthy players carry none", rows().filter((tr) => !hurt.has(nk(nameOf(tr)) + "|" + cellText(tr, 1))).every((tr) => !tagged(tr)));
+
   console.log("=== the tab switcher reaches it ===");
   click(doc.querySelector('.view-tab[data-view="spread"]'));
   check("leaving hides it", $("proj-view").classList.contains("hidden"));
