@@ -153,7 +153,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check("no script errors", errors.length === 0, errors.join(" | "));
 
   // The ranked tables (lineup + bench), as opposed to the "Injured" list.
-  const ranked = [...$out.querySelectorAll("table tbody tr")];
+  // A locked row is a starter whose game has kicked off, not a ranking.
+  const ranked = [...$out.querySelectorAll("table tbody tr:not(.locked-row)")];
+  const lockedRows = [...$out.querySelectorAll("table tbody tr.locked-row")];
   // By key: Sleeper spells some names differently from the books ("Aaron
   // Jones Sr." against "Aaron Jones"), and the page shows Sleeper's.
   const rowOf = (p) => ranked.find((tr) => key((tr.querySelector(".pname") || {}).textContent || "") === key(p.name));
@@ -186,6 +188,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   console.log("=== Out, books priced him, but his game has kicked off ===");
   check(D.name + " is not ranked", !rowOf(D), "ranked although his game is under way");
+  // He started, so he holds his slot: Sleeper locked it at kickoff (2026-12-27).
+  const lockD = lockedRows.find((tr) => key((tr.querySelector(".pname") || {}).textContent || "") === key(D.name));
+  check("he holds his slot, marked as not having played", !!lockD && /did not play/i.test(lockD.textContent),
+    lockD ? lockD.textContent.slice(0, 120) : "no locked row");
 
   // Free agents: free_agents_played.test.js runs the real freeAgentsFor.
 
