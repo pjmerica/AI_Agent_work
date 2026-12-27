@@ -1816,10 +1816,39 @@
     // Slots held by a player who has already played are spent -- the optimizer
     // fills only what is still changeable, so a locked starter is not counted
     // as an opening.
-    const { lockedBySlot, freeSlots } =
-      spendSlots(slots, played.filter((r) => r.locked && r.position));
+    /* Best ball (2026-12-27): Sleeper sets the lineup from results, so no
+     * slot is held for a "starter" whose game has started, and everyone who
+     * has played competes for the slots on the points he scored (so far, if
+     * his game is on) beside the projections of those still to play. Before,
+     * an IR quarterback held the QB slot at zero, a running back's 21 points
+     * were ignored while a 0.4-point touchdown line filled his slot, and every
+     * free agent's gain was measured against that lineup. A player whose game
+     * is still on competes on the larger of his points so far and his own
+     * lines' projection from before kickoff: his partial score alone would
+     * lose his slot to anyone still to play.
+     */
+    const preKickoff = (r, pos) => {
+      if (pos === "K" || pos === "DEF") {
+        const sp = specialPoints(pos, r.team || r.playerId, lg.scoring);
+        return sp ? sp.points : 0;
+      }
+      const p = pool.get(normPlayerName(r.name));
+      return p && p.stats ? leaguePoints(p.stats, lg.scoring, pos) : 0;
+    };
+    const playedIn = lg.bestBall
+      ? played.filter((r) => r.actual != null && r.position).map((r) => {
+          const pos = r.position === "DST" ? "DEF" : r.position;
+          const live = gameStatusOf(r) === "in_game";
+          return { ...r, position: pos, matchup: null, stats: null,
+            points: live ? Math.max(r.actual, preKickoff(r, pos)) : r.actual,
+            wasStarter: r.starter, isPlayed: true };
+        })
+      : [];
+    const candidates = scored.concat(playedIn);
+    const { lockedBySlot, freeSlots } = spendSlots(slots,
+      lg.bestBall ? [] : played.filter((r) => r.locked && r.position));
 
-    const best = bestLineupForSlots(scored, freeSlots.map((f) => f.slot));
+    const best = bestLineupForSlots(candidates, freeSlots.map((f) => f.slot));
     const startingNames = new Set(best.picks.filter(Boolean).map((p) => p.name));
     const bench = scored.filter((p) => !startingNames.has(p.name))
       .sort((a, b) => b.points - a.points);
@@ -1851,7 +1880,10 @@
     // Re-expand the optimizer's answer back over the full slot list, so locked
     // slots render in place rather than the lineup appearing to shift up.
     const fullPicks = new Array(slots.length).fill(null);
-    freeSlots.forEach((f, k) => { fullPicks[f.i] = best.picks[k] || null; });
+    freeSlots.forEach((f, k) => {
+      const pk = best.picks[k] || null;
+      fullPicks[f.i] = pk && pk.isPlayed ? { ...pk, isLocked: true } : pk;
+    });
     for (const [idx, r] of lockedBySlot) {
       fullPicks[idx] = { ...r, points: r.actual != null ? r.actual : 0, isLocked: true };
     }
@@ -1886,7 +1918,9 @@
           (p.actual != null ? p.actual.toFixed(1) : "—") + "</span></td>" +
           '<td class="c-dim" style="font-size:12px">' +
           (playing ? "in progress: points so far"
-            : p.actual != null ? (state === "complete" ? "final: slot spent" : "slot spent")
+            : p.actual != null
+              ? (state === "complete" ? (lg.bestBall ? "final" : "final: slot spent")
+                : (lg.bestBall ? "scored" : "slot spent"))
             : "slot locked at kickoff") + "</td></tr>";
         return;
       }
@@ -1912,16 +1946,21 @@
     html += "</tbody></table></div>";
     // The chip badge is derived from this, not recomputed.
     swapCountCache.set(lg.leagueId, drawnSwaps);
-    const banked = [...lockedBySlot.values()]
+    const pickedPlayed = best.picks.filter((p) => p && p.isPlayed);
+    const bankedRows = [...lockedBySlot.values(), ...pickedPlayed];
+    const banked = bankedRows
       .reduce((t, r) => t + (r.actual != null ? r.actual : 0), 0);
-    const stillPlaying = [...lockedBySlot.values()]
+    const stillPlaying = bankedRows
       .filter((r) => r.actual != null && gameStatusOf(r) === "in_game").length;
+    // best.total counts a best-ball lineup's played picks too, at the value
+    // they competed on; what is left is the projection of those still to play
+    const projectedRest = best.total - pickedPlayed.reduce((t, r) => t + r.points, 0);
     html += '<div class="sitstart-total">' +
       (banked > 0
         ? "Banked " + banked.toFixed(1) +
           (stillPlaying ? " so far (" + stillPlaying + " still playing)" : "") +
-          " + projected " + best.total.toFixed(1) +
-          " = " + (banked + best.total).toFixed(1)
+          " + projected " + projectedRest.toFixed(1) +
+          " = " + (banked + projectedRest).toFixed(1)
         : "Projected starters: " + best.total.toFixed(1)) +
       " pts</div>";
 
@@ -2034,7 +2073,7 @@
 
     if (lg.rosteredKeys) {
       html += freeAgentTable(
-        freeAgentsFor(lg, lg.rosteredKeys, scored, freeSlots.map((f) => f.slot)), lg);
+        freeAgentsFor(lg, lg.rosteredKeys, candidates, freeSlots.map((f) => f.slot)), lg);
     }
     $out.innerHTML = html;
     // The chip for this league now has a real count instead of an estimate, so
