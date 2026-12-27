@@ -121,6 +121,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const rows = $out ? [...$out.querySelectorAll("table tbody tr")] : [];
     check("signed in and rendered a lineup", rows.length > 0, $out ? $out.textContent.slice(0, 160) : "no output");
     check("no script errors", errors.length === 0, errors.join(" | "));
+    // The page title is the h1, so its sections are level 2: level 3 skipped
+    // one, and axe flagged heading-order on every signed-in page (2026-12-27).
+    const lv = [...window.document.querySelectorAll('[role="heading"]')].map((h) => h.getAttribute("aria-level"));
+    check("section headings are level 2", lv.length > 0 && lv.every((l) => l === "2"), lv.join(","));
     const rowOf = (p) => rows.find((tr) => key((tr.querySelector(".pname") || {}).textContent || "") === key(p.name));
     const ra = rowOf(A), rb = rowOf(B);
     const txt = (r) => r ? r.textContent.replace(/\s+/g, " ") : "no row";
@@ -151,6 +155,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const text = $out ? $out.textContent.replace(/\s+/g, " ") : "";
     check("rendered the rooting view", /Across all your matchups/.test(text), text.slice(0, 160));
     check("no script errors", errors.length === 0, errors.join(" | "));
+    // The page title is the h1, so its sections are level 2: level 3 skipped
+    // one, and axe flagged heading-order on every signed-in page (2026-12-27).
+    const lv = [...window.document.querySelectorAll('[role="heading"]')].map((h) => h.getAttribute("aria-level"));
+    check("section headings are level 2", lv.length > 0 && lv.every((l) => l === "2"), lv.join(","));
     const rowOf = (p) => $out && [...$out.querySelectorAll("tbody tr")].find((tr) => tr.textContent.includes(p.name));
     const ra = rowOf(A), rb = rowOf(B);
     if (scheduleOk) {
