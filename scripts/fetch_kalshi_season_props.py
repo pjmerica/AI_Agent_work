@@ -34,6 +34,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import time
 import math
 import sys
 from collections import defaultdict
@@ -66,17 +67,38 @@ SERIES = {
 WIDE_SPREAD = 0.25
 
 
-def http_get_json(url: str) -> dict:
+# Kalshi rate-limits bursts with 429 and has the odd 5xx. One of those used to
+# end the run on the spot (2026-12-26), losing every series not yet fetched;
+# a short wait and a retry is what its API asks for.
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_WAITS = (2, 5, 12)      # seconds; a Retry-After header wins, up to 60
+
+
+def http_get_json(url: str, _sleep=time.sleep) -> dict:
     req = Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    try:
-        with urlopen(req, timeout=45) as r:
-            return json.loads(r.read().decode("utf-8", errors="replace"))
-    except HTTPError as e:
-        print(f"  HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:200]}", file=sys.stderr)
-        raise
-    except URLError as e:
-        print(f"  URL error: {e}", file=sys.stderr)
-        raise
+    for attempt in range(len(RETRY_WAITS) + 1):
+        try:
+            with urlopen(req, timeout=45) as r:
+                return json.loads(r.read().decode("utf-8", errors="replace"))
+        except HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")[:200]
+            if e.code in RETRY_STATUS and attempt < len(RETRY_WAITS):
+                try:
+                    wait = min(60.0, float(e.headers.get("Retry-After") or RETRY_WAITS[attempt]))
+                except (TypeError, ValueError):
+                    wait = RETRY_WAITS[attempt]
+                print(f"  HTTP {e.code}; retrying in {wait:g}s", file=sys.stderr)
+                _sleep(wait)
+                continue
+            print(f"  HTTP {e.code}: {body}", file=sys.stderr)
+            raise
+        except URLError as e:
+            if attempt < len(RETRY_WAITS):
+                print(f"  URL error ({e}); retrying in {RETRY_WAITS[attempt]}s", file=sys.stderr)
+                _sleep(RETRY_WAITS[attempt])
+                continue
+            print(f"  URL error: {e}", file=sys.stderr)
+            raise
 
 
 def money(v) -> float | None:

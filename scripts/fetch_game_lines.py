@@ -72,11 +72,18 @@ def http_json(url: str):
         return json.loads(r.read().decode("utf-8")), dict(r.headers)
 
 
-def main() -> None:
+def main() -> int:
+    """0 on success or a deliberate skip, 1 when the lines could not be had.
+
+    It returned nothing either way until 2026-12-26, so a failed fetch passed
+    as a green step and the board kept yesterday's lines with no sign of it.
+    The workflow steps run it with continue-on-error: a failure now shows on
+    the run without stopping the props that follow.
+    """
     key = os.environ.get("ODDS_API_KEY", "").strip()
     if not key:
         print("ODDS_API_KEY not set; skipping game lines.", file=sys.stderr)
-        return
+        return 0
 
     qs = urlencode({
         "apiKey": key, "regions": REGION, "markets": MARKETS,
@@ -84,9 +91,9 @@ def main() -> None:
     })
     try:
         events, hdrs = http_json(f"{API}/sports/{SPORT}/odds/?{qs}")
-    except (HTTPError, URLError) as e:
+    except (HTTPError, URLError, TimeoutError, ValueError) as e:
         print(f"Odds API game lines failed: {e}", file=sys.stderr)
-        return
+        return 1
 
     remaining = hdrs.get("x-requests-remaining")
     used = hdrs.get("x-requests-used")
@@ -155,7 +162,7 @@ def main() -> None:
 
     if not games:
         print("No game lines returned; keeping the existing file.", file=sys.stderr)
-        return
+        return 1
 
     payload = {
         "source": "The Odds API",
@@ -172,7 +179,8 @@ def main() -> None:
     OUT_FILE.write_text(json.dumps(payload, indent=1), encoding="utf-8")
     print(f"Wrote {len(games)} games to {OUT_FILE.name} "
           f"(quota remaining: {remaining})")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

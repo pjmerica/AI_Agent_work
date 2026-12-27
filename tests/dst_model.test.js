@@ -15,7 +15,7 @@ const parts=[
  g(/function weekEndAfter\(now\)[\s\S]*?\n  \}/),
  g(/function gameLineFor\(team\)[\s\S]*?\n  \}/),g(/const SCORE_SD = [\d.]+;/),
  g(/function normCdf\(x\)[\s\S]*?\n  \}/),g(/function bucketProbs\(mean\)[\s\S]*?\n  \}/),
- g(/function dstVolume\(spread\)[\s\S]*?\n  \}/),g(/function dstPoints\(team, scoring\)[\s\S]*?\n  \}/),
+ g(/function dstVolume\(spread\)[\s\S]*?\n  \}/),g(/function yardsAllowedProbs\(oppImplied\)[\s\S]*?\n  \}/),g(/function dstPoints\(team, scoring\)[\s\S]*?\n  \}/),
 ].join("\n");
 
 // Standard-ish D/ST scoring, close to both leagues that use it.
@@ -208,7 +208,8 @@ const TEAMS=["ARI","ATL","BAL","BUF","CAR","CHI","CIN","CLE","DAL","DEN","DET","
   // ---- the terms the component checks above do not cover -------------------
   //
   // dstPoints() hardcodes an interception/fumble split and four rare-event
-  // rates. Measured over the 2026 season to date (128 team-games):
+  // rates. They were refit on weeks 1-15 (382 team-games) on 2026-12-26; the
+  // note below is the earlier 128-game check that left them alone:
   //
   //     int/fum split  0.619/0.381   model 0.58/0.42
   //     def_td         0.0625/game   model 0.08    (8 events)
@@ -271,7 +272,7 @@ const TEAMS=["ARI","ATL","BAL","BUF","CAR","CHI","CIN","CLE","DAL","DEN","DET","
   // standard scoring they are worth well under a point; if a future edit makes
   // them a large share, something is wrong.
   if (defTd != null && stTd != null && safe != null && blk != null) {
-    const rarePts = defTd * 6 + stTd * 6 + safe * 2 * 0.5 + blk * 2;
+    const rarePts = defTd * 6 + stTd * 6 + safe * 2 + blk * 2;
     assert("rare events contribute under 1.5 points combined",
       rarePts < 1.5, `${rarePts.toFixed(3)} points`);
   }

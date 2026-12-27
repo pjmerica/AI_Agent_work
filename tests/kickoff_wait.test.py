@@ -84,6 +84,15 @@ check("mirror: 1:57 and 0:17 before",
       [("15:03", "17:00"), ("16:43", "17:00")])
 check("mirror: once upstream's 2 h refresh is copied, only the 0:17 copy is left",
       hm(plan([U(17, 0)], U(15, 10), "117,17", 30, 25, U(15, 1))), [("16:43", "17:00")])
+# The hop after a mirror starts before the data pull it dispatched has
+# committed, so its fresh-file is the old one (2026-12-26: each target was
+# copied twice). The target just served is handed on and skipped.
+check("mirror: the next hop, on the old file, would serve 1:57 again",
+      hm(plan([U(17, 0)], U(15, 4), "117,17", 30, 25, U(10, 0)))[0], ("15:03", "17:00"))
+check("...unless the served target is handed on",
+      hm(plan([U(17, 0)], U(15, 4), "117,17", 30, 25, U(10, 0), U(15, 3))), [("16:43", "17:00")])
+check("a handed-on target does not hide a later one",
+      len(plan([U(17, 0), U(20, 5)], U(15, 4), "117,17", 30, 25, U(10, 0), U(15, 3))), 3)
 # Thursday night, EST (2026-12-03): kickoff 01:15 UTC Friday.
 check("Thursday night gets both",
       hm(plan([U(1, 15, 4)], U(10, 0, 3), "120,20", 30, 22, None)),

@@ -72,14 +72,18 @@ jobs:
         with:
           python-version: '3.11'
 
+      # Inputs reach the shell as environment variables, never pasted into the
+      # script text (2026-12-26), so a typed-in value cannot become a command.
       - name: Wait for the next kickoff
         id: wait
+        env:
+          TEST_KICKOFFS: ${{ inputs.test_kickoffs }}
         run: >
           python scripts/kickoff_wait.py
           --gamelines nfl-props/gamelines.json
           --fresh-file nfl-props/weekly.json
           --lead 120,20 --served-after 22
-          --extra-kickoffs "${{ inputs.test_kickoffs }}"
+          --extra-kickoffs "$TEST_KICKOFFS"
 
       # The checkout is hours old after the wait. Scrape against the latest files,
       # since the kickoff lock carries pregame rows forward from what is on disk.
@@ -143,7 +147,12 @@ jobs:
         if: always() && steps.wait.outputs.more == 'true' && fromJSON(inputs.hop || '0') < 16
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HOP: ${{ inputs.hop }}
+          TEST_KICKOFFS: ${{ inputs.test_kickoffs }}
         run: |
-          gh workflow run nfl-kickoff-refresh.yml -R "${{ github.repository }}" \
-            -f hop=$(( ${{ inputs.hop || '0' }} + 1 ))             -f test_kickoffs="${{ inputs.test_kickoffs }}"
-          echo "Dispatched hop $(( ${{ inputs.hop || '0' }} + 1 ))."
+          case "$HOP" in ''|*[!0-9]*) HOP=0 ;; esac
+          NEXT=$((HOP + 1))
+          gh workflow run nfl-kickoff-refresh.yml -R "$REPO" \
+            -f hop="$NEXT" -f test_kickoffs="$TEST_KICKOFFS"
+          echo "Dispatched hop $NEXT."

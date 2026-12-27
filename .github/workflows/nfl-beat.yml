@@ -69,13 +69,21 @@ jobs:
             exit 0
           fi
           git commit -m "Auto: NFL beat digest $(date -u +%Y-%m-%d)"
+          # A conflicting rebase used to stop part-way, and every later attempt
+          # then failed on the half-done rebase (2026-12-26): the props job and
+          # the kickoff refresh both write nfl-props/. Abort any rebase left
+          # over, replay this run's commit preferring its own side (-X theirs:
+          # in a rebase, "theirs" is the commit being replayed), and wait a
+          # little longer each time for the other job to finish pushing.
           for i in 1 2 3 4 5; do
             if git push; then
               echo "Pushed on attempt $i."
               exit 0
             fi
             echo "Push attempt $i failed; rebasing on remote."
-            git pull --rebase --autostash origin master
+            git rebase --abort 2>/dev/null || true
+            git pull --rebase --autostash -X theirs origin master || git rebase --abort || true
+            sleep $((i * 5))
           done
           echo "Push failed after 5 attempts." >&2
           exit 1

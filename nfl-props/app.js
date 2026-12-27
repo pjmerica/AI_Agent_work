@@ -2035,7 +2035,11 @@
   // disagree and the calendar is the wrong answer.
   function sleeperSeason() {
     const wk = cache["weekly"];
-    return (wk && wk.season) || String(new Date().getFullYear());
+    if (wk && wk.season) return wk.season;
+    // The NFL season, not the calendar year: January and February games belong
+    // to the season that began the previous September (2026-12-26).
+    const d = new Date();
+    return String(d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1);
   }
 
   async function loadSleeperUser(username) {
@@ -3980,6 +3984,26 @@
     return `<div class="markets">${parts.join("")}</div>`;
   }
 
+  /* Yardage lines are the books' 50/50 point, and a game's yards are skewed
+   * (a quiet game cannot go below zero, a big one can run long), so the
+   * average sits above the line. Weeks 1-15 of the lines archive: receiving
+   * yards averaged 4.9 over the line (+/-0.5, 2,730 player-games), rushing 3.2
+   * (+/-0.7, 1,329), the same in both halves of the season; a 9-yard receiving
+   * line averaged 14.6. Passing yards (+3.3 +/-3.4) showed no clear gap, and
+   * receptions and touchdowns are already expected counts. Fantasy points are
+   * an average, so a market yardage line is scored at line + this; a
+   * season-projection fill is an average already and is not. (2026-12-26)
+   */
+  const YDS_LINE_TO_MEAN = { rec_yds: 4.9, rush_yds: 3.2 };
+  function marketMean(k, v) {
+    return v == null ? v : v + (YDS_LINE_TO_MEAN[k] || 0);
+  }
+  function marketMeans(lines) {
+    const out = {};
+    for (const k of Object.keys(lines)) out[k] = marketMean(k, lines[k]);
+    return out;
+  }
+
   // Reads through the book filter. It did not, which meant the Start/Sit tab's
   // book control changed nothing: the pool caches each player's points from
   // here, so unticking a venue left the number untouched. Same bug was fixed in
@@ -3987,7 +4011,8 @@
   function weeklyPoints(stats, format) {
     const v = {};
     for (const k of ["pass_yds", "pass_tds", "rush_yds", "rec_yds", "any_tds", "receptions"]) {
-      v[k] = lineUnderFilter(stats[k]);
+      const line = lineUnderFilter(stats[k]);
+      v[k] = stats[k] && stats[k].lineSource === "projected" ? line : marketMean(k, line);
     }
     return pointsFromLines(v, format);
   }

@@ -36,6 +36,7 @@ from fetch_kalshi_season_props import (  # noqa: E402
     http_get_json, lognormal_fit, median_from_ladder,
 )
 from kickoff_lock import kickoffs_by_matchup, lock_started, previous_rows  # noqa: E402
+from nfl_season import postseason_week, season_for  # noqa: E402
 
 OUT_FILE = Path(__file__).resolve().parent.parent / "nfl-props" / "weekly.json"
 
@@ -98,7 +99,41 @@ def ticker_date(code: str) -> str | None:
     return f"20{yy}{MONTHS[mon]:02d}{dd}"
 
 
-def resolve_week(kickoffs: list[str]) -> int | None:
+def sleeper_state() -> dict | None:
+    try:
+        req = Request("https://api.sleeper.app/v1/state/nfl",
+                      headers={"User-Agent": "nfl-props/1.0", "Accept": "application/json"})
+        with urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode("utf-8", "replace"))
+    except Exception as e:
+        print(f"  ! Sleeper state lookup failed ({e}); trying ESPN")
+        return None
+
+
+def week_from_state(state: dict | None) -> int | None:
+    if not state:
+        return None
+    wk, kind = state.get("week"), state.get("season_type")
+    if not isinstance(wk, int) or wk <= 0:
+        return None
+    if kind == "regular":
+        return wk
+    if kind == "post":
+        return postseason_week(wk)
+    return None          # "pre" or "off": no slate to label
+
+
+def week_from_espn(data: dict) -> int | None:
+    n = (data.get("week") or {}).get("number")
+    kind = (data.get("season") or {}).get("type")
+    if kind == 3:        # postseason
+        return postseason_week(n)
+    if kind == 1:        # preseason
+        return None
+    return n
+
+
+def resolve_week(kickoffs: list[str], state: dict | None = None) -> int | None:
     """Which NFL week is this slate?
 
     Sleeper's state endpoint is the primary source: it is public, needs no auth,
@@ -108,18 +143,12 @@ def resolve_week(kickoffs: list[str]) -> int | None:
 
     ESPN remains a fallback because it answers for an arbitrary date range, while
     Sleeper only reports "now". That distinction matters if this is ever run
-    against a slate that is not the current one.
+    against a slate that is not the current one. Playoff weeks come back as
+    19-22 from either (POSTSEASON_WEEK).
     """
-    try:
-        req = Request("https://api.sleeper.app/v1/state/nfl",
-                      headers={"User-Agent": "nfl-props/1.0", "Accept": "application/json"})
-        with urlopen(req, timeout=20) as r:
-            state = json.loads(r.read().decode("utf-8", "replace"))
-        wk = state.get("week")
-        if isinstance(wk, int) and wk > 0 and state.get("season_type") == "regular":
-            return wk
-    except Exception as e:
-        print(f"  ! Sleeper state lookup failed ({e}); trying ESPN")
+    wk = week_from_state(state if state is not None else sleeper_state())
+    if wk:
+        return wk
 
     dates = sorted(d for d in (ticker_date(k) for k in kickoffs) if d)
     if not dates:
@@ -137,10 +166,21 @@ def resolve_week(kickoffs: list[str]) -> int | None:
         })
         with urlopen(req, timeout=25) as r:
             data = json.loads(r.read().decode("utf-8", "replace"))
-        return (data.get("week") or {}).get("number")
+        return week_from_espn(data)
     except Exception as e:
         print(f"  ! could not resolve week from ESPN either ({e}); leaving unlabelled")
         return None
+
+
+def resolve_season(kickoffs: list[str], state: dict | None) -> str:
+    """Sleeper's own season label when it answers, else the slate's dates.
+    It was the literal "2026", which would have been wrong from the 2027
+    season on (and the site's Sleeper sign-in reads it to find leagues)."""
+    s = (state or {}).get("season")
+    if isinstance(s, str) and s.isdigit() and len(s) == 4:
+        return s
+    dates = sorted(d for d in (ticker_date(k) for k in kickoffs) if d)
+    return season_for(dates[0] if dates else None)
 
 
 def fetch_series(ticker: str) -> list[dict]:
@@ -329,12 +369,14 @@ def main() -> None:
               f"(Kalshi ticker error): {', '.join(conflicts[:5])}")
 
     kickoffs = sorted({r["kickoff"] for r in out if r["kickoff"]})
-    week = resolve_week(list(kickoffs))
+    state = sleeper_state()
+    week = resolve_week(list(kickoffs), state if state is not None else {})
+    season = resolve_season(list(kickoffs), state)
     # Do not let a part-way failure replace a full board with a stub.
     guard_against_collapse(OUT_FILE, week, len(out), "Kalshi weekly props")
     OUT_FILE.write_text(json.dumps({
         "lastUpdated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "season": "2026",
+        "season": season,
         "source": "Kalshi (per-game)",
         "note": (
             "Per-game player props for the upcoming slate. Kalshi purges settled "

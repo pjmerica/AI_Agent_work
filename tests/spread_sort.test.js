@@ -158,6 +158,57 @@ function showAll() {
     const tip = doc.querySelector(".spread-tip");
     check("a dot still opens its tooltip", tip && !tip.hidden && /pts/.test(tip.textContent));
   }
+  console.log("=== Leave out touchdowns ===");
+  const $td = $("spread-no-tds");
+  check("the switch is on the page", !!$td);
+  if ($td) {
+    click(doc.querySelector('.spread-pos .chip[data-pos="ALL"]'));
+    click(btn("gap"));
+    if (ariaOf("gap") !== "descending") click(btn("gap"));
+    showAll();
+    const withTD = new Map(rows().map((tr) => [tr.querySelector(".pname").textContent, gap(tr)]));
+    $td.checked = true;
+    $td.dispatchEvent(new window.Event("change", { bubbles: true }));
+    showAll();
+    r = rows();
+    const without = new Map(r.map((tr) => [tr.querySelector(".pname").textContent, gap(tr)]));
+    check("same players listed", without.size === withTD.size, without.size + " vs " + withTD.size);
+    // A player whose books priced only his touchdown has nothing left to
+    // disagree on.
+    const oa = read("oddsapi.json");
+    const tdOnly = (oa.players || []).filter((p) => p.stats && Object.keys(p.stats).every((k) => k === "any_tds"))
+      .map((p) => p.name).filter((n) => without.has(n));
+    check("a touchdown-only player's gap is 0.0", tdOnly.every((n) => without.get(n) === 0),
+      tdOnly.filter((n) => without.get(n) !== 0).slice(0, 3).join(", ") || (tdOnly.length + " checked"));
+    const sum = (m) => [...m.values()].reduce((x, y) => x + y, 0);
+    check("gaps shrink overall", sum(without) < sum(withTD), sum(without).toFixed(1) + " vs " + sum(withTD).toFixed(1));
+    check("still in gap order", ordered(r.map(gap), true));
+    $td.checked = false;
+    $td.dispatchEvent(new window.Event("change", { bubbles: true }));
+    showAll();
+    const back = new Map(rows().map((tr) => [tr.querySelector(".pname").textContent, gap(tr)]));
+    check("unticking puts the touchdowns back", [...withTD].every(([n, g]) => back.get(n) === g));
+  }
+
+  console.log("=== each book's touchdown margin is divided out ===");
+  const tdm = appSrc.match(/function tdMargins\(found\)[\s\S]*?\n  \}/);
+  check("tdMargins is in app.js", !!tdm);
+  if (tdm) {
+    const tdMargins = eval("(" + tdm[0] + ")");
+    // Book "hi" prices every player 6% over the consensus; "lo" 2% under on
+    // 19 players, too few to judge.
+    const found = [];
+    for (let i = 0; i < 30; i++) {
+      const c = 0.2 + i * 0.02;
+      const src = new Map([["hi", { lines: { any_tds: c * 1.06 } }], ["even", { lines: { any_tds: c } }]]);
+      if (i < 19) src.set("lo", { lines: { any_tds: c * 0.98 } });
+      found.push({ consensus: { any_tds: c }, src });
+    }
+    const m = tdMargins(found);
+    check("a book 6% over every player has a 1.06 margin", Math.abs(m.get("hi") - 1.06) < 1e-9, String(m.get("hi")));
+    check("an even book has 1", Math.abs(m.get("even") - 1) < 1e-9, String(m.get("even")));
+    check("under 20 players: no margin applied", !m.has("lo"));
+  }
   check("still no script errors", errors.length === 0, errors.join(" | "));
 
   console.log("\n" + pass + " passed, " + fail + " failed");

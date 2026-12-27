@@ -35,6 +35,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from nfl_season import season_for  # noqa: E402
 from kickoff_lock import (kickoffs_by_matchup, lock_started,  # noqa: E402
                           parse_ts, previous_rows)
 
@@ -472,7 +473,8 @@ def main() -> None:
     guard_against_collapse(OUT_FILE, out)
     OUT_FILE.write_text(json.dumps({
         "lastUpdated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "season": "2026",
+        "season": season_for(min(dates) if (dates := [
+            r["kickoffTime"][:10].replace("-", "") for r in out if r.get("kickoffTime")]) else None),
         "source": "The Odds API (per-game, multi-book)",
         "note": ("Per-game player props aggregated across US sportsbooks. `line` is "
                  "the median across books; min/max show the spread and `quotes` "

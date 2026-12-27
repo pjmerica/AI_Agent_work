@@ -88,8 +88,12 @@ function marketLines(name) {
   }
   return out;
 }
+// The page scores a market yardage line at the average it implies: receivers
+// beat their receiving-yards line by 4.9 yards and runners their rushing line by
+// 3.2 over weeks 1-15 of 2026 (YDS_LINE_TO_MEAN in app.js).
+const LINE_TO_MEAN = { rec_yds: 4.9, rush_yds: 3.2 };
 function hand(lines, fmt) {
-  const g = (k) => lines[k] || 0;
+  const g = (k) => (lines[k] == null ? 0 : lines[k] + (LINE_TO_MEAN[k] || 0));
   return g("pass_yds") * 0.04 + g("pass_tds") * 4 + g("rush_yds") * 0.1 + g("rec_yds") * 0.1 +
     g("any_tds") * 6 + g("receptions") * (fmt === "ppr" ? 1 : fmt === "half" ? 0.5 : 0);
 }
