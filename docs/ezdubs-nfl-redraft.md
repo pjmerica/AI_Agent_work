@@ -216,5 +216,14 @@ Worth knowing to answer questions about them:
   scores such a matchup as each side's best lineup of the points so far, since
   Sleeper's live score counts only whoever was last set, and lists the players
   still to finish in the best lineup.
+- **Playoff weeks** (2026-12-27): a team with no opponent while others in its
+  league are paired (out of the playoffs, or a bye) is told on Start/Sit that
+  its lineup does not count (chip "no game"), and Root For/Against names the
+  league. Sleeper lists a playoff week's rows with no matchup ids until the
+  round before is final, so a league nobody is paired in yet is said to be not
+  paired yet, never "out" (`idleReason`).
+- **IDP slots** (DL, LB, DB, IDP_FLEX) say no market prices defensive players;
+  the player map holds offense, kickers and team defenses only, so a league's
+  defenders are listed under "Not recognised" with that reason.
 - **Nothing is stored server-side.** The Sleeper username lives in
   `localStorage`; the API is public and needs no key.
