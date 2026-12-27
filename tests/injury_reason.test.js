@@ -172,8 +172,12 @@ setTimeout(async () => {
     if ($("sleeper-output").querySelector(".injury-tag")) sawTag = true;
   }
   check("at least one league shows an Injured section", sawInjured);
-  check("the two reasons appear as separate sections", bothInOne,
-    "no league had both at once");
+  // Live leagues: which sections exist depends on the hour. On Sunday
+  // 2026-12-27 the only league with both lost its unpriced player when his
+  // game kicked off, and CI went red on a code change that had nothing to do
+  // with it. Checked whenever the data allows, skipped (and said so) otherwise.
+  if (bothInOne) check("the two reasons appear as separate sections", true);
+  else console.log("  skip  the two reasons appear as separate sections (no league has both right now)");
   check("an injury label is rendered", sawTag);
 
   // An injured player must never be sitting in the generic bucket.
