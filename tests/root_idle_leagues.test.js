@@ -129,6 +129,30 @@ async function rootText(leagues) {
   ({ t, errors } = await rootText([{ league: lg("L3", "Season Over"), matchups: [] }]));
   check("an empty matchup list (past the last week) says Sleeper has not paired it", /None of your teams has a matchup to root for yet\. Sleeper has not paired this week's matchups in Season Over/.test(t), t.slice(0, 200));
 
+  // Start/Sit: a knocked-out team's league says its lineup does not count.
+  {
+    const { window, errors } = run([{ league: lg("L1", "Still Playing"), matchups: playing },
+                                    { league: lg("L2", "Knocked Out"), matchups: out },
+                                    { league: lg("L4", "Waiting"), matchups: unpaired }]);
+    await wait(2000);
+    const chips = [...window.document.querySelectorAll("#sleeper-league-chips button")];
+    const chip = (n) => chips.find((c) => c.textContent.includes(n));
+    check("Start/Sit: no script errors", errors.length === 0, errors.join(" | "));
+    check("Start/Sit: the knocked-out league's chip says no game",
+      chip("Knocked Out") && /no game/.test(chip("Knocked Out").textContent), chips.map((c) => c.textContent).join(" | "));
+    check("Start/Sit: the others' chips do not",
+      chip("Still Playing") && !/no game/.test(chip("Still Playing").textContent) &&
+      chip("Waiting") && !/no game/.test(chip("Waiting").textContent));
+    const show = async (n) => { chip(n).click(); await wait(300);
+      return window.document.getElementById("sleeper-output").textContent.replace(/\s+/g, " "); };
+    check("Start/Sit: the knocked-out league says this lineup does not count",
+      /No matchup this week\. Your team is out of the playoffs or on a bye/.test(await show("Knocked Out")));
+    check("Start/Sit: a league nobody is paired in yet says nothing of the kind",
+      !/No matchup this week/.test(await show("Waiting")));
+    check("Start/Sit: nor does a league with a game", !/No matchup this week/.test(await show("Still Playing")));
+    window.close();
+  }
+
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);
 })();
