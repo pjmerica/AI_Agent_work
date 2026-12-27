@@ -376,6 +376,11 @@ footer {
   border-left-color: #ff6b6b;
   color: #f0c4c4;
 }
+/* No lines at all (loadData): the notice stands alone, so no tab's empty
+   state or controls sit under it saying something else. */
+body.lines-unloaded #sitstart-view, body.lines-unloaded #sleeper-view,
+body.lines-unloaded #rooting-view, body.lines-unloaded #spread-view,
+body.lines-unloaded #proj-view { display: none; }
 
 .vegas-controls {
   display: flex;

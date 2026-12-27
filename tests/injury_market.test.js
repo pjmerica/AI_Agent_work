@@ -70,13 +70,15 @@ const startedGame = rbs[3].matchup;
 const notIn = (list, game) => list.filter((p) => p.matchup !== game);
 const [A, B, RB3] = notIn(rbs, startedGame);          // A: the Walker case; B: one book
 const D = rbs[3];                                     // D: Out, books, game under way
-const [WR1, WR2, C] = notIn(wrs, startedGame);        // C: Out, no book line at all
+const [WR1, WR2, C, E] = notIn(wrs, startedGame);     // C: Out, no book line at all
+// E: Out, and only a touchdown price at three books (2026-12-26). In weeks
+// 1-15, 86% of players quoted like that did not play.
 const QB = notIn(qbs, startedGame)[0], TE = notIn(tes, startedGame)[0];
-const roster = [QB, A, B, RB3, D, WR1, WR2, C, TE].filter(Boolean);
+const roster = [QB, A, B, RB3, D, WR1, WR2, C, E, TE].filter(Boolean);
 console.log("roster: " + roster.map((p) => p.name).join(", "));
 
 // The map: every rostered player healthy except the four under test.
-const out = new Set([A, B, C, D].map((p) => key(p.name)));
+const out = new Set([A, B, C, D, E].filter(Boolean).map((p) => key(p.name)));
 const pmFake = { ...pm, players: { ...pm.players } };
 for (const p of roster) {
   const id = idByKey.get(key(p.name));
@@ -87,7 +89,10 @@ for (const p of roster) {
 const oaFake = { ...oa, players: oa.players
   .filter((p) => key(p.name) !== key(C.name))
   .map((p) => key(p.name) !== key(B.name) ? p : { ...p, stats: Object.fromEntries(
-    Object.entries(p.stats).map(([k, s]) => [k, { ...s, books: 1, quotes: (s.quotes || []).slice(0, 1) }])) }) };
+    Object.entries(p.stats).map(([k, s]) => [k, { ...s, books: 1, quotes: (s.quotes || []).slice(0, 1) }])) })
+  .map((p) => !E || key(p.name) !== key(E.name) ? p : { ...p, stats: {
+    any_tds: { ...(p.stats.any_tds || { line: 0.3 }), books: 3,
+               quotes: ((p.stats.any_tds || {}).quotes || []).slice(0, 3) } } }) };
 const kick = (m) => (m === startedGame ? past : soon);
 const glFake = { ...gl, games: gl.games.map((g) => ({ ...g, kickoff: kick(g.matchup) })) };
 const fixKick = (d) => ({ ...d, players: (d.players || []).map((p) => {
@@ -170,6 +175,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   console.log("=== Out, and only one book ===");
   check(B.name + " is still left out, listed as injured", !rowOf(B) && listed(B),
     rowOf(B) ? "ranked" : injuredText.slice(0, 120));
+
+  console.log("=== Out, and only a TD price at three books ===");
+  if (E) check(E.name + " is still left out, listed as injured", !rowOf(E) && listed(E),
+    rowOf(E) ? "ranked" : injuredText.slice(0, 120));
 
   console.log("=== Out, and no book line ===");
   check(C.name + " is still left out, listed as injured", !rowOf(C) && listed(C),

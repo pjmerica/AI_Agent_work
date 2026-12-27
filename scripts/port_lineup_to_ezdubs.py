@@ -290,6 +290,10 @@ def lift_nav(dest: Path) -> str | None:
     if not m:
         return None
     nav = m.group(0).replace(' class="active"', "").replace(" has-active", "")
+    # The donor links to itself as "./", which on any other page is that page
+    # (2026-12-26: "Arb Calculator" in the NFL pages' menu reloaded the NFL page).
+    nav = nav.replace('<a href="./">Arb Calculator</a>',
+                      '<a href="../arb-calculator/">Arb Calculator</a>')
     # Repair carets missing aria-hidden before this nav is copied to every page.
     #
     # This script rewrites the donor page BEFORE lifting the nav from it, so a
@@ -346,6 +350,9 @@ NFL_SITE_CSS = """<style>
              color: var(--ink-2); font-size: 0.95rem; }
   .callout strong { color: var(--ink); }
   .callout-error { border-color: var(--red); color: var(--red); }
+  /* The lines-failed notice is the site's .load-error (2026-12-26), not a callout box. */
+  .callout.load-error { border: 0; border-top: 3px solid var(--red); border-bottom: 1px solid var(--rule);
+    background: transparent; color: var(--ink); padding: 14px 0 16px; }
   @media (max-width: 720px) {
     body { padding: 0; }
     .container { padding: 24px 16px 0; }
@@ -385,6 +392,20 @@ NFL_SITE_CSS = """<style>
      it on Book Spread (2026-11-05), the first NFL table it sees without a
      Sleeper sign-in. The text colours alone pass on paper. */
   .pos-badge { background: transparent; border: 1px solid currentColor; }
+  /* Slot badges too (2026-12-26): QB, RB and WR in red on the grey tint were
+     3.95:1, and the active league chip's green check 2.67:1 on ink. axe in CI
+     audits signed out, where neither is drawn, so a signed-in check found them. */
+  .slot-badge, .slot-badge.flex, .slot-badge.k-def { background: transparent; border: 1px solid currentColor; }
+  .chip.active .chip-ok { color: inherit; }
+  /* Keyboard focus scrolled sort buttons in under the sticky nav (2026-12-26);
+     keep them clear of it (67px tall, 57px with the menu button). */
+  html { scroll-padding-top: 76px; }
+  @media (max-width: 1180px) { html { scroll-padding-top: 66px; } }
+  /* The template turns the outline off on its text boxes and shows focus as a
+     border colour alone (2026-12-26). Keyboard users get the site's ring. */
+  #search:focus-visible, .proj-search:focus-visible, #roster-input:focus-visible,
+  .h2h-picker input:focus-visible, #roster-search:focus-visible,
+  .roster-paste textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
   /* Source Serif sets wider than the old system font, so at 390px a settled
      lineup ran 25px past its scroll box (383 in 358). Tighter cells win it back. */
   @media (max-width: 600px) {
