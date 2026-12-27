@@ -181,17 +181,17 @@ setTimeout(async () => {
       txt.slice(0, 70));
   }
 
-  // ---- the EST tag --------------------------------------------------------
-  // The stat chips carry an approx sign, but a row total looks identical whether
-  // it came from a book or from a season estimate. Justin Jefferson in week 4 is
-  // the case: 14.4 points of which only the touchdown was priced.
+  // ---- the "Only TD priced" tag ------------------------------------------
+  // Since 2026-12-27 a player whose touchdown is the only stat a market priced
+  // is scored on that alone (no season-projection fill) and tagged "Only TD
+  // priced". The tag and the row's chips are derived separately, so they can
+  // disagree: a tagged row must show exactly one chip, the touchdown, and a
+  // row showing only the touchdown chip must be tagged.
   console.log("");
-  console.log("=== rows built on a projection are tagged ===");
+  console.log("=== rows priced only on a touchdown are tagged ===");
   let sawTagged = false;
-  let sawProjChip = false;
-  let mismatched = [];
-  const labelWrong = [];
-  const labelCounts = {};
+  const mismatched = [];
+  let projChips = 0;
   for (let i = 0; i < chips.length; i++) {
     [...$("sleeper-league-chips").querySelectorAll(".chip")][i].click();
     await new Promise((r) => setTimeout(r, 400));
@@ -200,57 +200,24 @@ setTimeout(async () => {
       const nameCell = tr.querySelector(".player-name");
       if (!nameCell) continue;
       const tagEl = nameCell.querySelector(".proj-tag");
-      const tagged = !!tagEl;
-      if (tagged) {
-        sawTagged = true;
-        const label = tagEl.textContent.trim();
-        labelCounts[label] = (labelCounts[label] || 0) + 1;
-        // "Only TD priced" claims the touchdown is the single priced stat. The chips on
-        // the row say which stats came from a market, so they can check it.
-        const chips = [...tr.querySelectorAll(".market-chip")];
-        const marketChips = chips.filter((c) => !c.classList.contains("src-proj"));
-        const labels = marketChips
-          .map((c) => (c.querySelector(".mk-label") || {}).textContent || "")
-          .map((x) => x.trim());
-        const onlyTd = labels.length === 1 && /td/i.test(labels[0]);
-        if (/^only td priced/i.test(label) && labels.length && !onlyTd) {
-          labelWrong.push(nameCell.textContent.trim().slice(0, 24) +
-            " priced: " + labels.join("/"));
-        }
-        if (/^partly projected/i.test(label) && onlyTd) {
-          labelWrong.push(nameCell.textContent.trim().slice(0, 24) +
-            " should read Only TD priced");
-        }
+      const rowChips = [...tr.querySelectorAll(".market-chip")];
+      projChips += rowChips.filter((c) => c.classList.contains("src-proj")).length;
+      if (!rowChips.length) continue;            // kickers, defenses, locked rows
+      const labels = rowChips.map((c) => ((c.querySelector(".mk-label") || {}).textContent || "").trim());
+      const onlyTd = labels.length === 1 && /td/i.test(labels[0]);
+      if (tagEl) sawTagged = true;
+      if (!!tagEl !== onlyTd) {
+        mismatched.push(nameCell.textContent.trim().slice(0, 28) + " tag=" + !!tagEl + " chips=" + labels.join("/"));
       }
-      // Any tagged row must also show at least one projected chip, and vice
-      // versa -- the row tag and the chips are derived separately, so they can
-      // disagree.
-      const hasProjChip = !!tr.querySelector(".market-chip.src-proj");
-      if (hasProjChip) sawProjChip = true;
-      const hasAnyChip = !!tr.querySelector(".market-chip");
-      if (hasAnyChip && tagged !== hasProjChip) {
-        mismatched.push(nameCell.textContent.trim().slice(0, 28) +
-          " tag=" + tagged + " chip=" + hasProjChip);
+      if (tagEl && !/^Only TD priced$/.test(tagEl.textContent.trim())) {
+        mismatched.push(nameCell.textContent.trim().slice(0, 28) + " label " + tagEl.textContent.trim());
       }
     }
   }
-  // Late in the week every rostered player can be fully priced, and then no
-  // row should be tagged: this failed on Sunday 2026-10-25 with nothing wrong.
-  // Require a tag only when some row is in fact built on a projection; the
-  // agreement check below still runs on every row either way.
-  if (sawProjChip) {
-    check("at least one row carries the tag", sawTagged);
-  } else {
-    console.log("  skip  no row on today's board is built on a projection");
-  }
+  check("no chip comes from a season projection", projChips === 0, projChips + " chips");
   check("the row tag agrees with the chips on every row",
     mismatched.length === 0, mismatched.slice(0, 3).join(" | "));
-  check('"TD ONLY" is only used where a TD really is the only priced stat',
-    labelWrong.length === 0, labelWrong.slice(0, 3).join(" | "));
-  console.log("        labels seen: " +
-    (Object.keys(labelCounts).length
-      ? Object.entries(labelCounts).map(([k, v]) => k + " x" + v).join(", ")
-      : "none"));
+  console.log("        a touchdown-only row seen: " + sawTagged);
 
   console.log("");
   console.log("uncaught errors: " + errors.length);

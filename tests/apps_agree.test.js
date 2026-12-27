@@ -41,9 +41,6 @@ const WANTED = [
   // (2026-12-09). Sleeper's map is in the cache below so that step is compared.
   /let sleeperPosCache = [\s\S]*?function sleeperPositionOf\(name\)[\s\S]*?\n  \}/,
   /function projPositionOf\(name, clayLut, fpLut\)[\s\S]*?\n  \}/,
-  /const GAMES_IN_SEASON = \d+;/,
-  /const PROJ_FILL_STATS = \[[\s\S]*?\];/,
-  /function projPerGame\(proj\)[\s\S]*?\n  \}/,
   /const DST_TEAM_ALIASES = \{[\s\S]*?\};/,
   /function teamKey\(t\)[\s\S]*?\n  \}/,
   /function shortMatchup\(m\)[\s\S]*?\n  \}/,

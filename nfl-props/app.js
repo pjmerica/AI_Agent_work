@@ -2811,28 +2811,9 @@
       const ko = kickoffOf.get((p.matchup || "").trim());
       if (ko && ko >= weekEnd) continue;
       const priced = Object.values(p.stats).filter((s) => s.line != null);
-      const tdOnly = priced.length === 1 && p.stats.any_tds &&
-                     p.stats.any_tds.line != null;
-
-      // Fill usage from the season projection when only a touchdown is priced.
-      // Clay first; data.json (Sleeper's RotoWire season projections since
-      // 2026-12-05, ~520 players) fills the players Clay never listed. Exact
-      // name match only: a filled stat is a number, and the loose surname key
-      // is not safe for numbers.
-      let filled = false;
-      if (tdOnly) {
-        const clayGame = projPerGame(lookupProjExact(clayLut, p.name));
-        const perGame = clayGame || projPerGame(lookupProjExact(fpLut, p.name));
-        const projFrom = clayGame ? "Mike Clay"
-          : ((cache["data"] || {}).source || "Season");
-        if (perGame) {
-          for (const [statKey, v] of Object.entries(perGame)) {
-            if (p.stats[statKey] && p.stats[statKey].line != null) continue;
-            p.stats[statKey] = { line: v, lineSource: "projected", projFrom };
-            filled = true;
-          }
-        }
-      }
+      // A touchdown line alone is scored as it stands: no season-projection
+      // fill since 2026-12-27 (owner's rule: projections are the lines and
+      // nothing else). Kept identical to lineup's (apps_agree).
 
       // Exact name matches, then Sleeper, then the loose key (projPositionOf).
       // Kept identical to lineup's (apps_agree).
@@ -2842,8 +2823,6 @@
         position: projPositionOf(p.name, clayLut, fpLut),
         points: weeklyPoints(p.stats, "half"),
         stats: p.stats,
-        tdOnly: tdOnly && !filled,
-        projFilled: filled,
         statCount: priced.length,
       });
     }
