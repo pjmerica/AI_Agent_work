@@ -212,6 +212,9 @@ Worth knowing to answer questions about them:
   (a player still playing on the larger of his points so far and his
   pre-kickoff projection), beside the projections of those still to play, and
   free agents are measured against that lineup. Before, an IR "starter" held a
-  slot at zero while a bench back's 21 points were ignored.
+  slot at zero while a bench back's 21 points were ignored. Root For/Against
+  scores such a matchup as each side's best lineup of the points so far, since
+  Sleeper's live score counts only whoever was last set, and lists the players
+  still to finish in the best lineup.
 - **Nothing is stored server-side.** The Sleeper username lives in
   `localStorage`; the API is public and needs no key.
