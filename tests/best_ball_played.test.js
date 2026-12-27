@@ -141,6 +141,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check("the total banks 25 + 1 and projects only the quarterback", m && +m[1] === 26 && Math.abs(+m[1] + +m[2] - +m[3]) < 0.11, total);
   const bench = [...$out.querySelectorAll(".bench-row")].map(txt).join(" | ");
   check(W2.name + " (lowest line) is on the bench", bench.includes(W2.name), bench);
+  check("the copy does not call the lineup projections only, or say it covers only who is left",
+    !/market's projected best lineup|only covers who is left to play/.test($out.textContent) &&
+    /compete for the slots/.test($out.textContent));
 
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

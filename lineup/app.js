@@ -1869,8 +1869,9 @@
     if (lg.bestBall) {
       html += '<div class="verdict bb-note"><strong>Best ball:</strong> Sleeper ' +
         "starts your highest scorers automatically once the games are played, " +
-        "so there is no lineup to set here. Below is the market's projected " +
-        "best lineup, and Best available is still worth a look.</div>";
+        "so there is no lineup to set here. Below is the best lineup from the " +
+        "points already scored and the market's projections for those still " +
+        "to play, and Best available is still worth a look.</div>";
     }
 
     html += '<div class="table-wrap" tabindex="0"><table class="slot-table"><thead><tr>' +
@@ -1994,7 +1995,9 @@
           (gameStatusOf(r) === "in_game" ? ", playing" : "") + ")").join(", ")) +
         '<br /><span class="c-dim">Their games have kicked off, so the ' +
         "books no longer quote them, and their points count as they come " +
-        "in: the lineup above only covers who is left to play.</span></div>";
+        "in: " + (lg.bestBall
+          ? "in best ball they compete for the slots above on those points."
+          : "the lineup above only covers who is left to play.") + "</span></div>";
     }
     if (unpriced.length) {
       // These are rostered players the optimizer could not rank, and saying so
