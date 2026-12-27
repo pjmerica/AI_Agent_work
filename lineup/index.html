@@ -171,7 +171,7 @@
           </div>
           <button id="sleeper-go" class="fmt-btn active">Load my leagues</button>
           <button id="sleeper-forget" class="fmt-btn" hidden>Sign out</button>
-          <span class="weekly-meta" id="sleeper-status"></span>
+          <span class="weekly-meta" id="sleeper-status" role="status" aria-live="polite"></span>
         </div>
 
         <div class="sitstart-actions" style="margin-bottom:14px">
@@ -188,7 +188,10 @@
         </div>
 
         <div id="sleeper-output">
-          <div class="empty">Enter a Sleeper username to load your leagues.</div>
+          <div class="empty">Enter a Sleeper username to load your leagues.
+            <span class="not-on-sleeper">Not on Sleeper? Every player's lines and
+            points are in <a class="view-link" data-view="proj"
+            href="../nfl-projections/">Vegas Projections</a>.</span></div>
         </div>
       </div>
 
@@ -208,7 +211,7 @@
           </div>
           <button id="rooting-go" class="fmt-btn active">Load my leagues</button>
           <button id="rooting-forget" class="fmt-btn" hidden>Sign out</button>
-          <span class="weekly-meta" id="rooting-status"></span>
+          <span class="weekly-meta" id="rooting-status" role="status" aria-live="polite"></span>
         </div>
 
         <details class="help">
@@ -216,12 +219,13 @@
           <div class="help-body">
             <p>Only players who can still change a result appear &mdash; a
             starter whose game has finished is history however he did. The
-            <strong>Swings</strong> column counts how many of your matchups he
-            moves the same way, which is what puts him at the top.</p>
+            <strong>Leagues</strong> column counts how many of your matchups he
+            moves the same way, which is what puts him at the top, and
+            <strong>Proj</strong> is what the lines project for him in the first
+            of those leagues' scoring.</p>
 
-            <p>Signing in here and on <strong>Sleeper Start/Sit</strong> is the
-            same sign-in &mdash; do it on whichever tab you happen to be on and
-            the other one is ready too.</p>
+            <p>This and <strong>Start/Sit</strong> share one sign-in: sign in on
+            either and the other is ready too.</p>
           </div>
         </details>
 
@@ -256,6 +260,9 @@
           <label class="spread-pick">
             <input type="checkbox" id="spread-no-tds" /> Leave out touchdowns
           </label>
+          <input type="search" id="spread-search" class="proj-search" autocomplete="off"
+                 spellcheck="false" placeholder="Search player or team"
+                 aria-label="Search player or team" />
         </div>
 
         <details class="help">
@@ -335,8 +342,8 @@
             post different half-point lines at very different prices.
             <strong>TDs</strong> is expected rushing plus receiving touchdowns,
             from the anytime-touchdown price. Where no book posted a stat,
-            Kalshi's line stands in. Hover a number for how many books priced it
-            and their range.</p>
+            Kalshi's line stands in. Hover or tap a number for how many books
+            priced it and their range.</p>
 
             <p>The points are the standard scoring of those lines: a point per
             10 rushing or receiving yards, per 25 passing yards, 6 per rushing or
