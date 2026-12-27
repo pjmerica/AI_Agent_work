@@ -14,6 +14,11 @@
  *   W2  WR, priced, the lowest line                                 -> bench
  * The total banks A and W's points and projects only Q2.
  *
+ * Root For/Against, same league: Sleeper's matchup row still carries the
+ * stale starters (Q, W2, W) and their points (1). The score is the best
+ * lineup of points so far (A 25 + W 1), and the list is who is still to
+ * finish in the best lineup (Q2, W), not the stale starters (W2, Q).
+ *
  *   node tests/best_ball_played.test.js
  */
 const fs = require("fs");
@@ -92,7 +97,11 @@ const routes = [
   [/\/user\/u1\/leagues\/nfl\/\d+$/, [league]],
   [/\/league\/L1\/rosters$/, rosters],
   [/\/league\/L1\/users$/, []],
-  [/\/league\/L1\/matchups\/\d+$/, []],
+  [/\/league\/L1\/matchups\/\d+$/, [
+    { roster_id: 1, matchup_id: 1, starters: [Qid, W2.id, W.id], players: ids, points: 1,
+      starters_points: [0, 0, 1], players_points: { [A.id]: 25, [W.id]: 1 } },
+    { roster_id: 2, matchup_id: 1, starters: [], players: [], points: 0, players_points: {} },
+  ]],
   [/\/stats\/nfl\/regular\//, stats],
   [/\/schedule\/nfl\/regular\/\d+$/, schedule],
 ];
@@ -144,6 +153,23 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   check("the copy does not call the lineup projections only, or say it covers only who is left",
     !/market's projected best lineup|only covers who is left to play/.test($out.textContent) &&
     /compete for the slots/.test($out.textContent));
+
+
+  // Root For/Against
+  const tab = [...window.document.querySelectorAll(".view-tab")].find((t) => /Root/i.test(t.textContent));
+  if (tab) tab.click();
+  await wait(1200);
+  const $root = window.document.getElementById("rooting-output");
+  const rt = $root ? $root.textContent.replace(/\s+/g, " ") : "";
+  check("Root For/Against opened", !!tab && /Root FOR/i.test(rt), rt.slice(0, 120));
+  check("scores the best lineup so far (26.0), not Sleeper's stale starters (1.0)",
+    /you have scored 26\.0 against 0\.0/.test(rt) && /Best ball/.test(rt), rt.slice(0, 240));
+  const forList = [...$root.querySelectorAll(".root-col")][0];
+  const ft = forList ? forList.textContent.replace(/\s+/g, " ") : "";
+  check("roots for " + Q2.name + " and " + W.name + " (playing): the best lineup still to finish",
+    ft.includes(Q2.name) && ft.includes(W.name), ft);
+  check("not for " + W2.name + " (a stale starter out of the best lineup), " + Qname + " (IR, game over) or " + A.name + " (final)",
+    !ft.includes(W2.name) && !ft.includes(Qname) && !ft.includes(A.name), ft);
 
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

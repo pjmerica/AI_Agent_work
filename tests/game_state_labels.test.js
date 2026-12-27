@@ -53,6 +53,10 @@ const benchRB = rbs.find((r) => r.team !== A.team && r.team !== B.team);
 const benchWR = wrs.find((w) => w.team !== A.team && w.team !== B.team && w.id !== B.id);
 if (!A || !B || !benchRB || !benchWR || !wk.week) { console.log("SKIP: could not build a roster from the board"); process.exit(0); }
 console.log("A " + A.name + " (" + A.team + ", in_game)  B " + B.name + " (" + B.team + ", complete)");
+// C: the opponent's starter on B's team who recorded no stats: his game is
+// over and he did not play, so he is nothing to root against (2026-12-27).
+const C = Object.entries(pm.players).filter(([id, e]) => id !== B.id && ["RB", "WR", "TE"].includes(e[1]) &&
+  e[2] && tk(e[2]) === B.team).map(([id, e]) => ({ id, name: e[0] }))[0];
 
 const ids = [A.id, B.id, benchRB.id, benchWR.id];
 const league = { league_id: "L1", name: "Test League", total_rosters: 2, status: "in_season",
@@ -79,7 +83,7 @@ function run(scheduleOk, view) {
     [/\/league\/L1\/users$/, []],
     [/\/league\/L1\/matchups\/\d+$/, [
       { roster_id: 1, matchup_id: 1, starters: [A.id, B.id], points: 15 },
-      { roster_id: 2, matchup_id: 1, starters: [], points: 9 }]],
+      { roster_id: 2, matchup_id: 1, starters: C ? [C.id] : [], points: 9 }]],
     [/\/stats\/nfl\/regular\//, stats],
   ];
   if (scheduleOk) routes.push([/\/schedule\/nfl\/regular\/\d+$/, schedule]);
@@ -154,6 +158,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         ra && /playing, \d+\.\d so far/.test(ra.textContent), ra ? ra.textContent.replace(/\s+/g, " ") : "not listed");
       check(B.name + " (game final) is off the list", !rb, rb && rb.textContent);
       check("he counts among the players who can still move the number", /1 player can still move/.test(text), text.slice(0, 200));
+      if (C) check(C.name + " (opponent's starter, no stats, game over) is off the list", !rowOf(C), rowOf(C) && rowOf(C).textContent);
     } else {
       check("without the schedule both are off the list, as before", !ra && !rb, (ra || rb || {}).textContent);
     }
