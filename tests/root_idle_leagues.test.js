@@ -3,7 +3,9 @@
  * In the fantasy playoffs a team that is out, or on a bye, has no matchup id,
  * and after the last fantasy week Sleeper returns none at all. Such a league
  * dropped out of the totals without a word, and with every league idle the
- * page said only "No matchups found for this week".
+ * page said only "No matchups found for this week". A playoff week's rows
+ * carry no matchup ids at all until the round before is final, so a league
+ * nobody is paired in yet must not be called "out of the playoffs".
  *
  *   node tests/root_idle_leagues.test.js
  */
@@ -49,9 +51,14 @@ const rosters = [
 ];
 const playing = [{ roster_id: 1, matchup_id: 1, starters: [qb.id], players: [qb.id], points: 0 },
                  { roster_id: 2, matchup_id: 1, starters: [], players: [], points: 0 }];
-// Out of the playoffs: Sleeper still lists the roster, with no matchup id.
+// Out of the playoffs: others are paired, this team is not.
 const out = [{ roster_id: 1, matchup_id: null, starters: [qb.id], players: [qb.id], points: 0 },
-             { roster_id: 2, matchup_id: null, starters: [], players: [], points: 0 }];
+             { roster_id: 2, matchup_id: 1, starters: [], players: [], points: 0 },
+             { roster_id: 3, matchup_id: 1, starters: [], players: [], points: 0 }];
+// A playoff week before the round before it is final: every row, no ids
+// (what Sleeper returned for week 17 on 2026-12-27).
+const unpaired = [{ roster_id: 1, matchup_id: null, starters: [], players: [qb.id], points: 0 },
+                  { roster_id: 2, matchup_id: null, starters: [], players: [], points: 0 }];
 
 function run(leagues) {
   const routes = [
@@ -107,15 +114,20 @@ async function rootText(leagues) {
                                       { league: lg("L2", "Knocked Out"), matchups: out }]);
   check("no script errors", errors.length === 0, errors.join(" | "));
   check("the live league is totalled", /Across all your matchups/.test(t), t.slice(0, 160));
-  check("the idle league is named, with why", /No matchup this week in Knocked Out: out of the playoffs/.test(t), t.slice(0, 300));
-  check("the live league is not called idle", !/No matchup this week in [^.]*Still Playing/.test(t));
+  check("the idle league is named, with why", /No matchup this week in Knocked Out: out of the playoffs or on a bye/.test(t), t.slice(0, 300));
+  check("the live league is not called idle", !/in [^.:]*Still Playing/.test(t));
+
+  ({ t, errors } = await rootText([{ league: lg("L1", "Still Playing"), matchups: playing },
+                                   { league: lg("L4", "Waiting"), matchups: unpaired }]));
+  check("a league nobody is paired in yet is not called 'out of the playoffs'",
+    /Sleeper has not paired this week's matchups in Waiting/.test(t) && !/Waiting: out of the playoffs/.test(t), t.slice(0, 300));
 
   ({ t, errors } = await rootText([{ league: lg("L2", "Knocked Out"), matchups: out }]));
   check("every league idle: says none has a matchup, names it, says why",
-    /None of your teams has a matchup this week \(Knocked Out\): out of the playoffs/.test(t), t.slice(0, 200));
+    /None of your teams has a matchup to root for yet\. No matchup this week in Knocked Out: out of the playoffs/.test(t), t.slice(0, 200));
 
   ({ t, errors } = await rootText([{ league: lg("L3", "Season Over"), matchups: [] }]));
-  check("an empty matchup list (past the last week) reads the same", /None of your teams has a matchup this week \(Season Over\)/.test(t), t.slice(0, 200));
+  check("an empty matchup list (past the last week) says Sleeper has not paired it", /None of your teams has a matchup to root for yet\. Sleeper has not paired this week's matchups in Season Over/.test(t), t.slice(0, 200));
 
   console.log("\n" + pass + " passed, " + fail + " failed");
   process.exit(fail ? 1 : 0);

@@ -3519,19 +3519,31 @@
     const failedMatchups = sleeperLive.leagues.filter((lg) =>
       cache["matchups"] && cache["matchups"][lg.leagueId] === null);
     // Leagues Sleeper answered for but where this team has no opponent this
-    // week: out of the fantasy playoffs, on a playoff bye, or past the last
-    // fantasy week. They used to drop out of the totals without a word, which
-    // in playoff week looks like a league gone missing (2026-12-27).
+    // week. They used to drop out of the totals without a word, which in
+    // playoff week looks like a league gone missing (2026-12-27). Two cases:
+    // nobody in the league is paired yet (Sleeper lists a playoff week's rows
+    // with no matchup ids until the round before is final, and a league past
+    // its last week has none), or others are paired and this team is not (out
+    // of the playoffs, or a bye). Calling the first "out of the playoffs" would
+    // be wrong for a day or two every playoff week.
     const idle = sleeperLive.leagues.filter((lg) =>
       cache["matchups"] && cache["matchups"][lg.leagueId] && !matchupFor(lg));
-    const idleWhy = ": out of the playoffs, on a playoff bye, or past the league's last week.";
+    const anyPaired = (lg) => (cache["matchups"][lg.leagueId].rows || [])
+      .some((r) => r && r.matchup_id != null);
+    const benched = idle.filter(anyPaired), unpaired = idle.filter((lg) => !anyPaired(lg));
+    const names = (ls) => escapeHtml(ls.map((lg) => lg.name).join(", "));
+    const idleNotes = (benched.length
+        ? "No matchup this week in " + names(benched) + ": out of the playoffs or on a bye. " : "") +
+      (unpaired.length
+        ? "Sleeper has not paired this week's matchups in " + names(unpaired) +
+          ": playoff pairings appear once last week's scores are final, and a " +
+          "league whose season is over has none." : "");
     if (!agg || !agg.matchups.length) {
       $out.innerHTML = failedMatchups.length
         ? '<div class="verdict">Sleeper did not return this week\'s matchups, so there ' +
           "is nothing to root for yet. Try again in a minute.</div>"
         : idle.length
-          ? '<div class="empty">None of your teams has a matchup this week (' +
-            escapeHtml(idle.map((lg) => lg.name).join(", ")) + ")" + idleWhy + "</div>"
+          ? '<div class="empty">None of your teams has a matchup to root for yet. ' + idleNotes + "</div>"
           : '<div class="empty">No matchups found for this week.</div>';
       return;
     }
@@ -3547,10 +3559,7 @@
         escapeHtml(failedMatchups.map((lg) => lg.name).join(", ")) +
         ", so the totals below leave " + (failedMatchups.length === 1 ? "it" : "them") +
         " out. Reload to try again.</div>" : "") +
-      (idle.length
-        ? '<div class="coverage-note">No matchup this week in ' +
-          escapeHtml(idle.map((lg) => lg.name).join(", ")) + idleWhy + "</div>"
-        : "");
+      (idle.length ? '<div class="coverage-note">' + idleNotes + "</div>" : "");
 
     // One combined position across every matchup. Listing each league would
     // put the arithmetic back on you, which is what the aggregate exists to
