@@ -72,6 +72,11 @@ WIDE_SPREAD = 0.25
 # a short wait and a retry is what its API asks for.
 RETRY_STATUS = {429, 500, 502, 503, 504}
 RETRY_WAITS = (2, 5, 12)      # seconds; a Retry-After header wins, up to 60
+# A burst can outlast those 19 seconds: on Dec 24 and 25 four weekly series in a
+# row were lost to one, the board collapsed past guard_against_collapse and the
+# run went red. A series that still fails is tried once more after the rest,
+# this long after the first pass ends.
+SECOND_PASS_WAIT = 30
 
 
 def http_get_json(url: str, _sleep=time.sleep) -> dict:
@@ -99,6 +104,32 @@ def http_get_json(url: str, _sleep=time.sleep) -> dict:
                 continue
             print(f"  URL error: {e}", file=sys.stderr)
             raise
+
+
+def fetch_each(series, fetch, errors=(Exception,), _sleep=time.sleep) -> dict:
+    """{series: its markets, or None if it failed twice}, in series order.
+
+    Every series is fetched once; any that failed are fetched again after
+    SECOND_PASS_WAIT, by which time a rate-limit burst has usually passed.
+    """
+    got, failed = {}, []
+    for t in series:
+        print(f"Fetching {t}...")
+        try:
+            got[t] = fetch(t)
+        except errors as e:
+            print(f"  failed {t} ({e}); will try again after the others")
+            failed.append(t)
+    if failed:
+        print(f"Second pass for {len(failed)} series in {SECOND_PASS_WAIT}s...")
+        _sleep(SECOND_PASS_WAIT)
+        for t in failed:
+            try:
+                got[t] = fetch(t)
+                print(f"  {t}: ok on the second pass")
+            except errors as e:
+                print(f"  skipped {t} ({e})")
+    return {t: got.get(t) for t in series}
 
 
 def money(v) -> float | None:
@@ -368,13 +399,12 @@ def main() -> None:
     players: dict[str, dict] = defaultdict(lambda: {"name": None, "stats": {}})
     series_counts: dict[str, int] = {}
 
+    fetched = fetch_each(SERIES, fetch_series_markets, (HTTPError, URLError))
     for series, stat_key in SERIES.items():
-        print(f"Fetching {series} -> {stat_key}...")
-        try:
-            markets = fetch_series_markets(series)
-        except (HTTPError, URLError):
-            print(f"  skipped {series} (request failed)")
+        markets = fetched[series]
+        if markets is None:
             continue
+        print(f"{series} -> {stat_key}: {len(markets)} markets")
         series_counts[series] = len(markets)
         if not markets:
             print("  no open markets")

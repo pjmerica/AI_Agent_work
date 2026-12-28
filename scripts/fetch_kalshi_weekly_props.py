@@ -32,7 +32,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fetch_kalshi_season_props import (  # noqa: E402
-    API, build_ladder, enforce_monotonic, expected_from_ladder,
+    API, build_ladder, enforce_monotonic, expected_from_ladder, fetch_each,
     http_get_json, lognormal_fit, median_from_ladder,
 )
 from kickoff_lock import kickoffs_by_matchup, lock_started, previous_rows  # noqa: E402
@@ -248,13 +248,12 @@ def main() -> None:
     rows: dict[tuple[str, str], dict] = {}
     counts: dict[str, int] = {}
 
+    fetched = fetch_each(SERIES, fetch_series)
     for ticker, stat_key in SERIES.items():
-        print(f"Fetching {ticker} -> {stat_key}...")
-        try:
-            markets = fetch_series(ticker)
-        except Exception as e:
-            print(f"  skipped {ticker} ({e})")
+        markets = fetched[ticker]
+        if markets is None:
             continue
+        print(f"{ticker} -> {stat_key}: {len(markets)} markets")
         if not markets:
             print("  no open markets")
             continue

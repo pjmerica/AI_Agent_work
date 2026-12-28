@@ -1,4 +1,4 @@
-"""Kalshi's 429s and 5xx are retried, not fatal (2026-12-26).
+"""Kalshi's 429s and 5xx are retried, not fatal (2026-12-26; second pass 2026-12-28).
 
 http_get_json raised on the first rate-limit response, which ended the run
 and lost every series not yet fetched. It now waits (Retry-After if Kalshi
@@ -85,6 +85,41 @@ check("after three retries it gives up and raises", isinstance(e, HTTPError) and
 
 out, n, waits, e = run([err(404)])
 check("a 404 is not retried", isinstance(e, HTTPError) and n == 1 and waits == [], (n, waits))
+
+# fetch_each (2026-12-28): a series that still fails after the retries is
+# fetched again after the others, not dropped for the run.
+def series_run(plan, errors=(Exception,)):
+    """plan: {series: list of outcomes per call, an exception or a list}."""
+    calls, waits = [], []
+
+    def fetch(t):
+        calls.append(t)
+        item = plan[t].pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+    out = k.fetch_each(list(plan), fetch, errors, _sleep=waits.append)
+    return out, calls, waits
+
+
+out, calls, waits = series_run({"A": [[1]], "B": [err(429), [2, 3]], "C": [[]]})
+check("a failed series is fetched again after the others", calls == ["A", "B", "C", "B"], calls)
+check("and its second answer used", out == {"A": [1], "B": [2, 3], "C": []}, out)
+check("after one pause of SECOND_PASS_WAIT", waits == [k.SECOND_PASS_WAIT], waits)
+
+out, calls, waits = series_run({"A": [[1]], "B": [[2]]})
+check("no pause when nothing failed", waits == [] and calls == ["A", "B"], (calls, waits))
+
+out, calls, waits = series_run({"A": [err(429), err(429)], "B": [[2]]})
+check("a series that fails twice is None, the rest kept", out == {"A": None, "B": [2]}, out)
+check("and is tried only twice", calls == ["A", "B", "A"], calls)
+
+try:
+    series_run({"A": [ValueError("bug")]}, errors=(HTTPError, URLError))
+    check("an error outside `errors` is not swallowed", False, "no raise")
+except ValueError:
+    check("an error outside `errors` is not swallowed", True)
 
 print(f"\n{passed} passed, {failed} failed")
 sys.exit(1 if failed else 0)
